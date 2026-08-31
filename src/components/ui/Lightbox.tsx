@@ -1,29 +1,60 @@
 'use client';
 
-import React, { useEffect, useCallback } from 'react';
+import React, { useEffect, useCallback, useState } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { ProjectGalleryItem } from '@/lib/types/project';
 
-interface LightboxProps {
+export interface LightboxProps {
   images: ProjectGalleryItem[];
-  currentIndex: number;
+  currentIndex?: number;
+  initialIndex?: number;
   isOpen: boolean;
   onClose: () => void;
-  onNavigate: (index: number) => void;
+  onNavigate?: (index: number) => void;
 }
 
-export function Lightbox({ images, currentIndex, isOpen, onClose, onNavigate }: LightboxProps) {
-  const currentImage = images[currentIndex];
+export function Lightbox({
+  images,
+  currentIndex,
+  initialIndex = 0,
+  isOpen,
+  onClose,
+  onNavigate,
+}: LightboxProps) {
+  const [internalIndex, setInternalIndex] = useState(currentIndex ?? initialIndex);
+
+  useEffect(() => {
+    if (currentIndex !== undefined) {
+      setInternalIndex(currentIndex);
+    } else if (initialIndex !== undefined) {
+      setInternalIndex(initialIndex);
+    }
+  }, [currentIndex, initialIndex]);
+
+  const activeIndex = currentIndex !== undefined ? currentIndex : internalIndex;
+  const currentImage = images[activeIndex] || images[0];
+
+  const handleNavigate = useCallback(
+    (idx: number) => {
+      setInternalIndex(idx);
+      onNavigate?.(idx);
+    },
+    [onNavigate]
+  );
 
   const handlePrev = useCallback(() => {
-    onNavigate((currentIndex - 1 + images.length) % images.length);
-  }, [currentIndex, images.length, onNavigate]);
+    if (images.length === 0) return;
+    const prevIdx = (activeIndex - 1 + images.length) % images.length;
+    handleNavigate(prevIdx);
+  }, [activeIndex, images.length, handleNavigate]);
 
   const handleNext = useCallback(() => {
-    onNavigate((currentIndex + 1) % images.length);
-  }, [currentIndex, images.length, onNavigate]);
+    if (images.length === 0) return;
+    const nextIdx = (activeIndex + 1) % images.length;
+    handleNavigate(nextIdx);
+  }, [activeIndex, images.length, handleNavigate]);
 
   // Keyboard navigation
   useEffect(() => {
@@ -54,7 +85,7 @@ export function Lightbox({ images, currentIndex, isOpen, onClose, onNavigate }: 
           <div className="flex items-center gap-3 font-mono text-xs text-gold">
             <span className="w-2 h-2 rounded-full bg-gold" />
             <span>
-              ARCHITECTURAL SPECIFICATION ARCHIVE [{currentIndex + 1} / {images.length}]
+              ARCHITECTURAL SPECIFICATION ARCHIVE [{activeIndex + 1} / {images.length}]
             </span>
           </div>
 
@@ -80,7 +111,7 @@ export function Lightbox({ images, currentIndex, isOpen, onClose, onNavigate }: 
           )}
 
           <motion.div
-            key={currentImage.id}
+            key={currentImage.id || activeIndex}
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.96 }}
@@ -117,10 +148,10 @@ export function Lightbox({ images, currentIndex, isOpen, onClose, onNavigate }: 
           <div className="flex items-center gap-2 overflow-x-auto max-w-md py-1">
             {images.map((img, idx) => (
               <button
-                key={img.id}
-                onClick={() => onNavigate(idx)}
+                key={img.id || idx}
+                onClick={() => handleNavigate(idx)}
                 className={`relative w-12 h-8 flex-shrink-0 border transition-all ${
-                  idx === currentIndex ? 'border-gold scale-105 opacity-100' : 'border-white/20 opacity-50 hover:opacity-80'
+                  idx === activeIndex ? 'border-gold scale-105 opacity-100' : 'border-white/20 opacity-50 hover:opacity-80'
                 }`}
               >
                 <Image src={img.url} alt="" fill className="object-cover" />

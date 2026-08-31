@@ -46,6 +46,8 @@ export function ProjectDetailClient({ project, allProjects = [] }: ProjectDetail
         isOpen={lightboxOpen}
         images={galleryImages}
         initialIndex={lightboxIndex}
+        currentIndex={lightboxIndex}
+        onNavigate={(idx) => setLightboxIndex(idx)}
         onClose={() => setLightboxOpen(false)}
       />
 
