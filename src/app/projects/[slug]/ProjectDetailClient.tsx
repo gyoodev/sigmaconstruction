@@ -313,6 +313,8 @@ export function ProjectDetailClient({
               ))}
             </div>
           </div>
+        )}
+
         {/* Next / Previous Project Navigation */}
         {(prevProject || nextProject) && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-white/10 pt-12 mt-16 font-mono text-xs">
