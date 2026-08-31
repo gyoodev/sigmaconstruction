@@ -1,0 +1,132 @@
+'use client';
+
+import React, { Suspense, useState, useEffect, useCallback } from 'react';
+import { Canvas } from '@react-three/fiber';
+import { OrbitControls, PerspectiveCamera } from '@react-three/drei';
+import { ArchitecturalBuilding } from './ArchitecturalBuilding';
+
+interface BlueprintBuildingSceneProps {
+  interactive?: boolean;
+  fixedPhase?: number; // Optional override 0 to 1
+  selectedPhaseIndex?: number; // 1 to 4
+  className?: string;
+  onPhaseChange?: (phaseIndex: number, phaseName: string) => void;
+}
+
+function SceneLoader() {
+  return (
+    <div className="absolute inset-0 flex items-center justify-center bg-obsidian/60 backdrop-blur-sm z-10">
+      <div className="flex flex-col items-center gap-3">
+        <div className="w-10 h-10 border border-gold/40 border-t-gold rounded-full animate-spin" />
+        <span className="font-mono text-xs tracking-widest text-gold uppercase">INITIALIZING 3D ENGINE...</span>
+      </div>
+    </div>
+  );
+}
+
+export function BlueprintBuildingScene({
+  interactive = true,
+  fixedPhase,
+  selectedPhaseIndex,
+  className = 'w-full h-full min-h-[500px]',
+  onPhaseChange,
+}: BlueprintBuildingSceneProps) {
+  const [scrollProgress, setScrollProgress] = useState<number>(fixedPhase ?? 0);
+  const [mousePos, setMousePos] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  // Sync selectedPhaseIndex when user clicks a phase button
+  useEffect(() => {
+    if (selectedPhaseIndex !== undefined) {
+      const phaseMap: Record<number, number> = {
+        1: 0.0,
+        2: 0.35,
+        3: 0.65,
+        4: 1.0,
+      };
+      setScrollProgress(phaseMap[selectedPhaseIndex] ?? 0);
+    }
+  }, [selectedPhaseIndex]);
+
+  // Handle scroll progress
+  useEffect(() => {
+    if (fixedPhase !== undefined) {
+      setScrollProgress(fixedPhase);
+      return;
+    }
+
+    const handleScroll = () => {
+      const scrollY = window.scrollY;
+      const windowHeight = window.innerHeight;
+      // Map scroll of hero (0 to 1.1 viewport height) to 0.0 -> 1.0 progress
+      const progress = Math.min(1, Math.max(0, scrollY / (windowHeight * 1.0)));
+      setScrollProgress(progress);
+
+      if (onPhaseChange) {
+        if (progress < 0.25) {
+          onPhaseChange(1, '01 BLUEPRINT WIREFRAME');
+        } else if (progress < 0.5) {
+          onPhaseChange(2, '02 STRUCTURAL FRAME');
+        } else if (progress < 0.75) {
+          onPhaseChange(3, '03 ENVELOPE & GLASS');
+        } else {
+          onPhaseChange(4, '04 COMPLETED STRUCTURE');
+        }
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [fixedPhase, onPhaseChange]);
+
+  // Handle mouse movement for subtle parallax
+  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    const { clientX, clientY, currentTarget } = e;
+    const { width, height, left, top } = currentTarget.getBoundingClientRect();
+    const x = ((clientX - left) / width) * 2 - 1;
+    const y = -(((clientY - top) / height) * 2 - 1);
+    setMousePos({ x, y });
+  }, []);
+
+  if (!isClient) {
+    return <div className={`relative ${className} bg-obsidian/40`} />;
+  }
+
+  return (
+    <div
+      className={`relative ${className} select-none cursor-grab active:cursor-grabbing`}
+      onMouseMove={handleMouseMove}
+      data-cursor-text="DRAG / EXPLORE"
+    >
+      <Suspense fallback={<SceneLoader />}>
+        <Canvas
+          dpr={[1, 2]}
+          gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
+          className="w-full h-full"
+        >
+          <PerspectiveCamera makeDefault position={[5.8, 3.6, 7.2]} fov={38} />
+          
+          <ArchitecturalBuilding
+            scrollProgress={scrollProgress}
+            mousePos={mousePos}
+          />
+
+          {interactive && (
+            <OrbitControls
+              enableZoom={false}
+              enablePan={false}
+              maxPolarAngle={Math.PI / 2 + 0.02}
+              minPolarAngle={Math.PI / 6}
+              rotateSpeed={0.5}
+              dampingFactor={0.05}
+            />
+          )}
+        </Canvas>
+      </Suspense>
+    </div>
+  );
+}

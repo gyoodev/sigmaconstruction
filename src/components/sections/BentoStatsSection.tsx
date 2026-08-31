@@ -1,0 +1,147 @@
+'use client';
+
+import React from 'react';
+import { motion } from 'framer-motion';
+import { StatCounter } from '../ui/StatCounter';
+import {
+  Layers,
+  Cpu,
+  ShieldCheck,
+  HardHat,
+  Sparkles,
+  ArrowUpRight,
+  TrendingUp,
+} from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
+
+export function BentoStatsSection() {
+  const { t, language } = useLanguage();
+
+  return (
+    <section className="relative w-full py-32 bg-obsidian text-offwhite border-t border-white/5 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6 sm:px-10 relative z-10">
+        {/* Header */}
+        <div className="max-w-3xl mb-20 space-y-4">
+          <span className="font-mono text-xs text-gold uppercase tracking-widest block">
+            05 / {t.stats.badge}
+          </span>
+          <h2 className="font-sans text-4xl sm:text-6xl font-black uppercase tracking-tight text-offwhite">
+            {t.stats.heading}
+          </h2>
+          <p className="font-sans text-base sm:text-lg text-concrete font-light leading-relaxed">
+            {t.stats.subtitle}
+          </p>
+        </div>
+
+        {/* Dynamic Bento Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+          {/* Card 1: 15+ Years (Large Stat Box) */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="md:col-span-4 p-8 bg-charcoal border border-white/10 flex flex-col justify-between group hover:border-gold/50 transition-colors"
+          >
+            <div className="flex items-center justify-between text-concrete">
+              <span className="font-mono text-xs uppercase">{t.stats.card1Badge}</span>
+              <Layers className="w-4 h-4 text-gold" />
+            </div>
+            <div className="my-8">
+              <div className="font-mono text-5xl sm:text-6xl font-black text-offwhite tracking-tight">
+                <StatCounter value={15} suffix="+" />
+              </div>
+              <span className="font-sans text-sm font-bold text-gold uppercase mt-2 block">
+                {language === 'bg' ? 'ГОДИНИ ИНЖЕНЕРЕН ОПИТ' : 'YEARS STRUCTURAL EXPERIENCE'}
+              </span>
+            </div>
+            <p className="font-sans text-xs text-concrete leading-relaxed">
+              {t.stats.card1Desc}
+            </p>
+          </motion.div>
+
+          {/* Card 2: 120+ Completed Projects (Large Stat Box) */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="md:col-span-4 p-8 bg-charcoal border border-white/10 flex flex-col justify-between group hover:border-gold/50 transition-colors"
+          >
+            <div className="flex items-center justify-between text-concrete">
+              <span className="font-mono text-xs uppercase">{t.stats.card2Badge}</span>
+              <Cpu className="w-4 h-4 text-gold" />
+            </div>
+            <div className="my-8">
+              <div className="font-mono text-5xl sm:text-6xl font-black text-offwhite tracking-tight">
+                <StatCounter value={120} suffix="+" />
+              </div>
+              <span className="font-sans text-sm font-bold text-gold uppercase mt-2 block">
+                {language === 'bg' ? 'ЗАВЪРШЕНИ ОБЕКТА' : 'COMPLETED CAPITAL ASSETS'}
+              </span>
+            </div>
+            <p className="font-sans text-xs text-concrete leading-relaxed">
+              {t.stats.card2Desc}
+            </p>
+          </motion.div>
+
+          {/* Card 3: 98% On-Time Completion */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="md:col-span-4 p-8 bg-charcoal border border-white/10 flex flex-col justify-between group hover:border-gold/50 transition-colors"
+          >
+            <div className="flex items-center justify-between text-concrete">
+              <span className="font-mono text-xs uppercase">{t.stats.card3Badge}</span>
+              <ShieldCheck className="w-4 h-4 text-gold" />
+            </div>
+            <div className="my-8">
+              <div className="font-mono text-5xl sm:text-6xl font-black text-offwhite tracking-tight">
+                <StatCounter value={98} suffix="%" />
+              </div>
+              <span className="font-sans text-sm font-bold text-gold uppercase mt-2 block">
+                {language === 'bg' ? 'ТОЧНОСТ В СРОКОВЕТЕ' : 'ON-TIME HANDOVER RATE'}
+              </span>
+            </div>
+            <p className="font-sans text-xs text-concrete leading-relaxed">
+              {t.stats.card3Desc}
+            </p>
+          </motion.div>
+
+          {/* Card 4: Full-width Field Craftmanship */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="md:col-span-12 p-8 sm:p-12 bg-charcoal border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-8 group hover:border-gold/50 transition-colors"
+          >
+            <div className="space-y-3 max-w-2xl">
+              <div className="flex items-center gap-2 text-gold font-mono text-xs uppercase">
+                <HardHat className="w-4 h-4" />
+                <span>{t.stats.card4Badge}</span>
+              </div>
+              <h3 className="font-sans text-2xl sm:text-3xl font-black uppercase text-offwhite">
+                {t.stats.card4Title}
+              </h3>
+              <p className="font-sans text-sm text-concrete leading-relaxed">
+                {t.stats.card4Desc}
+              </p>
+            </div>
+
+            <div className="flex flex-col items-start sm:items-end flex-shrink-0">
+              <div className="font-mono text-4xl sm:text-5xl font-black text-gold">
+                <StatCounter value={48} suffix="" />
+              </div>
+              <span className="font-mono text-xs text-concrete uppercase mt-1">
+                {language === 'bg' ? 'СТРОИТЕЛНИ ИНЖЕНЕРИ НА ТЕРЕН' : 'FIELD STRUCTURAL ENGINEERS'}
+              </span>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
