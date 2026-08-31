@@ -3,7 +3,7 @@
 import React, { Suspense, useState, useEffect, useCallback } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls, PerspectiveCamera } from '@react-three/drei';
-import { ConstructionDiorama3D } from './ConstructionDiorama3D';
+import { Hero3DConstructionProcess } from './Hero3DConstructionProcess';
 
 interface BlueprintBuildingSceneProps {
   interactive?: boolean;
@@ -31,7 +31,7 @@ export function BlueprintBuildingScene({
   className = 'w-full h-full min-h-[500px]',
   onPhaseChange,
 }: BlueprintBuildingSceneProps) {
-  const [scrollProgress, setScrollProgress] = useState<number>(fixedPhase ?? 0);
+  const [scrollProgress, setScrollProgress] = useState<number>(fixedPhase ?? 0.3);
   const [mousePos, setMousePos] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const [isClient, setIsClient] = useState(false);
 
@@ -43,12 +43,12 @@ export function BlueprintBuildingScene({
   useEffect(() => {
     if (selectedPhaseIndex !== undefined) {
       const phaseMap: Record<number, number> = {
-        1: 0.0,
-        2: 0.35,
-        3: 0.70,
+        1: 0.15,
+        2: 0.45,
+        3: 0.75,
         4: 1.0,
       };
-      setScrollProgress(phaseMap[selectedPhaseIndex] ?? 0);
+      setScrollProgress(phaseMap[selectedPhaseIndex] ?? 0.5);
     }
   }, [selectedPhaseIndex]);
 
@@ -62,19 +62,19 @@ export function BlueprintBuildingScene({
     const handleScroll = () => {
       const scrollY = window.scrollY;
       const windowHeight = window.innerHeight;
-      // Map scroll of hero (0 to 1.0 viewport height) to 0.0 -> 1.0 explosion progress
+      // Map scroll of hero to construction process progress
       const progress = Math.min(1, Math.max(0, scrollY / (windowHeight * 0.9)));
       setScrollProgress(progress);
 
       if (onPhaseChange) {
         if (progress < 0.25) {
-          onPhaseChange(1, '01 СЪБРАН 3D ОСТРОВ (ASSEMBLED)');
+          onPhaseChange(1, '01 ГЕОТЕХНИКА & ФУНДАМЕНТИ');
         } else if (progress < 0.5) {
-          onPhaseChange(2, '02 ГЕОТЕХНИКА & ФУНДАМЕНТ');
+          onPhaseChange(2, '02 СТОМАНОБЕТОНЕН МОНОЛИТ');
         } else if (progress < 0.75) {
-          onPhaseChange(3, '03 ЕТАЖНА КОНСТРУКЦИЯ & КРАН');
+          onPhaseChange(3, '03 ЕТАЖИ, СКЕЛЕ & ОВК ТРАСЕТА');
         } else {
-          onPhaseChange(4, '04 РАЗГЛОБЕНА СТРАТИГРАФИЯ (EXPLODED)');
+          onPhaseChange(4, '04 ОКАЧЕНА ФАСАДА & КУЛОКРАН');
         }
       }
     };
@@ -110,8 +110,9 @@ export function BlueprintBuildingScene({
         >
           <PerspectiveCamera makeDefault position={[7.6, 5.2, 8.8]} fov={36} />
 
-          <ConstructionDiorama3D
-            explosionFactor={scrollProgress}
+          <Hero3DConstructionProcess
+            progress={scrollProgress}
+            explosionFactor={scrollProgress * 0.6}
             mousePos={mousePos}
             autoRotate={true}
           />
