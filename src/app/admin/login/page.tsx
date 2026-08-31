@@ -4,14 +4,14 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
-import { Lock, Mail, Key, ShieldCheck, AlertCircle, ArrowRight, Sparkles } from 'lucide-react';
+import { Lock, Mail, Key, ShieldCheck, AlertCircle, ArrowRight } from 'lucide-react';
 
 export default function AdminLoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const { login, loginDemoAdmin } = useAuth();
+  const { login } = useAuth();
   const router = useRouter();
 
   const handleLogin = async (e: React.FormEvent) => {
@@ -26,11 +26,6 @@ export default function AdminLoginPage() {
     } finally {
       setIsSubmitting(false);
     }
-  };
-
-  const handleDemoLogin = () => {
-    loginDemoAdmin();
-    router.push('/admin');
   };
 
   return (
@@ -117,30 +112,18 @@ export default function AdminLoginPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-3.5 bg-gold hover:bg-gold-light disabled:opacity-50 text-obsidian font-mono text-xs font-bold uppercase tracking-widest transition-colors flex items-center justify-center gap-2 mt-2"
+              className="w-full py-3.5 bg-gold hover:bg-gold-light disabled:opacity-50 text-obsidian font-mono text-xs font-bold uppercase tracking-widest transition-colors flex items-center justify-center gap-2 mt-4"
             >
               <span>{isSubmitting ? 'VERIFYING CREDENTIALS...' : 'SIGN IN TO CMS'}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </form>
-
-          {/* Instant Demo Admin Option */}
-          <div className="pt-4 border-t border-white/10">
-            <button
-              onClick={handleDemoLogin}
-              type="button"
-              className="w-full py-3 bg-white/5 hover:bg-white/10 text-offwhite border border-white/10 font-mono text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2"
-            >
-              <Sparkles className="w-4 h-4 text-gold" />
-              <span>SINGLE-CLICK MASTER ADMIN DEMO</span>
-            </button>
-          </div>
         </div>
 
         {/* Security badge */}
         <div className="text-center font-mono text-[11px] text-concrete flex items-center justify-center gap-2">
           <ShieldCheck className="w-4 h-4 text-gold" />
-          <span>FIREBASE CUSTOM CLAIMS ENFORCED</span>
+          <span>FIREBASE ENTERPRISE AUTHENTICATION</span>
         </div>
       </div>
     </div>

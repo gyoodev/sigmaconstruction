@@ -1,9 +1,14 @@
+'use client';
+
 import React from 'react';
 import Link from 'next/link';
 import { ArrowRight, Compass, Home } from 'lucide-react';
 import { MagneticButton } from '@/components/ui/MagneticButton';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function NotFound() {
+  const { t } = useLanguage();
+
   return (
     <div className="min-h-screen bg-obsidian text-offwhite flex flex-col items-center justify-center p-6 relative overflow-hidden text-center">
       {/* Background Architectural Grid Pattern */}
@@ -21,20 +26,20 @@ export default function NotFound() {
 
         <div className="space-y-2">
           <span className="font-mono text-xs text-gold uppercase tracking-widest block">
-            HTTP 404 / UNRESOLVED GEOMETRY
+            {t.notFound.badge}
           </span>
           <h1 className="font-sans text-3xl sm:text-4xl font-black uppercase tracking-tight text-offwhite">
-            THIS STRUCTURE DOESN’T EXIST.
+            {t.notFound.title}
           </h1>
           <p className="font-sans text-sm text-concrete leading-relaxed">
-            The requested blueprint coordinate cannot be located in the Sigma structural database. It may have been relocated or archived.
+            {t.notFound.desc}
           </p>
         </div>
 
         <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
           <Link href="/projects">
             <MagneticButton className="px-6 py-3 bg-gold hover:bg-gold-light text-obsidian font-mono text-xs font-bold uppercase tracking-wider transition-colors flex items-center gap-2">
-              <span>BACK TO PROJECTS</span>
+              <span>{t.notFound.backProjects}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </MagneticButton>
           </Link>
@@ -42,7 +47,7 @@ export default function NotFound() {
           <Link href="/">
             <MagneticButton className="px-6 py-3 bg-obsidian hover:bg-white/10 text-offwhite border border-white/10 font-mono text-xs uppercase tracking-wider transition-colors flex items-center gap-2">
               <Home className="w-3.5 h-3.5 text-gold" />
-              <span>RETURN HOME</span>
+              <span>{t.notFound.returnHome}</span>
             </MagneticButton>
           </Link>
         </div>

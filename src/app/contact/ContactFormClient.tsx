@@ -15,14 +15,20 @@ import {
   CheckCircle2,
   Lock,
   ArrowRight,
-  Sparkles,
-  Building2,
   MapPin,
   Clock,
   Mail,
   Phone,
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
+
+const PROJECT_TYPE_LABELS: Record<string, { bg: string; en: string }> = {
+  Commercial: { bg: 'Търговски сгради', en: 'Commercial' },
+  Residential: { bg: 'Жилищно строителство', en: 'Residential' },
+  Industrial: { bg: 'Индустриални обекти', en: 'Industrial' },
+  Renovation: { bg: 'Реконструкция и реновация', en: 'Renovation' },
+  Infrastructure: { bg: 'Инфраструктура', en: 'Infrastructure' },
+};
 
 export function ContactFormClient() {
   const { t, language } = useLanguage();
@@ -129,20 +135,23 @@ export function ContactFormClient() {
                 {t.contact.typologyLabel}
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                {PROJECT_TYPES.map((type) => (
-                  <button
-                    key={type}
-                    type="button"
-                    onClick={() => setValue('projectType', type, { shouldValidate: true })}
-                    className={`p-3 text-left border font-mono text-xs uppercase transition-all duration-200 ${
-                      selectedType === type
-                        ? 'bg-gold text-obsidian border-gold font-bold shadow-md'
-                        : 'bg-obsidian text-concrete border-white/10 hover:border-white/30'
-                    }`}
-                  >
-                    {type}
-                  </button>
-                ))}
+                {PROJECT_TYPES.map((type) => {
+                  const label = PROJECT_TYPE_LABELS[type]?.[language] || type;
+                  return (
+                    <button
+                      key={type}
+                      type="button"
+                      onClick={() => setValue('projectType', type, { shouldValidate: true })}
+                      className={`p-3 text-left border font-mono text-xs uppercase transition-all duration-200 ${
+                        selectedType === type
+                          ? 'bg-gold text-obsidian border-gold font-bold shadow-md'
+                          : 'bg-obsidian text-concrete border-white/10 hover:border-white/30'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
               </div>
               {errors.projectType && (
                 <p className="text-xs text-rose-400 font-mono">{errors.projectType.message}</p>
@@ -162,7 +171,7 @@ export function ContactFormClient() {
                   </label>
                   <input
                     {...register('name')}
-                    placeholder="Арх. Иван Иванов"
+                    placeholder={language === 'bg' ? 'Арх. Иван Иванов' : 'Arch. John Doe'}
                     className="w-full bg-obsidian border border-white/10 p-3 font-sans text-sm text-offwhite focus:border-gold focus:outline-none transition-colors"
                   />
                   {errors.name && (
@@ -176,7 +185,7 @@ export function ContactFormClient() {
                   </label>
                   <input
                     {...register('company')}
-                    placeholder="Инвестмънт Груп АД"
+                    placeholder={language === 'bg' ? 'Инвестмънт Груп АД' : 'Apex Developments Ltd'}
                     className="w-full bg-obsidian border border-white/10 p-3 font-sans text-sm text-offwhite focus:border-gold focus:outline-none transition-colors"
                   />
                 </div>

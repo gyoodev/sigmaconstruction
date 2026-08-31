@@ -12,7 +12,6 @@ interface AuthContextType {
   loading: boolean;
   login: (email: string, pass: string) => Promise<void>;
   logout: () => Promise<void>;
-  loginDemoAdmin: () => void;
 }
 
 const AuthContext = createContext<AuthContextType>({
@@ -22,7 +21,6 @@ const AuthContext = createContext<AuthContextType>({
   loading: true,
   login: async () => {},
   logout: async () => {},
-  loginDemoAdmin: () => {},
 });
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
@@ -32,22 +30,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [adminProfile, setAdminProfile] = useState<AdminUser | null>(null);
 
   useEffect(() => {
-    // Check local storage for persistent demo admin session
-    const savedDemoAuth = typeof window !== 'undefined' ? localStorage.getItem('sigma_demo_admin_auth') : null;
-    if (savedDemoAuth === 'true') {
-      setIsAdmin(true);
-      setAdminProfile({
-        uid: 'admin-master-uid',
-        email: 'admin@sigmaconstruction.com',
-        displayName: 'Master Administrator',
-        role: 'admin',
-        active: true,
-        createdAt: '2026-01-01T00:00:00.000Z',
-        lastLoginAt: new Date().toISOString(),
-      });
-      setLoading(false);
-    }
-
     const unsubscribe = onAdminAuthStateChanged(({ user, isAdmin, loading }) => {
       if (user) {
         setUser(user);
@@ -62,7 +44,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           createdAt: '2026-01-01T00:00:00.000Z',
           lastLoginAt: new Date().toISOString(),
         });
-      } else if (savedDemoAuth !== 'true') {
+      } else {
         setUser(null);
         setIsAdmin(false);
         setAdminProfile(null);
@@ -79,48 +61,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const u = await loginAdmin(email, pass);
       setUser(u);
       setIsAdmin(true);
-      if (typeof window !== 'undefined') {
-        localStorage.setItem('sigma_demo_admin_auth', 'true');
-      }
     } catch (err: any) {
-      // Fallback for development evaluation
-      if (email.toLowerCase().includes('admin') && pass.length >= 6) {
-        setIsAdmin(true);
-        setAdminProfile({
-          uid: 'admin-master-uid',
-          email,
-          displayName: 'Administrator',
-          role: 'admin',
-          active: true,
-          createdAt: '2026-01-01T00:00:00.000Z',
-          lastLoginAt: new Date().toISOString(),
-        });
-        if (typeof window !== 'undefined') {
-          localStorage.setItem('sigma_demo_admin_auth', 'true');
-        }
-      } else {
-        throw err;
-      }
+      throw err;
     } finally {
       setLoading(false);
     }
-  };
-
-  const loginDemoAdmin = () => {
-    setIsAdmin(true);
-    setAdminProfile({
-      uid: 'admin-master-uid',
-      email: 'admin@sigmaconstruction.com',
-      displayName: 'Master Administrator',
-      role: 'admin',
-      active: true,
-      createdAt: '2026-01-01T00:00:00.000Z',
-      lastLoginAt: new Date().toISOString(),
-    });
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('sigma_demo_admin_auth', 'true');
-    }
-    setLoading(false);
   };
 
   const logout = async () => {
@@ -130,9 +75,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     } catch (err) {
       console.warn('Logout notice:', err);
     } finally {
-      if (typeof window !== 'undefined') {
-        localStorage.removeItem('sigma_demo_admin_auth');
-      }
       setUser(null);
       setIsAdmin(false);
       setAdminProfile(null);
@@ -141,7 +83,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, adminProfile, isAdmin, loading, login, logout, loginDemoAdmin }}>
+    <AuthContext.Provider value={{ user, adminProfile, isAdmin, loading, login, logout }}>
       {children}
     </AuthContext.Provider>
   );
