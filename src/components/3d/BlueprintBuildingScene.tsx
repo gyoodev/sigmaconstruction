@@ -3,7 +3,7 @@
 import React, { Suspense, useState, useEffect, useCallback } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls, PerspectiveCamera } from '@react-three/drei';
-import { Hero3DConstructionProcess } from './Hero3DConstructionProcess';
+import { SigmaMonumentHero3D } from './SigmaMonumentHero3D';
 
 interface BlueprintBuildingSceneProps {
   interactive?: boolean;
@@ -18,7 +18,7 @@ function SceneLoader() {
     <div className="absolute inset-0 flex items-center justify-center bg-obsidian/60 backdrop-blur-sm z-10">
       <div className="flex flex-col items-center gap-3">
         <div className="w-10 h-10 border border-gold/40 border-t-gold rounded-full animate-spin" />
-        <span className="font-mono text-xs tracking-widest text-gold uppercase">INITIALIZING 3D ENGINE...</span>
+        <span className="font-mono text-xs tracking-widest text-gold uppercase">INITIALIZING SIGMA 3D MONOLITH...</span>
       </div>
     </div>
   );
@@ -31,7 +31,7 @@ export function BlueprintBuildingScene({
   className = 'w-full h-full min-h-[500px]',
   onPhaseChange,
 }: BlueprintBuildingSceneProps) {
-  const [scrollProgress, setScrollProgress] = useState<number>(fixedPhase ?? 0.3);
+  const [scrollProgress, setScrollProgress] = useState<number>(fixedPhase ?? 0.45);
   const [mousePos, setMousePos] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const [isClient, setIsClient] = useState(false);
 
@@ -62,19 +62,18 @@ export function BlueprintBuildingScene({
     const handleScroll = () => {
       const scrollY = window.scrollY;
       const windowHeight = window.innerHeight;
-      // Map scroll of hero to construction process progress
       const progress = Math.min(1, Math.max(0, scrollY / (windowHeight * 0.9)));
       setScrollProgress(progress);
 
       if (onPhaseChange) {
         if (progress < 0.25) {
-          onPhaseChange(1, '01 ГЕОТЕХНИКА & ФУНДАМЕНТИ');
+          onPhaseChange(1, '01 Σ-МОНОЛИТ & ЧЕРТЕЖ');
         } else if (progress < 0.5) {
-          onPhaseChange(2, '02 СТОМАНОБЕТОНЕН МОНОЛИТ');
+          onPhaseChange(2, '02 СТОМАНЕН КАРКАС');
         } else if (progress < 0.75) {
-          onPhaseChange(3, '03 ЕТАЖИ, СКЕЛЕ & ОВК ТРАСЕТА');
+          onPhaseChange(3, '03 ЕНЕРГИЙНА ФАСАДА');
         } else {
-          onPhaseChange(4, '04 ОКАЧЕНА ФАСАДА & КУЛОКРАН');
+          onPhaseChange(4, '04 ЗАВЪРШЕНА СТРУКТУРА');
         }
       }
     };
@@ -108,11 +107,11 @@ export function BlueprintBuildingScene({
           gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
           className="w-full h-full"
         >
-          <PerspectiveCamera makeDefault position={[7.6, 5.2, 8.8]} fov={36} />
+          <PerspectiveCamera makeDefault position={[7.2, 4.6, 8.4]} fov={37} />
 
-          <Hero3DConstructionProcess
+          <SigmaMonumentHero3D
             progress={scrollProgress}
-            explosionFactor={scrollProgress * 0.6}
+            explosionFactor={scrollProgress * 0.5}
             mousePos={mousePos}
             autoRotate={true}
           />

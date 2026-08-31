@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowRight, ChevronDown, DraftingCompass } from 'lucide-react';
+import { ArrowRight, ChevronDown, Compass, ShieldCheck, Sparkles, Building, Layers } from 'lucide-react';
 import { BlueprintBuildingScene } from '../3d/BlueprintBuildingScene';
 import { HeroHUD } from '../3d/HeroHUD';
 import { MagneticButton } from '../ui/MagneticButton';
@@ -56,12 +56,19 @@ export function HeroSection({ content }: HeroSectionProps) {
     handlePhaseChange(phaseIdx);
   };
 
+  const trustMetrics = [
+    { label: language === 'bg' ? '15+ ГОДИНИ ОПИТ' : '15+ YRS MASTERY', value: '2011 — 2026' },
+    { label: language === 'bg' ? 'ДИГИТАЛЕН БЛИЗНАК' : 'DIGITAL TWIN', value: 'LOD 400 BIM' },
+    { label: language === 'bg' ? 'СТРОИТЕЛЕН ТОЛЕРАНС' : 'FIELD TOLERANCE', value: '±1.0 MM' },
+    { label: language === 'bg' ? 'СТРУКТУРНА ГАРАНЦИЯ' : 'STRUCTURAL WARRANTY', value: '10 ГОДИНИ' },
+  ];
+
   return (
-    <section className="relative w-full min-h-screen bg-obsidian text-offwhite flex items-center justify-center overflow-hidden pt-24 pb-16">
+    <section className="relative w-full min-h-screen bg-obsidian text-offwhite flex items-center justify-center overflow-hidden pt-28 pb-16">
       {/* Background Architectural Grid Pattern */}
       <div className="absolute inset-0 bg-grid-architectural opacity-25 pointer-events-none" />
 
-      {/* 3D Scene Layer (Full Canvas Background / Right Hemisphere) */}
+      {/* 3D Scene Layer (Interactive Sigma Monolith & Tower Construction Engine) */}
       <div className="absolute inset-0 z-0 opacity-95">
         <BlueprintBuildingScene
           onPhaseChange={handlePhaseChange}
@@ -69,7 +76,7 @@ export function HeroSection({ content }: HeroSectionProps) {
         />
       </div>
 
-      {/* Cybernetic HUD Frame Elements */}
+      {/* Futuristic Telemetry HUD */}
       <HeroHUD
         activePhaseText={activeStageText}
         activePhaseIndex={activePhaseIndex}
@@ -79,18 +86,20 @@ export function HeroSection({ content }: HeroSectionProps) {
       {/* Foreground Hero Narrative Container */}
       <div className="max-w-7xl mx-auto px-6 sm:px-10 relative z-20 w-full pointer-events-none">
         <div className="max-w-3xl space-y-8">
-          {/* Eyebrow Pill */}
+          {/* Brand Eyebrow Badge */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="inline-flex items-center gap-2 px-3 py-1.5 bg-charcoal/80 border border-gold/40 backdrop-blur-md font-mono text-xs text-gold uppercase tracking-widest pointer-events-auto shadow-md"
+            className="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-charcoal/85 border border-gold/40 backdrop-blur-md font-mono text-xs text-gold uppercase tracking-widest pointer-events-auto shadow-lg"
           >
-            <DraftingCompass className="w-3.5 h-3.5" />
-            <span>{eyebrow}</span>
+            <span className="w-4 h-4 rounded-full bg-gold/20 flex items-center justify-center text-[10px] font-bold text-gold">
+              Σ
+            </span>
+            <span className="font-semibold">{eyebrow}</span>
           </motion.div>
 
-          {/* Massive Architectural Typography */}
+          {/* Monumental Architectural Typography */}
           <div className="space-y-2">
             <motion.h1
               initial={{ opacity: 0, y: 30 }}
@@ -120,25 +129,44 @@ export function HeroSection({ content }: HeroSectionProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-wrap items-center gap-4 pt-4 pointer-events-auto"
+            className="flex flex-wrap items-center gap-4 pt-2 pointer-events-auto"
           >
             <Link href="/projects">
-              <MagneticButton className="px-8 py-4 bg-gold hover:bg-gold-light text-obsidian font-mono text-xs font-bold uppercase tracking-widest transition-all duration-300 shadow-xl shadow-gold/10 flex items-center gap-2">
+              <MagneticButton className="px-8 py-4 bg-gold hover:bg-gold-light text-obsidian font-mono text-xs font-bold uppercase tracking-widest transition-all duration-300 shadow-xl shadow-gold/15 flex items-center gap-2.5 group">
                 <span>{primaryCta}</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
               </MagneticButton>
             </Link>
 
             <Link href="/contact">
-              <MagneticButton className="px-8 py-4 bg-charcoal/80 hover:bg-white/10 text-offwhite font-mono text-xs uppercase tracking-widest border border-white/15 backdrop-blur-md transition-all duration-300">
+              <MagneticButton className="px-8 py-4 bg-charcoal/85 hover:bg-white/10 text-offwhite font-mono text-xs uppercase tracking-widest border border-white/15 backdrop-blur-md transition-all duration-300">
                 <span>{secondaryCta}</span>
               </MagneticButton>
             </Link>
           </motion.div>
+
+          {/* Fast Trust Metrics Strip */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className="pt-6 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-4 pointer-events-auto max-w-2xl font-mono"
+          >
+            {trustMetrics.map((item, idx) => (
+              <div key={`metric-${idx}`} className="space-y-0.5">
+                <span className="text-[9px] text-concrete tracking-wider block uppercase">
+                  {item.label}
+                </span>
+                <span className="text-xs font-bold text-offwhite block">
+                  {item.value}
+                </span>
+              </div>
+            ))}
+          </motion.div>
         </div>
       </div>
 
-      {/* Floating Bottom Scroll Prompt */}
+      {/* Floating Bottom Scroll Indicator */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
