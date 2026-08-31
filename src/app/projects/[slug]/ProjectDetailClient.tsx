@@ -22,9 +22,16 @@ import { useLanguage } from '@/context/LanguageContext';
 interface ProjectDetailClientProps {
   project: Project;
   allProjects?: Project[];
+  prevProject?: Project | null;
+  nextProject?: Project | null;
 }
 
-export function ProjectDetailClient({ project, allProjects = [] }: ProjectDetailClientProps) {
+export function ProjectDetailClient({
+  project,
+  allProjects = [],
+  prevProject,
+  nextProject,
+}: ProjectDetailClientProps) {
   const { t, language } = useLanguage();
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
@@ -305,6 +312,39 @@ export function ProjectDetailClient({ project, allProjects = [] }: ProjectDetail
                 </button>
               ))}
             </div>
+          </div>
+        {/* Next / Previous Project Navigation */}
+        {(prevProject || nextProject) && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-white/10 pt-12 mt-16 font-mono text-xs">
+            {prevProject ? (
+              <Link
+                href={`/projects/${prevProject.slug}`}
+                className="p-6 bg-charcoal/60 border border-white/10 hover:border-gold/50 transition-colors flex items-center gap-4 group"
+              >
+                <ArrowLeft className="w-5 h-5 text-gold transition-transform group-hover:-translate-x-1" />
+                <div className="space-y-1">
+                  <span className="text-[10px] text-concrete uppercase block">PREVIOUS PROJECT</span>
+                  <span className="font-sans text-sm font-bold text-offwhite uppercase block group-hover:text-gold transition-colors">
+                    {prevProject.name}
+                  </span>
+                </div>
+              </Link>
+            ) : <div />}
+
+            {nextProject ? (
+              <Link
+                href={`/projects/${nextProject.slug}`}
+                className="p-6 bg-charcoal/60 border border-white/10 hover:border-gold/50 transition-colors flex items-center justify-between text-right group sm:col-start-2"
+              >
+                <div className="space-y-1">
+                  <span className="text-[10px] text-concrete uppercase block">NEXT PROJECT</span>
+                  <span className="font-sans text-sm font-bold text-offwhite uppercase block group-hover:text-gold transition-colors">
+                    {nextProject.name}
+                  </span>
+                </div>
+                <ArrowRight className="w-5 h-5 text-gold transition-transform group-hover:translate-x-1" />
+              </Link>
+            ) : <div />}
           </div>
         )}
       </div>
