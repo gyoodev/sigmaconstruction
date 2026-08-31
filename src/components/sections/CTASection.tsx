@@ -49,7 +49,7 @@ export function CTASection({ content }: CTASectionProps) {
             </MagneticButton>
           </Link>
 
-          <Link href="/contact">
+          <Link href={content?.secondaryButtonLink || '/contact'}>
             <MagneticButton className="px-8 py-5 bg-charcoal hover:bg-white/10 text-offwhite font-mono text-xs uppercase tracking-widest border border-white/10">
               <span>{t.cta.secondaryBtn}</span>
             </MagneticButton>

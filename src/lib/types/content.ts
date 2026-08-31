@@ -78,5 +78,7 @@ export interface CTAContent {
   headline: string;
   subheadline: string;
   primaryButtonText: string;
+  primaryButtonLink?: string;
   secondaryButtonText: string;
+  secondaryButtonLink?: string;
 }
