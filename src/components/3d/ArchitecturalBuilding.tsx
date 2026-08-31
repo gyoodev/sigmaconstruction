@@ -3,6 +3,7 @@
 import React, { useRef, useMemo } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import { useTheme } from '@/context/ThemeContext';
 
 interface ArchitecturalBuildingProps {
   scrollProgress: number; // 0 to 1
@@ -10,6 +11,9 @@ interface ArchitecturalBuildingProps {
 }
 
 export function ArchitecturalBuilding({ scrollProgress, mousePos }: ArchitecturalBuildingProps) {
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
+
   const rootGroupRef = useRef<THREE.Group>(null);
   const craneJibRef = useRef<THREE.Group>(null);
   const craneHoistRef = useRef<THREE.Group>(null);
@@ -131,7 +135,7 @@ export function ArchitecturalBuilding({ scrollProgress, mousePos }: Architectura
       <group>
         {/* Ground Blueprint Foundation Grid */}
         <gridHelper
-          args={[14, 28, '#C8A96B', '#262626']}
+          args={[14, 28, isLight ? '#A27B38' : '#C8A96B', isLight ? '#DCDCD4' : '#262626']}
           position={[0, -2.1, 0]}
         />
 
@@ -753,9 +757,9 @@ export function ArchitecturalBuilding({ scrollProgress, mousePos }: Architectura
       {/* 5. LIGHTING & ATMOSPHERE                                                 */}
       {/* ========================================================================= */}
       <group>
-        <ambientLight intensity={0.45} />
-        <directionalLight position={[7, 12, 8]} intensity={1.5} color="#FFFFFF" />
-        <directionalLight position={[-6, 4, -6]} intensity={0.5} color="#60A5FA" />
+        <ambientLight intensity={isLight ? 0.95 : 0.45} />
+        <directionalLight position={[7, 12, 8]} intensity={isLight ? 1.8 : 1.5} color="#FFFFFF" />
+        <directionalLight position={[-6, 4, -6]} intensity={isLight ? 0.7 : 0.5} color={isLight ? '#FDE68A' : '#60A5FA'} />
 
         <group ref={lightsGroupRef}>
           <pointLight

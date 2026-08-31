@@ -2,9 +2,9 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { BimDiagram3D } from '../3d/BimDiagram3D';
+import { LayeredConstruction3D } from '../3d/LayeredConstruction3D';
 import { TechHighlight } from '@/lib/types/content';
-import { Cpu, Layers, Activity, Eye, ShieldCheck, Box } from 'lucide-react';
+import { ShieldCheck, Cpu, Layers, Box, CheckCircle2 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 
 interface TechnologySectionProps {
@@ -14,11 +14,46 @@ interface TechnologySectionProps {
 export function TechnologySection({ highlights }: TechnologySectionProps) {
   const { t, language } = useLanguage();
 
+  const defaultHighlights = [
+    {
+      id: '1',
+      tag: language === 'bg' ? '4D BIM & ДИГИТАЛЕН БЛИЗНАК' : '4D BIM & DIGITAL TWIN',
+      metrics: 'LOD 400',
+      title: language === 'bg' ? 'ПРЕДВАРИТЕЛНА ВИРТУАЛНА СГЛОБКА' : 'PRE-CONSTRUCTION VIRTUAL ASSEMBLY',
+      description:
+        language === 'bg'
+          ? 'Елиминиране на пространствени колизии между носещата конструкция и ОВК трасетата преди полагането на първия кубик бетон.'
+          : 'Total spatial collision elimination between load-bearing structural frames and MEP networks before ground excavation.',
+    },
+    {
+      id: '2',
+      tag: language === 'bg' ? 'ЛАЗЕРНА ТЕЛЕМЕТРИЯ' : 'LASER TELEMETRY',
+      metrics: '± 1.0 MM',
+      title: language === 'bg' ? 'СУБМИЛИМЕТРОВ ГЕОДЕЗИЧЕН КОНТРОЛ' : 'SUB-MILLIMETER GEODETIC CONTROL',
+      description:
+        language === 'bg'
+          ? 'Роботизирано 3D облачно лазерно сканиране на кофражите и армировката за гарантирано съответствие с архитектурния модел.'
+          : 'Robotic 3D point-cloud laser verification of formwork and rebar cages ensuring 100% compliance with engineered tolerances.',
+    },
+    {
+      id: '3',
+      tag: language === 'bg' ? 'СЕИЗМИЧНОСТ И ЕВРОКОД' : 'SEISMIC EUROCODE 8',
+      metrics: 'CLASS IX',
+      title: language === 'bg' ? 'НЕЛИНЕЕН КОНСТРУКТИВЕН АНАЛИЗ' : 'NONLINEAR FINITE ELEMENT CALCULUS',
+      description:
+        language === 'bg'
+          ? 'Динамични сеизмични симулации и предварително напрегнати плочи за максимални светли отвори и дълговечност над 100 години.'
+          : 'Dynamic time-history seismic simulations and post-tensioned slabs delivering column-free spans engineered for century-long lifespans.',
+    },
+  ];
+
+  const items = highlights && highlights.length > 0 ? highlights : defaultHighlights;
+
   return (
     <section className="relative w-full py-32 bg-obsidian text-offwhite border-t border-white/5 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-10 relative z-10">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-20 border-b border-white/10 pb-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16 border-b border-white/10 pb-8">
           <div className="space-y-3">
             <span className="font-mono text-xs text-gold uppercase tracking-widest block">
               06 / {t.tech.badge}
@@ -33,81 +68,36 @@ export function TechnologySection({ highlights }: TechnologySectionProps) {
           </div>
         </div>
 
-        {/* 3D BIM Canvas & Tech Highlights Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Left 7 Cols: Interactive 3D BIM Structural Breakdown */}
-          <div className="lg:col-span-7 relative h-[480px] sm:h-[540px] bg-charcoal border border-white/10 overflow-hidden shadow-2xl">
-            <div className="absolute top-4 left-4 z-10 font-mono text-[10px] uppercase bg-obsidian/80 backdrop-blur-md px-3 py-1 text-gold border border-white/10 flex items-center gap-2">
-              <Box className="w-3 h-3" />
-              <span>{t.tech.matrixTitle}</span>
-            </div>
-
-            <div className="absolute top-4 right-4 z-10 font-mono text-[10px] text-concrete bg-obsidian/80 backdrop-blur-md px-2.5 py-1 border border-white/5 flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-gold animate-pulse" />
-              <span>{t.tech.interactive}</span>
-            </div>
-
-            {/* 3D Canvas */}
-            <BimDiagram3D />
-
-            {/* BIM Layer Legend */}
-            <div className="absolute bottom-4 left-4 right-4 z-10 flex flex-wrap items-center justify-between gap-2 p-3 bg-obsidian/90 backdrop-blur-md border border-white/10 font-mono text-[10px]">
-              <div className="flex items-center gap-1.5 text-offwhite">
-                <span className="w-2 h-2 bg-neutral-400" />
-                <span>{t.tech.layers.layer1}</span>
-              </div>
-              <div className="flex items-center gap-1.5 text-gold">
-                <span className="w-2 h-2 bg-gold" />
-                <span>{t.tech.layers.layer2}</span>
-              </div>
-              <div className="flex items-center gap-1.5 text-sky-400">
-                <span className="w-2 h-2 bg-sky-400" />
-                <span>{t.tech.layers.layer3}</span>
-              </div>
-            </div>
+        {/* 3D Layered Dissection & Technical Highlights */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Left 7 Cols: State-of-the-Art Layered Construction 3D Model */}
+          <div className="lg:col-span-7 shadow-2xl">
+            <LayeredConstruction3D />
           </div>
 
           {/* Right 5 Cols: Tech Highlights Cards */}
           <div className="lg:col-span-5 space-y-4">
-            {highlights && highlights.length > 0 ? (
-              highlights.map((item) => (
-                <div
-                  key={item.id}
-                  className="p-6 bg-charcoal/80 border border-white/10 space-y-2 hover:border-gold/50 transition-colors"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10px] text-gold uppercase tracking-widest">
-                      {item.tag}
-                    </span>
-                    <span className="font-mono text-xs text-emerald-400 font-semibold">
-                      {item.metrics}
-                    </span>
-                  </div>
-                  <h4 className="font-sans text-lg font-bold uppercase text-offwhite">
-                    {item.title}
-                  </h4>
-                  <p className="font-sans text-xs text-concrete leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-              ))
-            ) : (
-              <div className="space-y-4 font-sans text-xs text-concrete">
-                <div className="p-6 bg-charcoal/80 border border-white/10 space-y-2">
-                  <span className="font-mono text-[10px] text-gold uppercase tracking-widest block">
-                    4D BIM & DIGITAL TWIN
+            {items.map((item) => (
+              <div
+                key={item.id}
+                className="p-6 bg-charcoal/80 border border-white/10 space-y-3 hover:border-gold/50 transition-all duration-300 group"
+              >
+                <div className="flex items-center justify-between border-b border-white/5 pb-2">
+                  <span className="font-mono text-[10px] text-gold uppercase tracking-widest">
+                    {item.tag}
                   </span>
-                  <h4 className="text-base font-bold uppercase text-offwhite">
-                    {language === 'bg' ? 'ПРЕЦИЗНО 3D СКАНИРАНЕ' : 'REALTIME SITE LASER TELEMETRY'}
-                  </h4>
-                  <p className="leading-relaxed">
-                    {language === 'bg'
-                      ? 'Дигиталният модел се обновява ежедневно чрез 3D сканиране с точност до 1 мм.'
-                      : 'Every structural frame is validated against the digital twin before concrete pouring.'}
-                  </p>
+                  <span className="font-mono text-xs text-emerald-400 font-semibold px-2 py-0.5 bg-emerald-950/50 border border-emerald-800/40">
+                    {item.metrics}
+                  </span>
                 </div>
+                <h4 className="font-sans text-lg font-bold uppercase text-offwhite group-hover:text-gold transition-colors">
+                  {item.title}
+                </h4>
+                <p className="font-sans text-xs text-concrete leading-relaxed">
+                  {item.description}
+                </p>
               </div>
-            )}
+            ))}
           </div>
         </div>
       </div>
