@@ -3,7 +3,7 @@
 import React, { Suspense, useState, useEffect, useCallback } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls, PerspectiveCamera } from '@react-three/drei';
-import { ArchitecturalBuilding } from './ArchitecturalBuilding';
+import { ConstructionDiorama3D } from './ConstructionDiorama3D';
 
 interface BlueprintBuildingSceneProps {
   interactive?: boolean;
@@ -45,7 +45,7 @@ export function BlueprintBuildingScene({
       const phaseMap: Record<number, number> = {
         1: 0.0,
         2: 0.35,
-        3: 0.65,
+        3: 0.70,
         4: 1.0,
       };
       setScrollProgress(phaseMap[selectedPhaseIndex] ?? 0);
@@ -62,19 +62,19 @@ export function BlueprintBuildingScene({
     const handleScroll = () => {
       const scrollY = window.scrollY;
       const windowHeight = window.innerHeight;
-      // Map scroll of hero (0 to 1.1 viewport height) to 0.0 -> 1.0 progress
-      const progress = Math.min(1, Math.max(0, scrollY / (windowHeight * 1.0)));
+      // Map scroll of hero (0 to 1.0 viewport height) to 0.0 -> 1.0 explosion progress
+      const progress = Math.min(1, Math.max(0, scrollY / (windowHeight * 0.9)));
       setScrollProgress(progress);
 
       if (onPhaseChange) {
         if (progress < 0.25) {
-          onPhaseChange(1, '01 BLUEPRINT WIREFRAME');
+          onPhaseChange(1, '01 СЪБРАН 3D ОСТРОВ (ASSEMBLED)');
         } else if (progress < 0.5) {
-          onPhaseChange(2, '02 STRUCTURAL FRAME');
+          onPhaseChange(2, '02 ГЕОТЕХНИКА & ФУНДАМЕНТ');
         } else if (progress < 0.75) {
-          onPhaseChange(3, '03 ENVELOPE & GLASS');
+          onPhaseChange(3, '03 ЕТАЖНА КОНСТРУКЦИЯ & КРАН');
         } else {
-          onPhaseChange(4, '04 COMPLETED STRUCTURE');
+          onPhaseChange(4, '04 РАЗГЛОБЕНА СТРАТИГРАФИЯ (EXPLODED)');
         }
       }
     };
@@ -108,18 +108,19 @@ export function BlueprintBuildingScene({
           gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
           className="w-full h-full"
         >
-          <PerspectiveCamera makeDefault position={[5.8, 3.6, 7.2]} fov={38} />
-          
-          <ArchitecturalBuilding
-            scrollProgress={scrollProgress}
+          <PerspectiveCamera makeDefault position={[7.6, 5.2, 8.8]} fov={36} />
+
+          <ConstructionDiorama3D
+            explosionFactor={scrollProgress}
             mousePos={mousePos}
+            autoRotate={true}
           />
 
           {interactive && (
             <OrbitControls
               enableZoom={false}
               enablePan={false}
-              maxPolarAngle={Math.PI / 2 + 0.02}
+              maxPolarAngle={Math.PI / 2 + 0.05}
               minPolarAngle={Math.PI / 6}
               rotateSpeed={0.5}
               dampingFactor={0.05}

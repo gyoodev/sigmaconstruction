@@ -32,23 +32,23 @@ export const translations = {
       scrollPrompt: 'СКРОЛНИ ЗА ИЗСЛЕДВАНЕ',
       hud: {
         coordinates: "43°12' N / 27°55' E",
-        structuralSystem: 'КОНСТРУКТИВНА СИСТЕМА / 42.8M СТОМАНОБЕТОННО ЯДРО',
-        completionYear: 'ЗАВЪРШВАНЕ 2026',
-        bimPhase: 'BIM / ИЗПЪЛНЕНИЕ ФАЗА 04',
-        loadAnalysis: 'АНАЛИЗ НА НАТОВАРВАНЕТО:',
+        structuralSystem: '4D BIM ДИОРАМА / СТРОИТЕЛЕН ОСТРОВ',
+        completionYear: 'АКТИВНА ПЛОЩАДКА',
+        bimPhase: 'BIM / 7-СЛОЙНА СТРАТИГРАФИЯ',
+        loadAnalysis: 'ТЕЛЕМЕТРИЯ НА ТОВАРА:',
         nominal: '100% В НОРМА (LOD 400)',
-        matrixTitle: 'МАТРИЦА НА ДИГИТАЛНИЯ БЛИЗНАК',
+        matrixTitle: '3D СТРОИТЕЛНА ДИОРАМА',
         activeStage: 'АКТИВЕН ЕТАП:',
-        deflection: 'ДОПУСТИМО ОТКЛОНЕНИЕ:',
-        coreAnchors: 'ЯДРЕНИ АНКЕРИ:',
-        postTensioned: 'ПРЕДВАРИТЕЛНО НАПРЕГНАТИ',
-        scrollHint: 'СКРОЛНИ ЗА МАТЕРИАЛИЗИРАНЕ НА СГРАДАТА',
+        deflection: 'СТРОИТЕЛЕН ТОЛЕРАНС:',
+        coreAnchors: 'СТАБИЛИЗИРАНЕ:',
+        postTensioned: 'ДЪЛБОКО ФУНДИРАНЕ',
+        scrollHint: 'СКРОЛНИ ЗА ВЕРТИКАЛНО РАЗГЛОБЯВАНЕ',
         eurocode: 'СЪОТВЕТСТВИЕ С ЕВРОКОД 2, 3 И 8',
         phases: {
-          phase1: '01 ЧЕРТЕЖ, МРЕЖА И ФУНДАМЕНТ (BLUEPRINT)',
-          phase2: '02 СТОМАНОБЕТОНЕН КАРКАС И ЯДРО',
-          phase3: '03 ЕНЕРГИЙНА ФАСАДА И СТЪКЛОПАКЕТИ',
-          phase4: '04 ЗАВЪРШЕНА И ВЪВЕДЕНА В ЕКСПЛОАТАЦИЯ',
+          phase1: '01 СЪБРАН 3D ОСТРОВ (ASSEMBLED)',
+          phase2: '02 ГЕОТЕХНИКА & ТЕЖКА ТЕХНИКА',
+          phase3: '03 ЕТАЖИ, СКЕЛЕ & ФОРМОВКА',
+          phase4: '04 РАЗГЛОБЕНА СТРАТИГРАФИЯ (EXPLODED)',
         },
       },
     },
@@ -249,6 +249,110 @@ export const translations = {
       backProjects: 'КЪМ ВСИЧКИ ОБЕКТИ',
       returnHome: 'НАЧАЛНА СТРАНИЦА',
     },
+    // Legal Full Texts
+    legal: {
+      backHome: 'ОБРАТНО КЪМ НАЧАЛОТО',
+      privacyBadge: 'ПРАВНА ИНФОРМАЦИЯ И GDPR',
+      privacyTitle: 'ПОЛИТИКА ЗА ПОВЕРИТЕЛНОСТ',
+      privacyContent: `В **„Сигма Строителство“ ООД** сигурността и поверителността на вашите лични данни са от първостепенно значение. Настоящата Политика за поверителност описва подробно как събираме, обработваме, съхраняваме и защитаваме вашите данни при посещение на нашия уебсайт, изпращане на запитване за строителна оферта (RFP) или заявяване на инженерна консултация, в пълно съответствие с Общия регламент относно защитата на данните (Регламент (ЕС) 2016/679 - GDPR) и Закона за защита на личните данни на Република България.
+
+### 1. Администратор на лични данни
+Администратор на личните данни, събирани чрез този уебсайт, е:
+- **Наименование:** „Сигма Строителство“ ООД
+- **Седалище и адрес на управление:** гр. София 1000, бул. „Цар Освободител“ 84
+- **ЕИК/БУЛСТАТ:** 201194820
+- **Имейл за контакт по въпроси на поверителността:** dpo@sigmaconstruction.com
+- **Телефон:** +359 2 987 6543
+
+### 2. Какви лични данни събираме
+Ние обработваме само минимално необходимия обем данни за изпълнение на посочените цели:
+- **Данни за контакт при запитване за оферта:** Име и фамилия, служебен или личен имейл адрес, телефонен номер, представлявана компания/инвеститор, вид на строителния обект (жилищен, търговски, индустриален, реновация), ориентировъчен бюджет и описание на проектното задание.
+- **Технически и аналитични данни:** Анонимизирани IP адреси, вид и версия на браузъра, операционна система, резолюция на екрана, времеви отпечатъци на посещението и взаимодействия с 3D архитектурните модели, събирани чрез бисквитки единствено след вашето изрично съгласие.
+
+### 3. Правно основание и цели на обработването
+Вашите лични данни се обработват на следните правни основания:
+1. **Преддоговорни отношения (Чл. 6, ал. 1, б. „б“ от GDPR):** За изготвяне на подробни индикативни строителни оферти, графични анализи и провеждане на предварителни технически консултации по ваше искане.
+2. **Легитимен интерес (Чл. 6, ал. 1, б. „е“ от GDPR):** За гарантиране на киберсигурността на дигиталната ни платформа, предотвратяване на злоупотреби и оптимизиране на производителността на 3D визуализациите.
+3. **Законово задължение (Чл. 6, ал. 1, б. „в“ от GDPR):** За спазване на приложимото българско и европейско строително, счетоводно и данъчно законодателство.
+4. **Изрично съгласие (Чл. 6, ал. 1, б. „а“ от GDPR):** За използване на аналитични и маркетингови бисквитки.
+
+### 4. Срок на съхранение на данните
+- Запитвания за проекти, които не са довели до сключване на договор за строителство, се съхраняват за срок до **24 месеца** от последната комуникация за целите на последващи консултации, след което се заличават или анонимизират.
+- Данни по сключени договори и строителна документация се съхраняват съгласно законоустановените срокове по ЗУТ (Закон за устройство на територията) и ДОПК (до 10 години).
+
+### 5. Предоставяне на данни на трети страни
+„Сигма Строителство“ **не продава, не отдава под наем и не предоставя** вашите лични данни на трети лица за маркетингови цели. Данни могат да бъдат предоставени единствено на:
+- Доставчици на сигурни облачни сървърни услуги (Firebase / Google Cloud) в рамките на ЕС при най-високи стандарти за криптиране (AES-256).
+- Държавни контролни органи, съдебни институции и строителни инспекции, когато това се изисква по силата на императивна правна норма.
+
+### 6. Вашите права съгласно GDPR
+Като субект на данни, вие разполагате с пълен набор от неотменими права:
+- **Право на достъп:** Да поискате потвърждение дали обработваме ваши данни и копие от тях.
+- **Право на коригиране:** Да актуализирате неточни или непълни лични данни.
+- **Право на изтриване („Право да бъдеш забравен“):** Да поискате заличаване на данните, когато отпадне основанието за обработването им.
+- **Право на ограничаване на обработването:** При оспорване на точността на данните.
+- **Право на преносимост:** Да получите данните си в структуриран и машинно четим формат.
+- **Право на възражение:** По всяко време срещу обработване, основано на легитимен интерес.
+- **Право на жалба:** До Комисия за защита на личните данни (КЗЛД), гр. София 1592, бул. „Проф. Цветан Лазаров“ № 2, уебсайт: www.cpdp.bg.
+
+За упражняване на вашите права можете да изпратите писмено заявление на: **privacy@sigmaconstruction.com**.`,
+
+      termsBadge: 'ПРАВНА РАМКА И УСЛОВИЯ',
+      termsTitle: 'ОБЩИ УСЛОВИЯ ЗА ПОЛЗВАНЕ',
+      termsContent: `Добре дошли на официалната дигитална платформа на **„Сигма Строителство“ ООД**. С достъпа, разглеждането и използването на този уебсайт вие потвърждавате, че сте запознати, разбирате и приемате безусловно настоящите Общи условия.
+
+### 1. Интелектуална собственост
+Всички архитектурни визуализации, 3D BIM модели, инженерни чертежи, графични схеми, текстови материали, фотографии на реализирани обекти, лога и софтуерен код на този уебсайт представляват обекти на авторско право и изключителна интелектуална собственост на „Сигма Строителство“ ООД или нейните партньори:
+- **Забрана за копиране:** Всяко възпроизвеждане, копиране, модифициране, разпространение или публично показване на материали без изрично предварително писмено съгласие от „Сигма Строителство“ е строго забранено и представлява нарушение на Закона за авторското право и сродните му права.
+
+### 2. Характер на информацията и запитвания за оферти (RFP)
+- Публикуваните на уебсайта описания на обекти, инженерни технологии, параметри и 3D модели имат изцяло информативен и презентационен характер.
+- Изпращането на онлайн запитване за оферта (RFP) през формуляра за контакт **не представлява сключване на обвързващ договор** за строителство или проектиране. Обвързващи договорни отношения възникват единствено след подписване на официален двустранен писмен договор между упълномощени представители на инвеститора и „Сигма Строителство“.
+
+### 3. Отговорност и гаранции
+- „Сигма Строителство“ полага непрекъснати усилия за поддържане на актуална, точна и технически изчерпателна информация на сайта. Въпреки това, дружеството не гарантира непрекъснатата и безупречна работа на уеб платформата при форсмажорни технически обстоятелства или профилактика.
+- Всички гаранции за качество на извършените строително-монтажни работи (СМР) се уреждат индивидуално в съответните договори съгласно Наредба № 2 за минималните гаранционни срокове в строителството и БДС / Еврокод стандартите.
+
+### 4. Потребителски задължения и сигурност
+Потребителите се задължават:
+- Да предоставят достоверни и коректни данни при попълване на контактните форми.
+- Да не предприемат действия, застрашаващи сигурността на уебсайта, включително опити за неоторизиран достъп до административния CMS панел, разпространение на зловреден код или компрометиране на 3D рендер двигателя.
+
+### 5. Приложимо право и юрисдикция
+За всички въпроси, неуредени в настоящите Общи условия, се прилага действащото законодателство на Република България и Европейския съюз. Всички спорове, произтичащи от ползването на този уебсайт, ще се решават от компетентния съд в град София.`,
+
+      cookiesBadge: 'РЕГЛАМЕНТ ЗА БИСКВИТКИТЕ & GDPR',
+      cookiesTitle: 'ПОЛИТИКА ЗА БИСКВИТКИТЕ',
+      cookiesContent: `Уебсайтът на **„Сигма Строителство“** използва бисквитки (cookies) и сходни технологии за осигуряване на сигурна, бърза и високотехнологична работа на платформата, включително рендиране на интерактивни 3D архитектурни модели. Настоящата политика обяснява какво представляват бисквитките, какви категории използваме и как можете да управлявате вашите предпочитания.
+
+### 1. Какво представляват бисквитките?
+Бисквитките са малки текстови файлове, които се запазват на вашето устройство (компютър, таблет или смартфон) при зареждане на уебстраници. Те позволяват на сайта да разпознава вашето устройство, да запомня езиковите ви предпочитания (Български / English), избраната визуална тема (Тъмна / Светла) и да оптимизира натоварването на графичния процесор при 3D анимации.
+
+### 2. Категории бисквитки, които използваме
+
+#### А. Задължителни системни бисквитки (Essential / Technical)
+Тези бисквитки са строго необходими за коректното функциониране на уебсайта и не могат да бъдат изключени в нашите системи:
+- **\`sigma_theme\`**: Запомня вашите предпочитания за Тъмна или Светла тема.
+- **\`sigma_language\`**: Запомня избрания език на интерфейса (BG / EN).
+- **\`sigma_cookie_consent\`**: Съхранява вашия избор относно категориите бисквитки.
+- **Сигурност и сесии**: Защита срещу CSRF атаки и автентикация в административния CMS панел.
+
+#### Б. Аналитични бисквитки за производителност (Performance / Analytics)
+Тези бисквитки събират анонимна статистическа информация за начина, по който посетителите взаимодействат с уебсайта:
+- Измерване на времето за зареждане на 3D моделите и страниците.
+- Анонимен брой уникални посещения и най-разглеждани строителни обекти.
+- Те се активират **единствено след вашето изрично съгласие** чрез нашия банер за поверителност.
+
+#### В. Маркетингови и таргетиращи бисквитки (Marketing)
+Позволяват представяне на релевантно съдържание за нашите корпоративни обекти и инвестиционни проекти в специализирани дигитални платформи (Google, LinkedIn). Активират се само при изрично одобрение.
+
+### 3. Как да управлявате и изтривате бисквитките?
+- **Чрез банера на сайта:** Можете по всяко време да промените вашите настройки, като натиснете бутона „Настройки на бисквитките“ в долната част на всяка страница.
+- **Чрез настройките на браузъра:** Можете да настроите вашия интернет браузър да блокира или изтрива бисквитките (Chrome, Firefox, Safari, Edge). Имайте предвид, че деактивирането на задължителните бисквитки може да наруши работата на 3D анимациите и превключването на темите.
+
+### 4. Контакт с нас
+При въпроси относно политиката за бисквитките можете да се свържете с нас на: **privacy@sigmaconstruction.com**.`,
+    },
   },
 
   en: {
@@ -282,23 +386,23 @@ export const translations = {
       scrollPrompt: 'SCROLL TO EXPLORE',
       hud: {
         coordinates: "43°12' N / 27°55' E",
-        structuralSystem: 'STRUCTURAL SYSTEM / 42.8M REINFORCED SHEAR CORE',
-        completionYear: 'COMPLETION 2026',
-        bimPhase: 'BIM / EXECUTION PHASE 04',
+        structuralSystem: '4D BIM DIORAMA / FLOATING SITE ISLAND',
+        completionYear: 'ACTIVE SITE',
+        bimPhase: 'BIM / 7-LAYER STRATIGRAPHY',
         loadAnalysis: 'LOAD TELEMETRY:',
         nominal: '100% NOMINAL (LOD 400)',
-        matrixTitle: 'DIGITAL TWIN TELEMETRY MATRIX',
+        matrixTitle: '3D CONSTRUCTION DIORAMA',
         activeStage: 'ACTIVE STAGE:',
-        deflection: 'DEFLECTION TOLERANCE:',
-        coreAnchors: 'CORE ANCHORS:',
-        postTensioned: 'POST-TENSIONED',
-        scrollHint: 'SCROLL TO MATERIALIZE BUILDING',
+        deflection: 'FIELD TOLERANCE:',
+        coreAnchors: 'STABILIZATION:',
+        postTensioned: 'DEEP FOUNDATION MAT',
+        scrollHint: 'SCROLL TO VERTICALLY EXPLODE',
         eurocode: 'EUROCODE 2, 3 & 8 COMPLIANT',
         phases: {
-          phase1: '01 BLUEPRINT, GRID & SUBSTRUCTURE',
-          phase2: '02 STRUCTURAL SHEAR CORE & STEEL FRAME',
-          phase3: '03 HIGH-PERFORMANCE CURTAIN WALL & GLAZING',
-          phase4: '04 COMPLETED STRUCTURE & COMMISSIONING',
+          phase1: '01 ASSEMBLED 3D ISLAND',
+          phase2: '02 GEOTECHNICAL & MACHINERY',
+          phase3: '03 FLOORS, SCAFFOLD & TIMBER',
+          phase4: '04 VERTICAL 3D STRATIGRAPHY (EXPLODED)',
         },
       },
     },
@@ -498,6 +602,107 @@ export const translations = {
       desc: 'The requested blueprint coordinate cannot be located in the Sigma structural database. It may have been relocated or archived.',
       backProjects: 'BACK TO ALL PROJECTS',
       returnHome: 'RETURN HOME',
+    },
+    // Legal Full Texts
+    legal: {
+      backHome: 'BACK TO HOME',
+      privacyBadge: 'LEGAL & REGULATORY DISCLOSURE',
+      privacyTitle: 'PRIVACY POLICY (GDPR)',
+      privacyContent: `At **Sigma Construction Ltd.**, the protection of your personal data and corporate confidentiality is of utmost importance. This Privacy Policy details how we collect, process, retain, and safeguard your data when interacting with our digital platform, submitting Requests for Proposals (RFP), or booking structural consultations, in compliance with the General Data Protection Regulation (Regulation (EU) 2016/679 - GDPR).
+
+### 1. Data Controller
+The Data Controller for information collected through this website is:
+- **Entity:** Sigma Construction Ltd.
+- **Registered Office:** 84 Tsar Osvoboditel Blvd., Sofia 1000, Bulgaria
+- **Corporate ID:** 201194820
+- **Data Protection Office:** dpo@sigmaconstruction.com
+- **Telephone:** +359 2 987 6543
+
+### 2. Information We Collect
+We collect only the minimum necessary data to fulfill the specified operational purposes:
+- **Project Consultation & RFP Inquiries:** Full name, business email address, phone number, company/organization, project typology (Residential, Commercial, Industrial, Infrastructure), estimated investment budget, and scope brief.
+- **Technical & Device Telemetry:** Anonymized IP addresses, browser specifications, viewport resolution, session timestamps, and 3D architectural viewport interaction telemetry collected via GDPR-compliant cookies upon explicit consent.
+
+### 3. Legal Bases and Purposes of Processing
+Your data is processed strictly under the following GDPR legal bases:
+1. **Pre-contractual Steps (Art. 6(1)(b) GDPR):** To formulate preliminary structural tenders, scheduling estimates, and engineering feasibility studies upon your request.
+2. **Legitimate Interests (Art. 6(1)(f) GDPR):** To safeguard our digital infrastructure, prevent fraudulent inquiries, and optimize 3D BIM rendering performance.
+3. **Legal Obligations (Art. 6(1)(c) GDPR):** Compliance with statutory construction, accounting, and anti-money laundering regulations.
+4. **Consent (Art. 6(1)(a) GDPR):** For analytical and optional performance cookies.
+
+### 4. Data Retention Periods
+- Project inquiries that do not result in an active construction contract are retained for up to **24 months** for follow-up feasibility referencing, after which they are permanently purged or anonymized.
+- Contractual and project engineering records are archived in compliance with statutory Bulgarian Spatial Development Act (ZUT) mandates for up to 10 years.
+
+### 5. Third-Party Disclosures
+Sigma Construction **does not sell, lease, or distribute** your data to third parties. Data is processed exclusively by:
+- Enterprise cloud and database hosting infrastructure (Firebase / Google Cloud EU Data Centers) secured with AES-256 encryption.
+- Statutory regulatory authorities and municipal construction inspectorates solely when mandated by binding law.
+
+### 6. Your Rights Under GDPR
+As a data subject, you hold the following rights:
+- **Right of Access & Rectification:** Request verification and correction of your personal data.
+- **Right to Erasure ("Right to be Forgotten"):** Request permanent deletion when data is no longer necessary.
+- **Right to Data Portability:** Receive your information in a structured, machine-readable format.
+- **Right to Lodge a Complaint:** With the supervisory authority (Bulgarian Commission for Personal Data Protection - www.cpdp.bg).
+
+To exercise any data protection rights, please contact our DPO at: **privacy@sigmaconstruction.com**.`,
+
+      termsBadge: 'LEGAL FRAMEWORK & TERMS',
+      termsTitle: 'TERMS OF SERVICE',
+      termsContent: `Welcome to the official web application of **Sigma Construction Ltd.** By accessing, browsing, or utilizing this website, you confirm that you have read, understood, and agreed to be bound by these Terms of Service.
+
+### 1. Intellectual Property Rights
+All architectural visualizations, 3D BIM structural models, engineering schematics, project photography, brand hallmarks, and underlying software code hosted on this domain are the exclusive intellectual property of Sigma Construction Ltd. or its licensors:
+- **Restrictions:** Unauthorized reproduction, reverse-engineering, distribution, or commercial exploitation of any site content without prior written consent is strictly prohibited under international copyright conventions and EU intellectual property directives.
+
+### 2. Nature of Information & RFPs
+- All project portfolios, structural metrics, materials specifications, and 3D digital twins displayed on the website are for illustrative and technical portfolio presentation purposes.
+- Submitting an inquiry or Request for Proposal (RFP) through our digital forms **does not constitute a binding construction or general contracting contract**. Legal obligations arise solely upon the execution of formal, written bilateral agreements signed by authorized corporate signatories.
+
+### 3. Warranty and Disclaimers
+- While Sigma Construction ensures the highest fidelity of information on this website, digital content is provided on an "as is" basis without warranties of uninterrupted uptime during scheduled infrastructure maintenance.
+- Construction guarantees and structural warranties for physical assets are governed exclusively by formal contract agreements, Eurocodes, and statutory regulatory warranties.
+
+### 4. Acceptable Use
+Users agree not to:
+- Submit inaccurate, deceptive, or malicious project inquiries.
+- Attempt unauthorized penetration, reverse-engineering, or unauthorized access to the executive CMS portal or Firebase database.
+
+### 5. Governing Law and Jurisdiction
+These Terms of Service are governed by and construed in accordance with the laws of the Republic of Bulgaria and the European Union. Any disputes arising in connection with this website shall be subject to the exclusive jurisdiction of the competent courts in Sofia, Bulgaria.`,
+
+      cookiesBadge: 'COOKIE REGULATION & GDPR',
+      cookiesTitle: 'COOKIE POLICY & PREFERENCES',
+      cookiesContent: `The **Sigma Construction** website utilizes cookies and associated web technologies to provide a high-performance, secure digital experience, including real-time 3D architectural rendering. This policy explains what cookies are, the classifications we employ, and how you can exercise full control over your preferences.
+
+### 1. What Are Cookies?
+Cookies are small text data files saved on your computer or mobile device upon loading web pages. They enable the platform to remember your selected interface language (Bulgarian / English), your visual aesthetic mode (Dark / Light theme), and cache 3D shaders for optimal GPU efficiency.
+
+### 2. Categories of Cookies Deployed
+
+#### A. Essential Technical Cookies (Strictly Necessary)
+These cookies are critical to site stability and navigation and cannot be switched off:
+- **\`sigma_theme\`**: Preserves user selection of Dark or Light mode.
+- **\`sigma_language\`**: Retains user locale preference (BG / EN).
+- **\`sigma_cookie_consent\`**: Logs your cookie preference status.
+- **Security & CMS Session Verification**: Prevents CSRF exploits and maintains secure administrative tokens.
+
+#### B. Analytics & Performance Cookies
+These cookies collect aggregated, anonymous telemetry on website interactions:
+- Measure 3D canvas rendering frame rates and page speed metrics.
+- Track aggregate project portfolio page views to optimize engineering documentation delivery.
+- Deployed **only upon explicit user consent** through our consent controller.
+
+#### C. Marketing Preferences
+Used to tailor executive project showcases to qualified institutional investors. Deployed only upon explicit user consent.
+
+### 3. Managing Your Cookie Preferences
+- **On-Site Controller:** You may review or modify your cookie consent status at any time via the "Cookie Policy" settings modal in our footer.
+- **Browser Controls:** You can configure your browser (Google Chrome, Mozilla Firefox, Apple Safari, Microsoft Edge) to reject or delete cookies. Please note that disabling essential cookies may impact 3D model initialization.
+
+### 4. Inquiries & Contact
+For inquiries regarding our Cookie Policy, please contact our data team at: **privacy@sigmaconstruction.com**.`,
     },
   },
 };

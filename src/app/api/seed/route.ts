@@ -1,36 +1,30 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 import { seedFirestoreDatabase } from '@/lib/firebase/seed';
 
-export async function GET(req: NextRequest) {
+export async function GET() {
   try {
     const result = await seedFirestoreDatabase();
-    return NextResponse.json(result, { status: result.success ? 200 : 207 });
+    return NextResponse.json(result);
   } catch (error: any) {
-    console.error('Seed API error:', error);
     return NextResponse.json(
       {
         success: false,
-        error: error.message || 'Failed to seed Firestore',
+        error: error.message || 'Unknown error occurred while seeding Firestore database',
       },
       { status: 500 }
     );
   }
 }
 
-export async function POST(req: NextRequest) {
+export async function POST() {
   try {
-    const body = await req.json().catch(() => ({}));
-    const result = await seedFirestoreDatabase({
-      adminEmail: body.adminEmail,
-      adminPassword: body.adminPassword,
-    });
-    return NextResponse.json(result, { status: result.success ? 200 : 207 });
+    const result = await seedFirestoreDatabase();
+    return NextResponse.json(result);
   } catch (error: any) {
-    console.error('Seed API error:', error);
     return NextResponse.json(
       {
         success: false,
-        error: error.message || 'Failed to seed Firestore',
+        error: error.message || 'Unknown error occurred while seeding Firestore database',
       },
       { status: 500 }
     );
