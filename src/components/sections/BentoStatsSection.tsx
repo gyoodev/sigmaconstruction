@@ -8,14 +8,28 @@ import {
   Cpu,
   ShieldCheck,
   HardHat,
-  Sparkles,
-  ArrowUpRight,
-  TrendingUp,
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
+import { StatItem } from '@/lib/types/content';
 
-export function BentoStatsSection() {
+interface BentoStatsSectionProps {
+  stats?: StatItem[];
+}
+
+export function BentoStatsSection({ stats }: BentoStatsSectionProps = {}) {
   const { t, language } = useLanguage();
+
+  const stat1Value = stats?.[0]?.value ? parseInt(stats[0].value, 10) || 15 : 15;
+  const stat1Suffix = stats?.[0]?.suffix ?? '+';
+
+  const stat2Value = stats?.[1]?.value ? parseInt(stats[1].value, 10) || 120 : 120;
+  const stat2Suffix = stats?.[1]?.suffix ?? '+';
+
+  const stat3Value = stats?.[3]?.value ? parseInt(stats[3].value, 10) || 98 : 98;
+  const stat3Suffix = stats?.[3]?.suffix ?? '%';
+
+  const stat4Value = stats?.[2]?.value ? parseInt(stats[2].value, 10) || 48 : 48;
+  const stat4Suffix = stats?.[2]?.suffix ?? '';
 
   return (
     <section className="relative w-full py-32 bg-obsidian text-offwhite border-t border-white/5 overflow-hidden">
@@ -49,7 +63,7 @@ export function BentoStatsSection() {
             </div>
             <div className="my-8">
               <div className="font-mono text-5xl sm:text-6xl font-black text-offwhite tracking-tight">
-                <StatCounter value={15} suffix="+" />
+                <StatCounter value={stat1Value} suffix={stat1Suffix} />
               </div>
               <span className="font-sans text-sm font-bold text-gold uppercase mt-2 block">
                 {language === 'bg' ? 'ГОДИНИ ИНЖЕНЕРЕН ОПИТ' : 'YEARS STRUCTURAL EXPERIENCE'}
@@ -74,7 +88,7 @@ export function BentoStatsSection() {
             </div>
             <div className="my-8">
               <div className="font-mono text-5xl sm:text-6xl font-black text-offwhite tracking-tight">
-                <StatCounter value={120} suffix="+" />
+                <StatCounter value={stat2Value} suffix={stat2Suffix} />
               </div>
               <span className="font-sans text-sm font-bold text-gold uppercase mt-2 block">
                 {language === 'bg' ? 'ЗАВЪРШЕНИ ОБЕКТА' : 'COMPLETED CAPITAL ASSETS'}
@@ -99,7 +113,7 @@ export function BentoStatsSection() {
             </div>
             <div className="my-8">
               <div className="font-mono text-5xl sm:text-6xl font-black text-offwhite tracking-tight">
-                <StatCounter value={98} suffix="%" />
+                <StatCounter value={stat3Value} suffix={stat3Suffix} />
               </div>
               <span className="font-sans text-sm font-bold text-gold uppercase mt-2 block">
                 {language === 'bg' ? 'ТОЧНОСТ В СРОКОВЕТЕ' : 'ON-TIME HANDOVER RATE'}
@@ -133,7 +147,7 @@ export function BentoStatsSection() {
 
             <div className="flex flex-col items-start sm:items-end flex-shrink-0">
               <div className="font-mono text-4xl sm:text-5xl font-black text-gold">
-                <StatCounter value={48} suffix="" />
+                <StatCounter value={stat4Value} suffix={stat4Suffix} />
               </div>
               <span className="font-mono text-xs text-concrete uppercase mt-1">
                 {language === 'bg' ? 'СТРОИТЕЛНИ ИНЖЕНЕРИ НА ТЕРЕН' : 'FIELD STRUCTURAL ENGINEERS'}
