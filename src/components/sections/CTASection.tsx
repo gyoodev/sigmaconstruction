@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, PhoneCall, Mail } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { CTAContent } from '@/lib/types/content';
 import { MagneticButton } from '../ui/MagneticButton';
 import { useLanguage } from '@/context/LanguageContext';
@@ -12,11 +12,12 @@ interface CTASectionProps {
 }
 
 export function CTASection({ content }: CTASectionProps) {
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
 
-  const headline = language === 'bg' ? t.cta.heading : (content?.headline || t.cta.heading);
-  const subheadline = language === 'bg' ? t.cta.subtitle : (content?.subheadline || t.cta.subtitle);
-  const primaryText = language === 'bg' ? t.cta.primaryBtn : (content?.primaryButtonText || t.cta.primaryBtn);
+  const headline = t.cta.heading;
+  const subheadline = t.cta.subtitle;
+  const primaryText = t.cta.primaryBtn;
+  const secondaryText = t.cta.secondaryBtn;
 
   return (
     <section className="relative w-full py-32 bg-obsidian text-offwhite border-t border-white/5 overflow-hidden">
@@ -51,7 +52,7 @@ export function CTASection({ content }: CTASectionProps) {
 
           <Link href={content?.secondaryButtonLink || '/contact'}>
             <MagneticButton className="px-8 py-5 bg-charcoal hover:bg-white/10 text-offwhite font-mono text-xs uppercase tracking-widest border border-white/10">
-              <span>{t.cta.secondaryBtn}</span>
+              <span>{secondaryText}</span>
             </MagneticButton>
           </Link>
         </div>

@@ -11,7 +11,7 @@ interface IntroSectionProps {
 
 export function IntroSection({ content }: IntroSectionProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -20,11 +20,11 @@ export function IntroSection({ content }: IntroSectionProps) {
 
   const y = useTransform(scrollYProgress, [0, 1], [50, -50]);
 
-  const line1 = language === 'bg' ? t.intro.headline1 : (content?.headlineLine1 || t.intro.headline1);
-  const line2 = language === 'bg' ? t.intro.headline2 : (content?.headlineLine2 || t.intro.headline2);
-  const line3 = language === 'bg' ? t.intro.headline3 : (content?.headlineLine3 || t.intro.headline3);
-  const line4 = language === 'bg' ? t.intro.headline4 : (content?.headlineLine4 || t.intro.headline4);
-  const bodyText = language === 'bg' ? t.intro.body : (content?.body || t.intro.body);
+  const line1 = t.intro.headline1;
+  const line2 = t.intro.headline2;
+  const line3 = t.intro.headline3;
+  const line4 = t.intro.headline4;
+  const bodyText = t.intro.body;
 
   return (
     <section

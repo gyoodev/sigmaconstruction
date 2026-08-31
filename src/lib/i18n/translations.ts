@@ -95,6 +95,13 @@ export const translations = {
       galleryHint: 'КЛИКНЕТЕ ВЪРХУ СНИМКА ЗА ГОЛЯМ ФОРМАТ',
       prevProject: 'ПРЕДИШЕН ПРОЕКТ',
       nextProject: 'СЛЕДВАЩ ПРОЕКТ',
+      archiveHeader: 'ПОРТФОЛИО АРХИВ / 2024 — 2026',
+      archiveTitle: 'ИЗБРАНИ ПРОЕКТИ',
+      archiveDesc: 'Всяка структура в нашето портфолио е доказателство за конструктивни изчисления, безпроблемна интеграция на ОВК/ВиК и трайно майсторство.',
+      statBuiltArea: 'ОБЩА РЗП:',
+      statSeismic: 'СЕИЗМИЧНА ЗОНА:',
+      statStandard: 'СТАНДАРТ ЗА КАЧЕСТВО:',
+      statBim: 'BIM ЖИЗНЕН ЦИКЪЛ:',
     },
     // Services
     services: {
@@ -102,12 +109,36 @@ export const translations = {
       heading: 'ДИСЦИПЛИНИ И УСЛУГИ',
       exploreAll: 'ВИЖ ВСИЧКИ УСЛУГИ',
       specsDeliverables: 'СПЕЦИФИКАЦИИ И РЕЗУЛТАТИ',
+      headerBadge: 'ДИСЦИПЛИНИ И ВЪЗМОЖНОСТИ',
+      headerTitle: 'УСЛУГИ И ЕКСПЕРТИЗА',
+      headerDesc: 'От геотехнически изкопи до 4D BIM дигитални близнаци, Сигма осигурява цялостно главно изпълнение с хирургическа прецизност.',
+      modelBadge: 'ИНТЕГРИРАН МОДЕЛ НА ИЗПЪЛНЕНИЕ',
+      modelTitle: 'ПЪЛЕН СПЕКТЪР ТЕХНИЧЕСКО СЪВЪРШЕНСТВО',
       zeroDefectTitle: 'НУЛЕВ ДЕФЕКТ ПРИ ПРЕДАВАНЕ',
       zeroDefectDesc: 'Всяка фаза се проверява чрез 3D лазерно сканиране и контролни бетонни проби преди подписване на акт.',
       directCraftTitle: 'ПРЯКО МАЙСТОРСТВО',
       directCraftDesc: 'Собствени екипи за стоманени конструкции, видим архитектурен бетон и прецизни фасадни системи.',
       warrantyTitle: 'ДЪЛГОСРОЧНА ГАРАНЦИЯ',
       warrantyDesc: '10-годишна конструктивна гаранция, подкрепена от постоянен мониторинг на дигиталния близнак.',
+    },
+    // About
+    about: {
+      badge: 'НАСЛЕДСТВО И ФИЛОСОФИЯ',
+      title: 'ПОСТРОЕНО ВЪРХУ ПРЕЦИЗНОСТ.',
+      titleHighlight: 'ВОДЕНО ОТ ПРОГРЕС.',
+      labBadge: 'ЦЕНТРАЛА И ИНЖЕНЕРНА ЛАБОРАТОРИЯ / СОФИЯ',
+      visionTitle: 'КОНСТРУКТИВЕН АВТОРИТЕТ ОТ 2011',
+      visionP1: 'Основана като специализирано конструктивно бюро, Сигма се разви в лидер за комплексно главно изпълнение в Югоизточна Европа.',
+      visionP2: 'Ние премахваме пропастта между архитектурната визия и строителната площадка чрез 4D BIM координация и строг контрол на качеството.',
+      metrics: {
+        zeroLostTime: '0 ИНЦИДЕНТА СЪС ЗАГУБА НА ВРЕМЕ',
+        tolerance: '±1.5MM СТРОИТЕЛЕН ТОЛЕРАНС',
+        isoCertified: 'ISO 9001 / ISO 14001 СЕРТИФИЦИРАНИ',
+      },
+      timelineBadge: 'ХРОНОЛОГИЯ НА РАЗВИТИЕТО',
+      timelineTitle: '15 ГОДИНИ ИНЖЕНЕРНИ ПОСТИЖЕНИЯ',
+      teamBadge: 'РЪКОВОДЕН ЕКИП',
+      teamTitle: 'ГЛАВНИ ИНЖЕНЕРИ И ДИРЕКТОРИ',
     },
     // Process
     process: {
@@ -196,6 +227,7 @@ export const translations = {
       terms: 'Условия за ползване',
       cookies: 'Бисквитки',
       cmsPortal: 'CMS Вход',
+      hqLocation: 'ЦЕНТРАЛА: СОФИЯ / ВАРНА, БЪЛГАРИЯ',
     },
     // Cookie banner
     cookies: {
@@ -273,7 +305,7 @@ export const translations = {
     // Intro
     intro: {
       eyebrow: 'DISCIPLINE & VISION',
-      ipd: 'INTEGRATED PROJECT DELIVERY',
+      ipd: 'INTEGRATED PROJECT DELIVERY (IPD)',
       fea: 'NONLINEAR STRUCTURAL CALCULUS',
       headline1: 'CONSTRUCTION IS MORE',
       headline2: 'THAN BUILDING.',
@@ -313,6 +345,13 @@ export const translations = {
       galleryHint: 'CLICK IMAGE FOR FULLSCREEN LIGHTBOX',
       prevProject: 'PREVIOUS PROJECT',
       nextProject: 'NEXT PROJECT',
+      archiveHeader: 'PORTFOLIO ARCHIVE / 2024 — 2026',
+      archiveTitle: 'SELECTED PROJECTS',
+      archiveDesc: 'Every structure in our portfolio is a testament to structural calculus, seamless MEP integration, and craftsmanship that endures.',
+      statBuiltArea: 'TOTAL BUILT AREA:',
+      statSeismic: 'SEISMIC ZONE:',
+      statStandard: 'QUALITY STANDARD:',
+      statBim: 'BIM LIFECYCLE:',
     },
     // Services
     services: {
@@ -320,12 +359,36 @@ export const translations = {
       heading: 'DISCIPLINES & SERVICES',
       exploreAll: 'EXPLORE ALL SERVICES',
       specsDeliverables: 'SPECIFICATIONS & DELIVERABLES',
+      headerBadge: 'DISCIPLINES & CAPABILITIES',
+      headerTitle: 'SERVICES & EXPERTISE',
+      headerDesc: 'From geotechnical ground breaking to 4D BIM digital twins, Sigma Construction provides integrated general contracting with surgical engineering precision.',
+      modelBadge: 'INTEGRATED DELIVERY MODEL',
+      modelTitle: 'FULL SPECTRUM TECHNICAL EXCELLENCE',
       zeroDefectTitle: 'ZERO DEFECT HANDOVER',
       zeroDefectDesc: 'Every phase is verified through automated laser scanning and concrete core testing prior to progress sign-off.',
       directCraftTitle: 'DIRECT CRAFTSMANSHIP',
       directCraftDesc: 'In-house teams for structural steel fabrication, architectural exposed concrete, and high-precision envelope glazing.',
       warrantyTitle: 'LIFETIME GUARANTEE',
       warrantyDesc: '10-year comprehensive structural warranty backed by continuous digital twin health monitoring.',
+    },
+    // About
+    about: {
+      badge: 'HERITAGE & PHILOSOPHY',
+      title: 'BUILT ON PRECISION.',
+      titleHighlight: 'DRIVEN BY PROGRESS.',
+      labBadge: 'HEADQUARTERS & STRUCTURAL ENGINEERING LAB / SOFIA',
+      visionTitle: 'STRUCTURAL AUTHORITY SINCE 2011',
+      visionP1: 'Founded as a specialized structural engineering practice, Sigma has expanded into a full-service general contractor delivering landmark capital projects across Southeast Europe.',
+      visionP2: 'We bridge the divide between bold architectural vision and field reality through 4D BIM constructability analysis, direct trade supervision, and uncompromising quality assurance.',
+      metrics: {
+        zeroLostTime: '0 LOST TIME INCIDENTS',
+        tolerance: '±1.5MM FIELD TOLERANCE',
+        isoCertified: 'ISO 9001 / ISO 14001 CERTIFIED',
+      },
+      timelineBadge: 'HISTORICAL MILESTONES',
+      timelineTitle: '15 YEARS OF ENGINEERING MILESTONES',
+      teamBadge: 'LEADERSHIP TEAM',
+      teamTitle: 'PRINCIPALS & STRUCTURAL DIRECTORS',
     },
     // Process
     process: {
@@ -414,6 +477,7 @@ export const translations = {
       terms: 'Terms',
       cookies: 'Cookie Policy',
       cmsPortal: 'CMS Portal',
+      hqLocation: 'HEADQUARTERS: SOFIA / VARNA, BULGARIA',
     },
     // Cookie banner
     cookies: {

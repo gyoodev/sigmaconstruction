@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
-type Theme = 'dark' | 'light';
+export type Theme = 'dark' | 'light';
 
 interface ThemeContextType {
   theme: Theme;
@@ -18,8 +18,10 @@ const ThemeContext = createContext<ThemeContextType>({
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>('dark');
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
     const saved = localStorage.getItem('sigma_theme') as Theme | null;
     if (saved === 'dark' || saved === 'light') {
       setThemeState(saved);
@@ -30,13 +32,16 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const applyTheme = (t: Theme) => {
+    if (typeof document === 'undefined') return;
     const root = document.documentElement;
     if (t === 'light') {
       root.classList.remove('dark');
       root.classList.add('light');
+      root.style.colorScheme = 'light';
     } else {
       root.classList.remove('light');
       root.classList.add('dark');
+      root.style.colorScheme = 'dark';
     }
   };
 
