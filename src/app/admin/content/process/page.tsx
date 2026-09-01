@@ -17,7 +17,7 @@ export default function AdminProcessContentPage() {
   useEffect(() => {
     async function load() {
       const data = await getContentSection('process', INITIAL_PROCESS_STAGES);
-      setStages(data);
+      setStages(Array.isArray(data) && data.length > 0 ? data : INITIAL_PROCESS_STAGES);
     }
     load();
   }, []);

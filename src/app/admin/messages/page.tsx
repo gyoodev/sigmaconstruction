@@ -76,11 +76,15 @@ export default function AdminMessagesPage() {
   };
 
   const filteredMessages = messages.filter((m) => {
+    const mName = m.name || '';
+    const mEmail = m.email || '';
+    const mCompany = m.company || '';
+    const mMessage = m.message || '';
     const matchesSearch =
-      m.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      m.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      (m.company && m.company.toLowerCase().includes(searchTerm.toLowerCase())) ||
-      m.message.toLowerCase().includes(searchTerm.toLowerCase());
+      mName.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      mEmail.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      mCompany.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      mMessage.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesStatus = statusFilter === 'ALL' || m.status === statusFilter;
     return matchesSearch && matchesStatus;
   });

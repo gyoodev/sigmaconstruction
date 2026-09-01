@@ -215,13 +215,13 @@ export async function getServices(): Promise<Service[]> {
 
 export async function getPublishedServices(): Promise<Service[]> {
   try {
-    if (!db) return localServices.filter((s) => s.published);
+    if (!db) return localServices.filter((s) => s.published !== false);
     const colRef = collection(db, 'services');
     const snapshot = await getDocs(colRef);
     if (!snapshot.empty) {
       const items = snapshot.docs
         .map((d) => ({ id: d.id, ...d.data() } as Service))
-        .filter((s) => s.published !== false && s.status !== 'DRAFT')
+        .filter((s) => s.published !== false)
         .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
       localServices = items;
       return items;
@@ -229,7 +229,7 @@ export async function getPublishedServices(): Promise<Service[]> {
   } catch (err) {
     console.warn('Firestore getPublishedServices notice:', err);
   }
-  return localServices.filter((s) => s.published !== false && s.status !== 'DRAFT');
+  return localServices.filter((s) => s.published !== false);
 }
 
 export async function getServiceById(id: string): Promise<Service | null> {

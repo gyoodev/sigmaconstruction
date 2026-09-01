@@ -17,7 +17,7 @@ export default function AdminTechContentPage() {
   useEffect(() => {
     async function load() {
       const data = await getContentSection('technology', INITIAL_TECH_HIGHLIGHTS);
-      setHighlights(data);
+      setHighlights(Array.isArray(data) && data.length > 0 ? data : INITIAL_TECH_HIGHLIGHTS);
     }
     load();
   }, []);

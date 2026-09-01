@@ -97,10 +97,13 @@ export default function AdminProjectsPage() {
   };
 
   const filteredProjects = projects.filter((p) => {
+    const pName = p.name || '';
+    const pLocation = p.location || '';
+    const pNumber = p.projectNumber || '';
     const matchesSearch =
-      p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      p.location.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      p.projectNumber.toLowerCase().includes(searchTerm.toLowerCase());
+      pName.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      pLocation.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      pNumber.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesCategory = categoryFilter === 'ALL' || p.category === categoryFilter;
     const matchesStatus = statusFilter === 'ALL' || p.status === statusFilter;
     return matchesSearch && matchesCategory && matchesStatus;

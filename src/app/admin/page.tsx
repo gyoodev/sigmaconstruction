@@ -82,19 +82,22 @@ export default function AdminDashboardPage() {
     loadData();
   }, []);
 
-  const totalProjects = projects.length;
-  const publishedProjects = projects.filter((p) => p.status === 'PUBLISHED').length;
-  const draftProjects = projects.filter((p) => p.status === 'DRAFT').length;
-  const unreadMessages = messages.filter((m) => m.status === 'NEW').length;
+  const safeProjects = Array.isArray(projects) ? projects : [];
+  const safeMessages = Array.isArray(messages) ? messages : [];
+  const totalProjects = safeProjects.length;
+  const publishedProjects = safeProjects.filter((p) => p.status === 'PUBLISHED').length;
+  const draftProjects = safeProjects.filter((p) => p.status === 'DRAFT').length;
+  const unreadMessages = safeMessages.filter((m) => m.status === 'NEW').length;
 
   // Category distribution data for chart
   const categoryData = React.useMemo(() => {
     const counts: Record<string, number> = {};
-    for (const p of projects) {
-      counts[p.category] = (counts[p.category] || 0) + 1;
+    for (const p of safeProjects) {
+      const cat = p?.category || 'General';
+      counts[cat] = (counts[cat] || 0) + 1;
     }
     return Object.entries(counts).map(([name, value]) => ({ name, value }));
-  }, [projects]);
+  }, [safeProjects]);
 
   return (
     <div className="space-y-8">

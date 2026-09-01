@@ -21,8 +21,8 @@ export default function AdminAboutContentPage() {
         getContentSection('timeline', INITIAL_TIMELINE),
         getContentSection('team', INITIAL_TEAM),
       ]);
-      setTimeline(tl);
-      setTeam(tm);
+      setTimeline(Array.isArray(tl) && tl.length > 0 ? tl : INITIAL_TIMELINE);
+      setTeam(Array.isArray(tm) && tm.length > 0 ? tm : INITIAL_TEAM);
     }
     load();
   }, []);
