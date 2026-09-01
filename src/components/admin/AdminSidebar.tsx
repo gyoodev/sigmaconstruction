@@ -20,6 +20,7 @@ import {
   Layers,
   Cpu,
   Compass,
+  ShieldCheck,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
@@ -33,13 +34,22 @@ export function AdminSidebar({
 }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { logout, adminProfile } = useAuth();
+  const { logout, adminProfile, user } = useAuth();
   const { t, language } = useLanguage();
 
   const handleLogout = async () => {
     await logout();
     router.push('/admin/login');
   };
+
+  // Resolve active username & role
+  const username =
+    adminProfile?.displayName ||
+    user?.displayName ||
+    (user?.email ? user.email.split('@')[0] : 'Admin');
+
+  const roleName = language === 'bg' ? 'АДМИНИСТРАТОР' : 'ADMIN';
+  const avatarLetter = (username.charAt(0) || 'A').toUpperCase();
 
   const navSections = [
     {
@@ -156,15 +166,17 @@ export function AdminSidebar({
       {/* Sidebar Footer User Info & Logout */}
       <div className="p-4 border-t border-white/10 bg-obsidian/40 flex items-center justify-between">
         <div className="flex items-center gap-2.5 overflow-hidden">
-          <div className="w-8 h-8 rounded-full bg-gold/20 border border-gold/40 flex items-center justify-center text-gold font-mono text-xs font-bold flex-shrink-0">
-            A
+          <div className="w-8 h-8 rounded-full bg-gold/20 border border-gold/40 flex items-center justify-center text-gold font-mono text-xs font-bold flex-shrink-0 relative">
+            {avatarLetter}
+            <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 bg-emerald-500 rounded-full border border-charcoal animate-pulse" />
           </div>
-          <div className="overflow-hidden text-xs">
-            <span className="font-sans font-medium text-offwhite block truncate">
-              {adminProfile?.displayName || (language === 'bg' ? 'Администратор' : 'Administrator')}
+          <div className="overflow-hidden text-xs space-y-0.5">
+            <span className="font-sans font-bold text-offwhite block truncate">
+              {username}
             </span>
-            <span className="font-mono text-[9px] text-gold uppercase tracking-wider block">
-              {language === 'bg' ? 'РОЛЯ: АДМИН' : 'ROLE: ADMIN'}
+            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-gold/10 border border-gold/30 rounded-xs font-mono text-[8px] font-bold text-gold uppercase tracking-wider shadow-sm shadow-gold/5">
+              <ShieldCheck className="w-2.5 h-2.5 text-gold animate-pulse" />
+              <span>{roleName}</span>
             </span>
           </div>
         </div>
@@ -172,7 +184,7 @@ export function AdminSidebar({
         <button
           onClick={handleLogout}
           title={t.admin?.signOut || 'Log out of CMS'}
-          className="p-2 text-concrete hover:text-rose-400 transition-colors"
+          className="p-2 text-concrete hover:text-rose-400 hover:bg-white/5 border border-transparent hover:border-white/10 transition-colors"
         >
           <LogOut className="w-4 h-4" />
         </button>
