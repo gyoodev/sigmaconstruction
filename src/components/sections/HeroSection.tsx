@@ -1,11 +1,10 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowRight, ChevronDown, Compass, ShieldCheck, Sparkles, Building, Layers, CheckCircle2 } from 'lucide-react';
-import { BlueprintBuildingScene } from '../3d/BlueprintBuildingScene';
-import { HeroHUD } from '../3d/HeroHUD';
+import { ArrowRight, ChevronDown } from 'lucide-react';
+import { KineticCadBlueprintHero } from '../hero/KineticCadBlueprintHero';
 import { MagneticButton } from '../ui/MagneticButton';
 import { HeroContent } from '@/lib/types/content';
 import { useLanguage } from '@/context/LanguageContext';
@@ -16,11 +15,7 @@ interface HeroSectionProps {
 
 export function HeroSection({ content }: HeroSectionProps) {
   const { t, language } = useLanguage();
-  const [activePhaseIndex, setActivePhaseIndex] = useState(1);
-  const [activeStageText, setActiveStageText] = useState(t.hero.hud.phases.phase1);
   const [selectedPhaseIndex, setSelectedPhaseIndex] = useState<number | undefined>(undefined);
-  const [explosionFactor, setExplosionFactor] = useState(0);
-  const [autoRotate, setAutoRotate] = useState(true);
 
   const eyebrow = t.hero.eyebrow;
   const title1 = t.hero.titleLine1;
@@ -28,35 +23,6 @@ export function HeroSection({ content }: HeroSectionProps) {
   const subtitle = t.hero.subtitle;
   const primaryCta = t.hero.exploreProjects;
   const secondaryCta = t.hero.startProject;
-
-  const getPhaseText = (phaseIndex: number) => {
-    switch (phaseIndex) {
-      case 1:
-        return t.hero.hud.phases.phase1;
-      case 2:
-        return t.hero.hud.phases.phase2;
-      case 3:
-        return t.hero.hud.phases.phase3;
-      case 4:
-        return t.hero.hud.phases.phase4;
-      default:
-        return t.hero.hud.phases.phase1;
-    }
-  };
-
-  useEffect(() => {
-    setActiveStageText(getPhaseText(activePhaseIndex));
-  }, [language, activePhaseIndex]);
-
-  const handlePhaseChange = (phaseIndex: number) => {
-    setActivePhaseIndex(phaseIndex);
-    setActiveStageText(getPhaseText(phaseIndex));
-  };
-
-  const handleSelectPhase = (phaseIdx: number) => {
-    setSelectedPhaseIndex(phaseIdx);
-    handlePhaseChange(phaseIdx);
-  };
 
   const trustMetrics = [
     { label: language === 'bg' ? '15+ ГОДИНИ ОПИТ' : '15+ YRS MASTERY', value: '2011 — 2026' },
@@ -68,28 +34,15 @@ export function HeroSection({ content }: HeroSectionProps) {
   return (
     <section className="relative w-full min-h-screen bg-obsidian text-offwhite flex items-center justify-center overflow-hidden pt-28 pb-16">
       {/* Background Architectural Grid Pattern */}
-      <div className="absolute inset-0 bg-grid-architectural opacity-25 pointer-events-none" />
+      <div className="absolute inset-0 bg-grid-architectural opacity-20 pointer-events-none" />
 
-      {/* 3D Scene Layer (Interactive 4D Construction Process & Sigma Monolith) */}
+      {/* Kinetic 4D Blueprint & Architectural CAD Drafting Engine */}
       <div className="absolute inset-0 z-0 opacity-95">
-        <BlueprintBuildingScene
-          onPhaseChange={handlePhaseChange}
+        <KineticCadBlueprintHero
           selectedPhaseIndex={selectedPhaseIndex}
-          fixedExplosion={explosionFactor > 0 ? explosionFactor : undefined}
-          autoRotate={autoRotate}
+          onPhaseChange={(phaseIndex) => setSelectedPhaseIndex(phaseIndex)}
         />
       </div>
-
-      {/* Cybernetic Telemetry HUD Overlay */}
-      <HeroHUD
-        activePhaseText={activeStageText}
-        activePhaseIndex={activePhaseIndex}
-        onSelectPhase={handleSelectPhase}
-        explosionFactor={explosionFactor}
-        onExplosionChange={setExplosionFactor}
-        autoRotate={autoRotate}
-        onToggleAutoRotate={() => setAutoRotate(!autoRotate)}
-      />
 
       {/* Foreground Hero Narrative Container */}
       <div className="max-w-7xl mx-auto px-6 sm:px-10 relative z-20 w-full pointer-events-none">
