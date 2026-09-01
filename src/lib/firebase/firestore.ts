@@ -68,10 +68,11 @@ export async function getProjects(): Promise<Project[]> {
   try {
     if (!db) return localProjects;
     const colRef = collection(db, 'projects');
-    const q = query(colRef, orderBy('order', 'asc'));
-    const snapshot = await getDocs(q);
+    const snapshot = await getDocs(colRef);
     if (!snapshot.empty) {
-      const items = snapshot.docs.map((d) => ({ id: d.id, ...d.data() } as Project));
+      const items = snapshot.docs
+        .map((d) => ({ id: d.id, ...d.data() } as Project))
+        .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
       localProjects = items;
       return items;
     }
@@ -85,10 +86,14 @@ export async function getPublishedProjects(): Promise<Project[]> {
   try {
     if (!db) return localProjects.filter((p) => p.status === 'PUBLISHED');
     const colRef = collection(db, 'projects');
-    const q = query(colRef, where('status', '==', 'PUBLISHED'), orderBy('order', 'asc'));
-    const snapshot = await getDocs(q);
+    const snapshot = await getDocs(colRef);
     if (!snapshot.empty) {
-      return snapshot.docs.map((d) => ({ id: d.id, ...d.data() } as Project));
+      const items = snapshot.docs
+        .map((d) => ({ id: d.id, ...d.data() } as Project))
+        .filter((p) => p.status === 'PUBLISHED' || !p.status)
+        .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+      localProjects = items;
+      return items;
     }
   } catch (err) {
     console.warn('Firestore getPublishedProjects notice:', err);
@@ -194,10 +199,11 @@ export async function getServices(): Promise<Service[]> {
   try {
     if (!db) return localServices;
     const colRef = collection(db, 'services');
-    const q = query(colRef, orderBy('order', 'asc'));
-    const snapshot = await getDocs(q);
+    const snapshot = await getDocs(colRef);
     if (!snapshot.empty) {
-      const items = snapshot.docs.map((d) => ({ id: d.id, ...d.data() } as Service));
+      const items = snapshot.docs
+        .map((d) => ({ id: d.id, ...d.data() } as Service))
+        .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
       localServices = items;
       return items;
     }
@@ -211,15 +217,19 @@ export async function getPublishedServices(): Promise<Service[]> {
   try {
     if (!db) return localServices.filter((s) => s.published);
     const colRef = collection(db, 'services');
-    const q = query(colRef, where('published', '==', true), orderBy('order', 'asc'));
-    const snapshot = await getDocs(q);
+    const snapshot = await getDocs(colRef);
     if (!snapshot.empty) {
-      return snapshot.docs.map((d) => ({ id: d.id, ...d.data() } as Service));
+      const items = snapshot.docs
+        .map((d) => ({ id: d.id, ...d.data() } as Service))
+        .filter((s) => s.published !== false && s.status !== 'DRAFT')
+        .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+      localServices = items;
+      return items;
     }
   } catch (err) {
     console.warn('Firestore getPublishedServices notice:', err);
   }
-  return localServices.filter((s) => s.published);
+  return localServices.filter((s) => s.published !== false && s.status !== 'DRAFT');
 }
 
 export async function getServiceById(id: string): Promise<Service | null> {
@@ -476,18 +486,45 @@ export async function saveNavigationItems(items: NavigationItem[]): Promise<void
 
 export async function getContentSection<T>(sectionKey: string, fallback: T): Promise<T> {
   try {
-    if (!db) return (localContent[sectionKey] as T) || fallback;
+    if (!db) {
+      const cached = localContent[sectionKey];
+      if (Array.isArray(fallback)) {
+        if (Array.isArray(cached) && cached.length > 0) return cached as T;
+        if (cached && typeof cached === 'object') {
+          if (Array.isArray((cached as any).items)) return (cached as any).items as T;
+          const vals = Object.values(cached);
+          if (vals.length > 0) return vals as unknown as T;
+        }
+        return fallback;
+      }
+      return (cached as T) || fallback;
+    }
     const docRef = doc(db, 'content', sectionKey);
     const snap = await getDoc(docRef);
     if (snap.exists()) {
-      const data = snap.data() as T;
-      localContent[sectionKey] = data;
-      return data;
+      const rawData = snap.data();
+      if (Array.isArray(fallback)) {
+        let arr: any[] = [];
+        if (Array.isArray(rawData)) {
+          arr = rawData;
+        } else if (rawData && Array.isArray((rawData as any).items)) {
+          arr = (rawData as any).items;
+        } else if (rawData && typeof rawData === 'object') {
+          arr = Object.values(rawData);
+        }
+        if (Array.isArray(arr) && arr.length > 0) {
+          localContent[sectionKey] = arr;
+          return arr as unknown as T;
+        }
+        return fallback;
+      }
+      localContent[sectionKey] = rawData;
+      return rawData as T;
     }
   } catch (err) {
     console.warn(`Firestore getContentSection (${sectionKey}) notice:`, err);
   }
-  return (localContent[sectionKey] as T) || fallback;
+  return fallback;
 }
 
 export async function updateContentSection<T extends object>(sectionKey: string, data: T): Promise<T> {

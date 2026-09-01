@@ -17,5 +17,8 @@ export default async function AboutPage() {
     getContentSection('team', INITIAL_TEAM),
   ]);
 
-  return <AboutPageClient timeline={timeline} team={team} />;
+  const safeTimeline = Array.isArray(timeline) && timeline.length > 0 ? timeline : INITIAL_TIMELINE;
+  const safeTeam = Array.isArray(team) && team.length > 0 ? team : INITIAL_TEAM;
+
+  return <AboutPageClient timeline={safeTimeline} team={safeTeam} />;
 }
