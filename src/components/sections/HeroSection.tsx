@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowRight, ChevronDown, Compass, ShieldCheck, Sparkles, Building, Layers } from 'lucide-react';
+import { ArrowRight, ChevronDown, Compass, ShieldCheck, Sparkles, Building, Layers, CheckCircle2 } from 'lucide-react';
 import { BlueprintBuildingScene } from '../3d/BlueprintBuildingScene';
 import { HeroHUD } from '../3d/HeroHUD';
 import { MagneticButton } from '../ui/MagneticButton';
@@ -19,6 +19,8 @@ export function HeroSection({ content }: HeroSectionProps) {
   const [activePhaseIndex, setActivePhaseIndex] = useState(1);
   const [activeStageText, setActiveStageText] = useState(t.hero.hud.phases.phase1);
   const [selectedPhaseIndex, setSelectedPhaseIndex] = useState<number | undefined>(undefined);
+  const [explosionFactor, setExplosionFactor] = useState(0);
+  const [autoRotate, setAutoRotate] = useState(true);
 
   const eyebrow = t.hero.eyebrow;
   const title1 = t.hero.titleLine1;
@@ -59,7 +61,7 @@ export function HeroSection({ content }: HeroSectionProps) {
   const trustMetrics = [
     { label: language === 'bg' ? '15+ ГОДИНИ ОПИТ' : '15+ YRS MASTERY', value: '2011 — 2026' },
     { label: language === 'bg' ? 'ДИГИТАЛЕН БЛИЗНАК' : 'DIGITAL TWIN', value: 'LOD 400 BIM' },
-    { label: language === 'bg' ? 'СТРОИТЕЛЕН ТОЛЕРАНС' : 'FIELD TOLERANCE', value: '±1.0 MM' },
+    { label: language === 'bg' ? 'СТРОИТЕЛЕН ТОЛЕРАНС' : 'FIELD TOLERANCE', value: '±0.8 MM' },
     { label: language === 'bg' ? 'СТРУКТУРНА ГАРАНЦИЯ' : 'STRUCTURAL WARRANTY', value: '10 ГОДИНИ' },
   ];
 
@@ -68,19 +70,25 @@ export function HeroSection({ content }: HeroSectionProps) {
       {/* Background Architectural Grid Pattern */}
       <div className="absolute inset-0 bg-grid-architectural opacity-25 pointer-events-none" />
 
-      {/* 3D Scene Layer (Interactive Sigma Monolith & Tower Construction Engine) */}
+      {/* 3D Scene Layer (Interactive 4D Construction Process & Sigma Monolith) */}
       <div className="absolute inset-0 z-0 opacity-95">
         <BlueprintBuildingScene
           onPhaseChange={handlePhaseChange}
           selectedPhaseIndex={selectedPhaseIndex}
+          fixedExplosion={explosionFactor > 0 ? explosionFactor : undefined}
+          autoRotate={autoRotate}
         />
       </div>
 
-      {/* Futuristic Telemetry HUD */}
+      {/* Cybernetic Telemetry HUD Overlay */}
       <HeroHUD
         activePhaseText={activeStageText}
         activePhaseIndex={activePhaseIndex}
         onSelectPhase={handleSelectPhase}
+        explosionFactor={explosionFactor}
+        onExplosionChange={setExplosionFactor}
+        autoRotate={autoRotate}
+        onToggleAutoRotate={() => setAutoRotate(!autoRotate)}
       />
 
       {/* Foreground Hero Narrative Container */}

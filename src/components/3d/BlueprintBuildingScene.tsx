@@ -9,6 +9,8 @@ interface BlueprintBuildingSceneProps {
   interactive?: boolean;
   fixedPhase?: number; // Optional override 0 to 1
   selectedPhaseIndex?: number; // 1 to 4
+  fixedExplosion?: number; // Optional explosion override 0 to 1
+  autoRotate?: boolean;
   className?: string;
   onPhaseChange?: (phaseIndex: number, phaseName: string) => void;
 }
@@ -28,6 +30,8 @@ export function BlueprintBuildingScene({
   interactive = true,
   fixedPhase,
   selectedPhaseIndex,
+  fixedExplosion,
+  autoRotate = true,
   className = 'w-full h-full min-h-[500px]',
   onPhaseChange,
 }: BlueprintBuildingSceneProps) {
@@ -95,6 +99,8 @@ export function BlueprintBuildingScene({
     return <div className={`relative ${className} bg-obsidian/40`} />;
   }
 
+  const explosionVal = fixedExplosion !== undefined ? fixedExplosion : scrollProgress * 0.5;
+
   return (
     <div
       className={`relative ${className} select-none cursor-grab active:cursor-grabbing`}
@@ -111,9 +117,9 @@ export function BlueprintBuildingScene({
 
           <SigmaMonumentHero3D
             progress={scrollProgress}
-            explosionFactor={scrollProgress * 0.5}
+            explosionFactor={explosionVal}
             mousePos={mousePos}
-            autoRotate={true}
+            autoRotate={autoRotate}
           />
 
           {interactive && (
