@@ -832,33 +832,6 @@ Used to tailor executive project showcases to qualified institutional investors.
 - **On-Site Controller:** You may review or modify your cookie consent status at any time via the "Cookie Policy" settings modal in our footer.
 - **Browser Controls:** You can configure your browser (Google Chrome, Mozilla Firefox, Apple Safari, Microsoft Edge) to reject or delete cookies. Please note that disabling essential cookies may impact 3D model initialization.
 
-      cookiesContent: `The **Sigma Construction** website utilizes cookies and associated web technologies to provide a high-performance, secure digital experience, including real-time 3D architectural rendering. This policy explains what cookies are, the classifications we employ, and how you can exercise full control over your preferences.
-
-### 1. What Are Cookies?
-Cookies are small text data files saved on your computer or mobile device upon loading web pages. They enable the platform to remember your selected interface language (Bulgarian / English), your visual aesthetic mode (Dark / Light theme), and cache 3D shaders for optimal GPU efficiency.
-
-### 2. Categories of Cookies Deployed
-
-#### A. Essential Technical Cookies (Strictly Necessary)
-These cookies are critical to site stability and navigation and cannot be switched off:
-- **\`sigma_theme\`**: Preserves user selection of Dark or Light mode.
-- **\`sigma_language\`**: Retains user locale preference (BG / EN).
-- **\`sigma_cookie_consent\`**: Logs your cookie preference status.
-- **Security & CMS Session Verification**: Prevents CSRF exploits and maintains secure administrative tokens.
-
-#### B. Analytics & Performance Cookies
-These cookies collect aggregated, anonymous telemetry on website interactions:
-- Measure 3D canvas rendering frame rates and page speed metrics.
-- Track aggregate project portfolio page views to optimize engineering documentation delivery.
-- Deployed **only upon explicit user consent** through our consent controller.
-
-#### C. Marketing Preferences
-Used to tailor executive project showcases to qualified institutional investors. Deployed only upon explicit user consent.
-
-### 3. Managing Your Cookie Preferences
-- **On-Site Controller:** You may review or modify your cookie consent status at any time via the "Cookie Policy" settings modal in our footer.
-- **Browser Controls:** You can configure your browser (Google Chrome, Mozilla Firefox, Apple Safari, Microsoft Edge) to reject or delete cookies. Please note that disabling essential cookies may impact 3D model initialization.
-
 ### 4. Inquiries & Contact
 For inquiries regarding our Cookie Policy, please contact our data team at: **privacy@sigmaconstruction.com**.`,
     },
