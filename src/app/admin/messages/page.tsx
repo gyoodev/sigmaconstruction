@@ -22,8 +22,10 @@ import {
 } from '@/lib/firebase/firestore';
 import { ContactMessage, MessageStatus } from '@/lib/types/message';
 import { formatDateTime } from '@/lib/utils';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function AdminMessagesPage() {
+  const { t, language } = useLanguage();
   const [messages, setMessages] = useState<ContactMessage[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('ALL');
@@ -57,18 +59,21 @@ export default function AdminMessagesPage() {
       setMessages((prev) =>
         prev.map((m) => (m.id === id ? { ...m, status } : m))
       );
-      showToast(`Inquiry status updated to ${status}`);
+      showToast(t.admin?.messages?.statusUpdated || `Inquiry status updated to ${status}`);
     } catch {
       alert('Failed to update inquiry status');
     }
   };
 
   const handleDelete = async (id: string, name: string) => {
-    if (confirm(`Delete inquiry from "${name}"?`)) {
+    const confirmMsg = language === 'bg'
+      ? `Сигурни ли сте, че искате да изтриете запитването от "${name}"?`
+      : `Delete inquiry from "${name}"?`;
+    if (confirm(confirmMsg)) {
       try {
         await deleteMessage(id);
         setMessages((prev) => prev.filter((m) => m.id !== id));
-        showToast('Inquiry deleted');
+        showToast(t.admin?.messages?.deletedSuccess || 'Inquiry deleted');
       } catch {
         alert('Failed to delete message');
       }
@@ -89,6 +94,8 @@ export default function AdminMessagesPage() {
     return matchesSearch && matchesStatus;
   });
 
+  const unreadCount = messages.filter((m) => m.status === 'NEW').length;
+
   return (
     <div className="space-y-6">
       {toastMessage && (
@@ -100,15 +107,15 @@ export default function AdminMessagesPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-6">
         <div>
           <h1 className="font-sans text-2xl font-black uppercase tracking-tight text-offwhite">
-            CLIENT INQUIRIES & RFP INBOX
+            {t.admin?.messages?.title || 'CLIENT INQUIRIES & RFP INBOX'}
           </h1>
           <p className="font-mono text-xs text-concrete">
-            Manage incoming capital proposals, client communications, and dispatch logs.
+            {t.admin?.messages?.subtitle || 'Manage incoming capital proposals, client communications, and dispatch logs.'}
           </p>
         </div>
 
         <div className="font-mono text-xs text-gold">
-          {messages.filter((m) => m.status === 'NEW').length} UNREAD INQUIRIES
+          {unreadCount} {language === 'bg' ? 'НЕПРОЧЕТЕНИ ЗАПИТВАНИЯ' : 'UNREAD INQUIRIES'}
         </div>
       </div>
 
@@ -119,7 +126,7 @@ export default function AdminMessagesPage() {
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="Search sender, company, email or scope..."
+            placeholder={t.admin?.messages?.searchPlaceholder || 'Search sender, company, email or scope...'}
             className="w-full bg-obsidian border border-white/10 p-2.5 pl-9 font-sans text-xs text-offwhite placeholder:text-concrete/40 focus:border-gold focus:outline-none"
           />
           <Search className="w-4 h-4 text-concrete absolute left-3 top-3" />
@@ -131,12 +138,12 @@ export default function AdminMessagesPage() {
             onChange={(e) => setStatusFilter(e.target.value)}
             className="w-full bg-obsidian border border-white/10 p-2.5 font-mono text-xs text-offwhite focus:border-gold focus:outline-none"
           >
-            <option value="ALL">ALL STATUSES</option>
-            <option value="NEW">NEW / UNREAD</option>
-            <option value="READ">READ</option>
-            <option value="IN_PROGRESS">IN PROGRESS</option>
-            <option value="REPLIED">REPLIED</option>
-            <option value="ARCHIVED">ARCHIVED</option>
+            <option value="ALL">{t.admin?.messages?.allStatuses || 'ALL STATUSES'}</option>
+            <option value="NEW">{language === 'bg' ? 'НОВО / НЕПРОЧЕТЕНО' : 'NEW / UNREAD'}</option>
+            <option value="READ">{language === 'bg' ? 'ПРЕГЛЕДАНО' : 'READ'}</option>
+            <option value="IN_PROGRESS">{language === 'bg' ? 'В ОБРАБОТКА' : 'IN PROGRESS'}</option>
+            <option value="REPLIED">{language === 'bg' ? 'ОТГОВОРЕНО' : 'REPLIED'}</option>
+            <option value="ARCHIVED">{language === 'bg' ? 'АРХИВИРАНО' : 'ARCHIVED'}</option>
           </select>
         </div>
       </div>
@@ -146,12 +153,12 @@ export default function AdminMessagesPage() {
         <table className="w-full text-left font-mono text-xs">
           <thead className="bg-obsidian/60 border-b border-white/10 text-concrete text-[10px] uppercase tracking-wider">
             <tr>
-              <th className="p-4">Sender & Company</th>
-              <th className="p-4">Typology / Budget</th>
-              <th className="p-4">Message Snippet</th>
-              <th className="p-4">Status</th>
-              <th className="p-4">Received</th>
-              <th className="p-4 text-right">Actions</th>
+              <th className="p-4">{t.admin?.messages?.colSender || 'Sender & Company'}</th>
+              <th className="p-4">{language === 'bg' ? 'Типология / Бюджет' : 'Typology / Budget'}</th>
+              <th className="p-4">{t.admin?.messages?.colMessage || 'Message Snippet'}</th>
+              <th className="p-4">{t.admin?.messages?.colStatus || 'Status'}</th>
+              <th className="p-4">{t.admin?.messages?.colDate || 'Received'}</th>
+              <th className="p-4 text-right">{t.admin?.messages?.colActions || 'Actions'}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-white/5">
@@ -159,7 +166,7 @@ export default function AdminMessagesPage() {
               <tr>
                 <td colSpan={6} className="p-12 text-center text-concrete space-y-2">
                   <MessageSquare className="w-8 h-8 mx-auto text-concrete/40" />
-                  <div>NO INQUIRIES MATCHING CRITERIA</div>
+                  <div>{t.admin?.messages?.noMessages || 'NO INQUIRIES MATCHING CRITERIA'}</div>
                 </td>
               </tr>
             ) : (
@@ -178,13 +185,13 @@ export default function AdminMessagesPage() {
                         <span>{msg.name}</span>
                       </div>
                       <div className="font-mono text-[10px] text-concrete font-normal">
-                        {msg.company || 'Private Client'} • {msg.email}
+                        {msg.company || (language === 'bg' ? 'Частен инвеститор' : 'Private Client')} • {msg.email}
                       </div>
                     </td>
 
                     <td className="p-4 text-concrete">
                       <div className="text-offwhite font-medium">{msg.projectType}</div>
-                      <div className="text-[10px] text-gold">{msg.estimatedBudget || 'Unspecified'}</div>
+                      <div className="text-[10px] text-gold">{msg.estimatedBudget || (language === 'bg' ? 'Неуказан' : 'Unspecified')}</div>
                     </td>
 
                     <td className="p-4 text-concrete">
@@ -206,7 +213,7 @@ export default function AdminMessagesPage() {
                         <Link
                           href={`/admin/messages/${msg.id}`}
                           className="p-1.5 hover:bg-white/5 text-concrete hover:text-gold"
-                          title="View complete inquiry"
+                          title={language === 'bg' ? 'Преглед на запитването' : 'View complete inquiry'}
                         >
                           <Eye className="w-4 h-4" />
                         </Link>
@@ -214,7 +221,7 @@ export default function AdminMessagesPage() {
                         <button
                           onClick={() => handleStatusChange(msg.id, 'ARCHIVED')}
                           className="p-1.5 hover:bg-white/5 text-concrete hover:text-amber-400"
-                          title="Archive message"
+                          title={language === 'bg' ? 'Архивирай' : 'Archive message'}
                         >
                           <Archive className="w-4 h-4" />
                         </button>
@@ -222,7 +229,7 @@ export default function AdminMessagesPage() {
                         <button
                           onClick={() => handleDelete(msg.id, msg.name)}
                           className="p-1.5 hover:bg-white/5 text-concrete hover:text-rose-400"
-                          title="Delete message"
+                          title={language === 'bg' ? 'Изтрий запитване' : 'Delete message'}
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>

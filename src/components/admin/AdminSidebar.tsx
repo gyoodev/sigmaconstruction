@@ -22,55 +22,7 @@ import {
   Compass,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
-
-interface NavSection {
-  title: string;
-  items: {
-    label: string;
-    href: string;
-    icon: React.ElementType;
-    badge?: string;
-  }[];
-}
-
-const SIDEBAR_SECTIONS: NavSection[] = [
-  {
-    title: 'OVERVIEW',
-    items: [
-      { label: 'Dashboard', href: '/admin', icon: LayoutDashboard },
-    ],
-  },
-  {
-    title: 'CONTENT MANAGEMENT',
-    items: [
-      { label: 'Projects', href: '/admin/projects', icon: Building2 },
-      { label: 'Services', href: '/admin/services', icon: HardHat },
-      { label: 'Homepage CMS', href: '/admin/content/homepage', icon: FileText },
-      { label: 'About & Timeline', href: '/admin/content/about', icon: Compass },
-      { label: 'Process Steps', href: '/admin/content/process', icon: Layers },
-      { label: 'Technology / BIM', href: '/admin/content/technology', icon: Cpu },
-    ],
-  },
-  {
-    title: 'COMMUNICATIONS',
-    items: [
-      { label: 'Inquiries', href: '/admin/messages', icon: MessageSquare },
-      { label: 'Email Templates', href: '/admin/email-templates', icon: Mail },
-    ],
-  },
-  {
-    title: 'ASSETS & SETTINGS',
-    items: [
-      { label: 'Media Library', href: '/admin/media', icon: ImageIcon },
-      { label: 'General Settings', href: '/admin/settings/general', icon: Settings },
-      { label: 'SEO & Metadata', href: '/admin/settings/seo', icon: FileText },
-      { label: 'Navigation Menu', href: '/admin/settings/navigation', icon: Layers },
-      { label: 'Footer Settings', href: '/admin/settings/footer', icon: FileText },
-      { label: 'Audit Activity Log', href: '/admin/activity-log', icon: History },
-      { label: 'Administrator Profile', href: '/admin/settings/profile', icon: User },
-    ],
-  },
-];
+import { useLanguage } from '@/context/LanguageContext';
 
 export function AdminSidebar({
   isOpen,
@@ -82,11 +34,51 @@ export function AdminSidebar({
   const pathname = usePathname();
   const router = useRouter();
   const { logout, adminProfile } = useAuth();
+  const { t, language } = useLanguage();
 
   const handleLogout = async () => {
     await logout();
     router.push('/admin/login');
   };
+
+  const navSections = [
+    {
+      title: t.admin?.nav?.overview || 'OVERVIEW',
+      items: [
+        { label: t.admin?.nav?.dashboard || 'Dashboard', href: '/admin', icon: LayoutDashboard },
+      ],
+    },
+    {
+      title: t.admin?.nav?.contentManagement || 'CONTENT MANAGEMENT',
+      items: [
+        { label: t.admin?.nav?.projects || 'Projects', href: '/admin/projects', icon: Building2 },
+        { label: t.admin?.nav?.services || 'Services', href: '/admin/services', icon: HardHat },
+        { label: t.admin?.nav?.homepageCms || 'Homepage CMS', href: '/admin/content/homepage', icon: FileText },
+        { label: t.admin?.nav?.aboutTimeline || 'About & Timeline', href: '/admin/content/about', icon: Compass },
+        { label: t.admin?.nav?.processSteps || 'Process Steps', href: '/admin/content/process', icon: Layers },
+        { label: t.admin?.nav?.technologyBim || 'Technology / BIM', href: '/admin/content/technology', icon: Cpu },
+      ],
+    },
+    {
+      title: t.admin?.nav?.communications || 'COMMUNICATIONS',
+      items: [
+        { label: t.admin?.nav?.inquiries || 'Inquiries', href: '/admin/messages', icon: MessageSquare },
+        { label: t.admin?.nav?.emailTemplates || 'Email Templates', href: '/admin/email-templates', icon: Mail },
+      ],
+    },
+    {
+      title: t.admin?.nav?.assetsSettings || 'ASSETS & SETTINGS',
+      items: [
+        { label: t.admin?.nav?.mediaLibrary || 'Media Library', href: '/admin/media', icon: ImageIcon },
+        { label: t.admin?.nav?.generalSettings || 'General Settings', href: '/admin/settings/general', icon: Settings },
+        { label: t.admin?.nav?.seoMetadata || 'SEO & Metadata', href: '/admin/settings/seo', icon: FileText },
+        { label: t.admin?.nav?.navigationMenu || 'Navigation Menu', href: '/admin/settings/navigation', icon: Layers },
+        { label: t.admin?.nav?.footerSettings || 'Footer Settings', href: '/admin/settings/footer', icon: FileText },
+        { label: t.admin?.nav?.auditLog || 'Audit Activity Log', href: '/admin/activity-log', icon: History },
+        { label: t.admin?.nav?.adminProfile || 'Administrator Profile', href: '/admin/settings/profile', icon: User },
+      ],
+    },
+  ];
 
   return (
     <aside
@@ -103,10 +95,10 @@ export function AdminSidebar({
             </div>
             <div>
               <span className="font-sans text-xs font-bold tracking-widest text-offwhite uppercase block">
-                SIGMA CMS
+                {language === 'bg' ? 'СИГМА CMS' : 'SIGMA CMS'}
               </span>
               <span className="font-mono text-[8px] tracking-widest text-gold uppercase block">
-                ADMIN PANEL 2026
+                {language === 'bg' ? 'АДМИН ПАНЕЛ 2026' : 'ADMIN PANEL 2026'}
               </span>
             </div>
           </Link>
@@ -115,7 +107,7 @@ export function AdminSidebar({
             href="/"
             target="_blank"
             rel="noopener noreferrer"
-            title="View live public website"
+            title={t.nav.liveSite}
             className="text-concrete hover:text-gold transition-colors p-1.5"
           >
             <ExternalLink className="w-3.5 h-3.5" />
@@ -124,7 +116,7 @@ export function AdminSidebar({
 
         {/* Navigation List */}
         <div className="p-4 space-y-6 overflow-y-auto max-h-[calc(100vh-140px)]">
-          {SIDEBAR_SECTIONS.map((section, idx) => (
+          {navSections.map((section, idx) => (
             <div key={idx} className="space-y-1.5">
               <span className="font-mono text-[9px] uppercase tracking-widest text-gold px-3 block">
                 {section.title}
@@ -169,17 +161,17 @@ export function AdminSidebar({
           </div>
           <div className="overflow-hidden text-xs">
             <span className="font-sans font-medium text-offwhite block truncate">
-              {adminProfile?.displayName || 'Administrator'}
+              {adminProfile?.displayName || (language === 'bg' ? 'Администратор' : 'Administrator')}
             </span>
             <span className="font-mono text-[9px] text-gold uppercase tracking-wider block">
-              ROLE: ADMIN
+              {language === 'bg' ? 'РОЛЯ: АДМИН' : 'ROLE: ADMIN'}
             </span>
           </div>
         </div>
 
         <button
           onClick={handleLogout}
-          title="Log out of CMS"
+          title={t.admin?.signOut || 'Log out of CMS'}
           className="p-2 text-concrete hover:text-rose-400 transition-colors"
         >
           <LogOut className="w-4 h-4" />

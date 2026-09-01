@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
+import { useLanguage } from '@/context/LanguageContext';
 import { Lock, Mail, Key, ShieldCheck, AlertCircle, ArrowRight } from 'lucide-react';
 
 export default function AdminLoginPage() {
@@ -12,6 +13,7 @@ export default function AdminLoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { login } = useAuth();
+  const { language } = useLanguage();
   const router = useRouter();
 
   const handleLogin = async (e: React.FormEvent) => {
@@ -22,7 +24,11 @@ export default function AdminLoginPage() {
       await login(email, password);
       router.push('/admin');
     } catch (err: any) {
-      setError(err.message || 'Invalid administrator credentials');
+      setError(
+        language === 'bg'
+          ? 'Невалидни администраторски данни за достъп.'
+          : (err.message || 'Invalid administrator credentials')
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -41,12 +47,12 @@ export default function AdminLoginPage() {
               <span className="font-mono text-sm font-bold text-gold">Σ</span>
             </div>
             <span className="font-sans text-xl font-black tracking-widest text-offwhite uppercase">
-              SIGMA CONSTRUCTION
+              {language === 'bg' ? 'СИГМА СТРОИТЕЛСТВО' : 'SIGMA CONSTRUCTION'}
             </span>
           </Link>
           <div className="flex items-center justify-center gap-2 font-mono text-xs text-gold uppercase tracking-widest">
             <Lock className="w-3.5 h-3.5" />
-            <span>EXECUTIVE CMS PORTAL</span>
+            <span>{language === 'bg' ? 'АДМИНИСТРАТИВЕН CMS ПОРТАЛ' : 'EXECUTIVE CMS PORTAL'}</span>
           </div>
         </div>
 
@@ -54,10 +60,12 @@ export default function AdminLoginPage() {
         <div className="bg-charcoal/90 border border-white/10 p-8 shadow-2xl space-y-6 backdrop-blur-xl">
           <div className="border-b border-white/10 pb-4">
             <h2 className="font-sans text-xl font-bold uppercase tracking-tight text-offwhite">
-              ADMINISTRATOR AUTHENTICATION
+              {language === 'bg' ? 'АВТЕНТИКАЦИЯ НА АДМИНИСТРАТОР' : 'ADMINISTRATOR AUTHENTICATION'}
             </h2>
             <p className="font-sans text-xs text-concrete mt-1">
-              Authorized personnel only. Public registration is permanently disabled.
+              {language === 'bg'
+                ? 'Само за упълномощени лица. Публичната регистрация е перманентно деактивирана.'
+                : 'Authorized personnel only. Public registration is permanently disabled.'}
             </p>
           </div>
 
@@ -71,7 +79,7 @@ export default function AdminLoginPage() {
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
               <label className="block font-mono text-[11px] uppercase tracking-wider text-concrete mb-1.5">
-                ADMIN EMAIL
+                {language === 'bg' ? 'АДМИНИСТРАТОРСКИ ИМЕЙЛ' : 'ADMIN EMAIL'}
               </label>
               <div className="relative">
                 <input
@@ -88,12 +96,14 @@ export default function AdminLoginPage() {
 
             <div>
               <div className="flex items-center justify-between mb-1.5 font-mono text-[11px]">
-                <label className="uppercase tracking-wider text-concrete">PASSWORD</label>
+                <label className="uppercase tracking-wider text-concrete">
+                  {language === 'bg' ? 'ПАРОЛА' : 'PASSWORD'}
+                </label>
                 <Link
                   href="/admin/forgot-password"
                   className="text-gold hover:underline"
                 >
-                  Forgot password?
+                  {language === 'bg' ? 'Забравена парола?' : 'Forgot password?'}
                 </Link>
               </div>
               <div className="relative">
@@ -114,7 +124,11 @@ export default function AdminLoginPage() {
               disabled={isSubmitting}
               className="w-full py-3.5 bg-gold hover:bg-gold-light disabled:opacity-50 text-obsidian font-mono text-xs font-bold uppercase tracking-widest transition-colors flex items-center justify-center gap-2 mt-4"
             >
-              <span>{isSubmitting ? 'VERIFYING CREDENTIALS...' : 'SIGN IN TO CMS'}</span>
+              <span>
+                {isSubmitting
+                  ? (language === 'bg' ? 'ПРОВЕРКА НА ДАННИТЕ...' : 'VERIFYING CREDENTIALS...')
+                  : (language === 'bg' ? 'ВХОД В CMS ПАНЕЛА' : 'SIGN IN TO CMS')}
+              </span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </form>

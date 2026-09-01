@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import {
   Plus,
   Edit,
@@ -17,8 +16,10 @@ import {
   deleteService,
 } from '@/lib/firebase/firestore';
 import { Service } from '@/lib/types/service';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function AdminServicesPage() {
+  const { t, language } = useLanguage();
   const [services, setServices] = useState<Service[]>([]);
   const [loading, setLoading] = useState(true);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -50,18 +51,21 @@ export default function AdminServicesPage() {
       setServices((prev) =>
         prev.map((s) => (s.id === id ? { ...s, published: !current } : s))
       );
-      showToast(`Service ${!current ? 'published' : 'unpublished'}`);
+      showToast(t.admin?.services?.statusUpdated || `Service ${!current ? 'published' : 'unpublished'}`);
     } catch {
       alert('Failed to update service status');
     }
   };
 
   const handleDelete = async (id: string, name: string) => {
-    if (confirm(`Are you sure you want to delete service "${name}"?`)) {
+    const confirmMsg = language === 'bg'
+      ? `Сигурни ли сте, че искате да изтриете услуга "${name}"?`
+      : `Are you sure you want to delete service "${name}"?`;
+    if (confirm(confirmMsg)) {
       try {
         await deleteService(id);
         setServices((prev) => prev.filter((s) => s.id !== id));
-        showToast('Service deleted');
+        showToast(t.admin?.services?.deletedSuccess || 'Service deleted');
       } catch {
         alert('Failed to delete service');
       }
@@ -79,10 +83,10 @@ export default function AdminServicesPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-6">
         <div>
           <h1 className="font-sans text-2xl font-black uppercase tracking-tight text-offwhite">
-            SERVICES & DISCIPLINES MANAGEMENT
+            {t.admin?.services?.title || 'SERVICES & DISCIPLINES MANAGEMENT'}
           </h1>
           <p className="font-mono text-xs text-concrete">
-            Manage construction services, engineering capabilities, and icon selections.
+            {t.admin?.services?.subtitle || 'Manage construction services, engineering capabilities, and icon selections.'}
           </p>
         </div>
 
@@ -91,7 +95,7 @@ export default function AdminServicesPage() {
           className="px-5 py-2.5 bg-gold hover:bg-gold-light text-obsidian font-mono text-xs font-bold uppercase tracking-widest transition-colors inline-flex items-center gap-2"
         >
           <Plus className="w-4 h-4" />
-          <span>ADD SERVICE</span>
+          <span>{t.admin?.services?.addBtn || 'ADD SERVICE'}</span>
         </Link>
       </div>
 
@@ -99,11 +103,11 @@ export default function AdminServicesPage() {
         <table className="w-full text-left font-mono text-xs">
           <thead className="bg-obsidian/60 border-b border-white/10 text-concrete text-[10px] uppercase tracking-wider">
             <tr>
-              <th className="p-4">Number</th>
-              <th className="p-4">Service Name</th>
-              <th className="p-4">Icon</th>
-              <th className="p-4">Status</th>
-              <th className="p-4 text-right">Actions</th>
+              <th className="p-4">{t.admin?.services?.colNumber || 'Number'}</th>
+              <th className="p-4">{t.admin?.services?.colName || 'Service Name'}</th>
+              <th className="p-4">{t.admin?.services?.colIcon || 'Icon'}</th>
+              <th className="p-4">{t.admin?.services?.colStatus || 'Status'}</th>
+              <th className="p-4 text-right">{t.admin?.services?.colActions || 'Actions'}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-white/5">
@@ -124,11 +128,11 @@ export default function AdminServicesPage() {
                   >
                     {srv.published ? (
                       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 bg-emerald-950/60 text-emerald-400 border border-emerald-800/60 text-[10px]">
-                        <CheckCircle className="w-3 h-3" /> PUBLISHED
+                        <CheckCircle className="w-3 h-3" /> {t.admin?.services?.statusPublished || 'PUBLISHED'}
                       </span>
                     ) : (
                       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 bg-zinc-800/60 text-zinc-400 border border-zinc-700/60 text-[10px]">
-                        <XCircle className="w-3 h-3" /> UNPUBLISHED
+                        <XCircle className="w-3 h-3" /> {t.admin?.services?.statusUnpublished || 'UNPUBLISHED'}
                       </span>
                     )}
                   </button>
@@ -138,14 +142,14 @@ export default function AdminServicesPage() {
                     <Link
                       href={`/admin/services/${srv.id}/edit`}
                       className="p-1.5 hover:bg-white/5 text-concrete hover:text-gold"
-                      title="Edit service"
+                      title={language === 'bg' ? 'Редактирай услуга' : 'Edit service'}
                     >
                       <Edit className="w-4 h-4" />
                     </Link>
                     <button
                       onClick={() => handleDelete(srv.id, srv.name)}
                       className="p-1.5 hover:bg-white/5 text-concrete hover:text-rose-400"
-                      title="Delete service"
+                      title={language === 'bg' ? 'Изтрий услуга' : 'Delete service'}
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>

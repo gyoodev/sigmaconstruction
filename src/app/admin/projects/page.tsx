@@ -26,8 +26,10 @@ import {
 } from '@/lib/firebase/firestore';
 import { Project, ProjectCategory, ProjectStatus } from '@/lib/types/project';
 import { formatDate } from '@/lib/utils';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function AdminProjectsPage() {
+  const { t, language } = useLanguage();
   const [projects, setProjects] = useState<Project[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [categoryFilter, setCategoryFilter] = useState<string>('ALL');
@@ -62,18 +64,21 @@ export default function AdminProjectsPage() {
       setProjects((prev) =>
         prev.map((p) => (p.id === id ? { ...p, status: newStatus } : p))
       );
-      showToast(`Project status updated to ${newStatus}`);
+      showToast(t.admin?.projects?.statusUpdated || `Project status updated to ${newStatus}`);
     } catch (err) {
       alert('Failed to update status');
     }
   };
 
   const handleDelete = async (id: string, name: string) => {
-    if (confirm(`Are you sure you want to permanently delete "${name}"?`)) {
+    const confirmMsg = language === 'bg' 
+      ? `Сигурни ли сте, че искате да изтриете "${name}"?`
+      : `Are you sure you want to permanently delete "${name}"?`;
+    if (confirm(confirmMsg)) {
       try {
         await deleteProject(id);
         setProjects((prev) => prev.filter((p) => p.id !== id));
-        showToast('Project deleted successfully');
+        showToast(t.admin?.projects?.deletedSuccess || 'Project deleted successfully');
       } catch (err) {
         alert('Failed to delete project');
       }
@@ -84,13 +89,13 @@ export default function AdminProjectsPage() {
     try {
       const copy = {
         ...project,
-        name: `${project.name} (Copy)`,
+        name: `${project.name} (${language === 'bg' ? 'Копие' : 'Copy'})`,
         slug: `${project.slug}-copy-${Date.now().toString().slice(-4)}`,
         status: 'DRAFT' as ProjectStatus,
       };
       const created = await createProject(copy);
       setProjects((prev) => [created, ...prev]);
-      showToast('Project duplicated as draft');
+      showToast(t.admin?.projects?.duplicatedSuccess || 'Project duplicated as draft');
     } catch (err) {
       alert('Failed to duplicate project');
     }
@@ -122,10 +127,10 @@ export default function AdminProjectsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-6">
         <div>
           <h1 className="font-sans text-2xl font-black uppercase tracking-tight text-offwhite">
-            PROJECT MANAGEMENT
+            {t.admin?.projects?.title || 'PROJECT MANAGEMENT'}
           </h1>
           <p className="font-mono text-xs text-concrete">
-            Create, publish, and manage architectural portfolio assets.
+            {t.admin?.projects?.subtitle || 'Create, publish, and manage architectural portfolio assets.'}
           </p>
         </div>
 
@@ -134,7 +139,7 @@ export default function AdminProjectsPage() {
           className="px-5 py-2.5 bg-gold hover:bg-gold-light text-obsidian font-mono text-xs font-bold uppercase tracking-widest transition-colors inline-flex items-center gap-2"
         >
           <Plus className="w-4 h-4" />
-          <span>CREATE NEW PROJECT</span>
+          <span>{t.admin?.projects?.createBtn || 'CREATE NEW PROJECT'}</span>
         </Link>
       </div>
 
@@ -145,7 +150,7 @@ export default function AdminProjectsPage() {
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="Search by name, location, or number..."
+            placeholder={t.admin?.projects?.searchPlaceholder || 'Search by name, location, or number...'}
             className="w-full bg-obsidian border border-white/10 p-2.5 pl-9 font-sans text-xs text-offwhite placeholder:text-concrete/40 focus:border-gold focus:outline-none"
           />
           <Search className="w-4 h-4 text-concrete absolute left-3 top-3" />
@@ -157,12 +162,12 @@ export default function AdminProjectsPage() {
             onChange={(e) => setCategoryFilter(e.target.value)}
             className="w-full bg-obsidian border border-white/10 p-2.5 font-mono text-xs text-offwhite focus:border-gold focus:outline-none"
           >
-            <option value="ALL">ALL CATEGORIES</option>
-            <option value="Residential">Residential</option>
-            <option value="Commercial">Commercial</option>
-            <option value="Industrial">Industrial</option>
-            <option value="Renovation">Renovation</option>
-            <option value="Infrastructure">Infrastructure</option>
+            <option value="ALL">{t.admin?.projects?.categoryFilterAll || 'ALL CATEGORIES'}</option>
+            <option value="Residential">{language === 'bg' ? 'Жилищни' : 'Residential'}</option>
+            <option value="Commercial">{language === 'bg' ? 'Търговски' : 'Commercial'}</option>
+            <option value="Industrial">{language === 'bg' ? 'Индустриални' : 'Industrial'}</option>
+            <option value="Renovation">{language === 'bg' ? 'Реконструкция' : 'Renovation'}</option>
+            <option value="Infrastructure">{language === 'bg' ? 'Инфраструктура' : 'Infrastructure'}</option>
           </select>
         </div>
 
@@ -172,10 +177,10 @@ export default function AdminProjectsPage() {
             onChange={(e) => setStatusFilter(e.target.value)}
             className="w-full bg-obsidian border border-white/10 p-2.5 font-mono text-xs text-offwhite focus:border-gold focus:outline-none"
           >
-            <option value="ALL">ALL STATUSES</option>
-            <option value="PUBLISHED">PUBLISHED</option>
-            <option value="DRAFT">DRAFT</option>
-            <option value="ARCHIVED">ARCHIVED</option>
+            <option value="ALL">{t.admin?.projects?.statusFilterAll || 'ALL STATUSES'}</option>
+            <option value="PUBLISHED">{t.admin?.projects?.statusPublished || 'PUBLISHED'}</option>
+            <option value="DRAFT">{t.admin?.projects?.statusDraft || 'DRAFT'}</option>
+            <option value="ARCHIVED">{t.admin?.projects?.statusArchived || 'ARCHIVED'}</option>
           </select>
         </div>
       </div>
@@ -186,12 +191,12 @@ export default function AdminProjectsPage() {
           <table className="w-full text-left font-mono text-xs">
             <thead className="bg-obsidian/60 border-b border-white/10 text-concrete text-[10px] uppercase tracking-wider">
               <tr>
-                <th className="p-4">Project</th>
-                <th className="p-4">Category</th>
-                <th className="p-4">Area / Dur.</th>
-                <th className="p-4">Status</th>
-                <th className="p-4">Updated</th>
-                <th className="p-4 text-right">Actions</th>
+                <th className="p-4">{language === 'bg' ? 'Обект' : 'Project'}</th>
+                <th className="p-4">{language === 'bg' ? 'Категория' : 'Category'}</th>
+                <th className="p-4">{language === 'bg' ? 'РЗП / Срок' : 'Area / Dur.'}</th>
+                <th className="p-4">{language === 'bg' ? 'Статус' : 'Status'}</th>
+                <th className="p-4">{language === 'bg' ? 'Обновен' : 'Updated'}</th>
+                <th className="p-4 text-right">{t.admin?.projects?.actions || 'Actions'}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/5">
@@ -199,12 +204,12 @@ export default function AdminProjectsPage() {
                 <tr>
                   <td colSpan={6} className="p-12 text-center text-concrete space-y-3">
                     <Building2 className="w-8 h-8 mx-auto text-concrete/40" />
-                    <div>NO PROJECTS FOUND</div>
+                    <div>{t.admin?.projects?.noProjectsFound || 'NO PROJECTS FOUND'}</div>
                     <Link
                       href="/admin/projects/new"
                       className="text-gold underline text-xs inline-block"
                     >
-                      Create your first project →
+                      {language === 'bg' ? 'Създайте вашия първи обект →' : 'Create your first project →'}
                     </Link>
                   </td>
                 </tr>
@@ -247,7 +252,7 @@ export default function AdminProjectsPage() {
                         {p.status === 'PUBLISHED' ? (
                           <button
                             onClick={() => handleStatusChange(p.id, 'DRAFT')}
-                            title="Unpublish to draft"
+                            title={language === 'bg' ? 'Свали в чернова' : 'Unpublish to draft'}
                             className="p-1.5 hover:bg-white/5 text-concrete hover:text-amber-400"
                           >
                             <Archive className="w-4 h-4" />
@@ -255,7 +260,7 @@ export default function AdminProjectsPage() {
                         ) : (
                           <button
                             onClick={() => handleStatusChange(p.id, 'PUBLISHED')}
-                            title="Publish immediately"
+                            title={language === 'bg' ? 'Публикувай веднага' : 'Publish immediately'}
                             className="p-1.5 hover:bg-white/5 text-concrete hover:text-emerald-400"
                           >
                             <CheckCircle className="w-4 h-4" />
@@ -264,7 +269,7 @@ export default function AdminProjectsPage() {
 
                         <button
                           onClick={() => handleDuplicate(p)}
-                          title="Duplicate project"
+                          title={t.admin?.projects?.duplicate || 'Duplicate project'}
                           className="p-1.5 hover:bg-white/5 text-concrete hover:text-offwhite"
                         >
                           <Copy className="w-4 h-4" />
@@ -273,7 +278,7 @@ export default function AdminProjectsPage() {
                         <Link
                           href={`/projects/${p.slug}`}
                           target="_blank"
-                          title="Live preview"
+                          title={t.admin?.projects?.viewPublic || 'Live preview'}
                           className="p-1.5 hover:bg-white/5 text-concrete hover:text-gold"
                         >
                           <Eye className="w-4 h-4" />
@@ -281,7 +286,7 @@ export default function AdminProjectsPage() {
 
                         <Link
                           href={`/admin/projects/${p.id}/edit`}
-                          title="Edit project details"
+                          title={t.admin?.projects?.edit || 'Edit project details'}
                           className="p-1.5 hover:bg-white/5 text-concrete hover:text-gold"
                         >
                           <Edit className="w-4 h-4" />
@@ -289,7 +294,7 @@ export default function AdminProjectsPage() {
 
                         <button
                           onClick={() => handleDelete(p.id, p.name)}
-                          title="Delete project"
+                          title={t.admin?.projects?.delete || 'Delete project'}
                           className="p-1.5 hover:bg-white/5 text-concrete hover:text-rose-400"
                         >
                           <Trash2 className="w-4 h-4" />

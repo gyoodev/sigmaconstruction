@@ -1,23 +1,8 @@
 'use client';
 
 import React, { useRef, useEffect, useState, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme } from '@/context/ThemeContext';
 import { useLanguage } from '@/context/LanguageContext';
-import {
-  DraftingCompass,
-  Layers,
-  Activity,
-  Compass,
-  Sparkles,
-  Maximize2,
-  Cpu,
-  ShieldCheck,
-  CheckCircle2,
-  Eye,
-  Sliders,
-  Crosshair,
-} from 'lucide-react';
 
 interface KineticCadBlueprintHeroProps {
   onPhaseChange?: (phaseIndex: number, phaseName: string) => void;
@@ -37,7 +22,6 @@ export function KineticCadBlueprintHero({
   const [activeStage, setActiveStage] = useState<number>(selectedPhaseIndex || 1);
   const [mouseCoord, setMouseCoord] = useState({ x: 0, y: 0, rx: 0, ry: 0 });
   const [isHovered, setIsHovered] = useState(false);
-  const [activeMode, setActiveMode] = useState<'cad' | 'stress' | 'grid'>('cad');
 
   // Stages Dictionary
   const stages = [
@@ -75,11 +59,16 @@ export function KineticCadBlueprintHero({
     },
   ];
 
-  // Sync external selected phase
+  // Sync external selected phase or auto-cycle
   useEffect(() => {
     if (selectedPhaseIndex !== undefined) {
       setActiveStage(selectedPhaseIndex);
+      return;
     }
+    const interval = setInterval(() => {
+      setActiveStage((prev) => (prev % 4) + 1);
+    }, 5500);
+    return () => clearInterval(interval);
   }, [selectedPhaseIndex]);
 
   const handleStageSelect = (stageId: number) => {
@@ -506,108 +495,6 @@ export function KineticCadBlueprintHero({
     >
       {/* Dynamic 2D Vector Canvas */}
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full block z-0" />
-
-      {/* Floating Modern Interactive HUD Overlay */}
-      <div className="absolute inset-0 z-10 pointer-events-none p-4 sm:p-8 flex flex-col justify-between font-mono text-[11px] uppercase tracking-wider text-concrete">
-        {/* Top HUD Line */}
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3 px-3.5 py-2 bg-charcoal/85 backdrop-blur-md border border-white/10 shadow-lg pointer-events-auto">
-            <DraftingCompass className="w-3.5 h-3.5 text-gold animate-spin-slow" />
-            <span className="text-offwhite font-bold">4D CAD ENGINE // Σ-ARCH</span>
-            <span className="text-white/20">|</span>
-            <span className="text-emerald-400 font-semibold">60 FPS VECTOR PIPELINE</span>
-          </div>
-
-          <div className="hidden sm:flex items-center gap-3 px-3.5 py-2 bg-charcoal/85 backdrop-blur-md border border-white/10 shadow-lg pointer-events-auto">
-            <span className="w-2 h-2 rounded-full bg-gold animate-ping" />
-            <span className="text-concrete">{language === 'bg' ? 'СЕИЗМИЧЕН АНАЛИЗ:' : 'SEISMIC CALCULUS:'}</span>
-            <span className="text-offwhite font-bold">{stages[activeStage - 1].stress}</span>
-          </div>
-        </div>
-
-        {/* Center-Right: 4D Construction Phase Sequencer */}
-        <div className="flex justify-end pointer-events-auto">
-          <div className="hidden lg:flex flex-col gap-3 bg-charcoal/90 backdrop-blur-xl p-5 border border-white/15 max-w-sm shadow-2xl shadow-black/60">
-            {/* Header */}
-            <div className="flex items-center justify-between text-[11px] text-gold border-b border-white/10 pb-2.5">
-              <span className="flex items-center gap-2 font-bold">
-                <Layers className="w-3.5 h-3.5 text-gold" />
-                {language === 'bg' ? '4D CAD СТРАТИГРАФИЯ' : '4D CAD STRATIGRAPHY'}
-              </span>
-              <span className="text-gold/80 flex items-center gap-1 text-[10px] px-2 py-0.5 bg-gold/10 border border-gold/30">
-                <Sparkles className="w-2.5 h-2.5" /> BIM LOD 400
-              </span>
-            </div>
-
-            {/* Interactive Stages Sequence */}
-            <div className="flex flex-col gap-2">
-              {stages.map((stg) => {
-                const isActive = activeStage === stg.id;
-                return (
-                  <button
-                    key={`cad-stg-${stg.id}`}
-                    type="button"
-                    onClick={() => handleStageSelect(stg.id)}
-                    className={`text-left p-3 border transition-all duration-300 flex items-center justify-between group ${
-                      isActive
-                        ? 'bg-gold/15 border-gold text-gold font-bold shadow-md shadow-gold/10'
-                        : 'bg-obsidian/40 border-white/10 text-concrete hover:border-white/25 hover:text-offwhite'
-                    }`}
-                  >
-                    <div className="space-y-1">
-                      <div className="flex items-center gap-2">
-                        <span className={`text-[10px] ${isActive ? 'text-gold font-black' : 'text-concrete'}`}>
-                          {stg.code}
-                        </span>
-                        <span className="text-xs tracking-wider text-offwhite group-hover:text-gold transition-colors">
-                          {stg.title}
-                        </span>
-                      </div>
-                      <span className="text-[10px] text-concrete/70 block normal-case font-sans">
-                        {stg.sub}
-                      </span>
-                    </div>
-                    <span
-                      className={`w-2.5 h-2.5 rounded-full ml-3 flex-shrink-0 transition-all ${
-                        isActive ? 'bg-gold ring-4 ring-gold/30' : 'bg-white/10 group-hover:bg-white/30'
-                      }`}
-                    />
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Realtime Stress Telemetry */}
-            <div className="space-y-1.5 text-[9px] pt-2 border-t border-white/10">
-              <div className="flex justify-between">
-                <span className="text-concrete">{language === 'bg' ? 'АКТИВНИ ВЪЗЛИ:' : 'ACTIVE CAD NODES:'}</span>
-                <span className="text-emerald-400 font-bold">{stages[activeStage - 1].nodes} NODES</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-concrete">{language === 'bg' ? 'ЕВРОКОД СЪОТВЕТСТВИЕ:' : 'EUROCODE COMPLIANCE:'}</span>
-                <span className="text-gold font-semibold">EN 1992 / EN 1998</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom HUD Line */}
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5 px-3.5 py-2 bg-charcoal/85 backdrop-blur-md border border-white/10 shadow-lg pointer-events-auto">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-offwhite font-bold">{stages[activeStage - 1].title}</span>
-            <span className="text-white/20">/</span>
-            <span className="text-gold font-semibold">LOD 400</span>
-          </div>
-
-          <div className="hidden md:flex items-center gap-2.5 px-3.5 py-2 bg-charcoal/85 backdrop-blur-md border border-white/10 shadow-lg pointer-events-auto">
-            <ShieldCheck className="w-3.5 h-3.5 text-gold" />
-            <span className="text-offwhite font-semibold">
-              {language === 'bg' ? 'ПРЕЦИЗЕН ВЕКТОРЕН ЧЕРТЕЖ' : 'SURGICAL VECTOR DRAFTING'}
-            </span>
-          </div>
-        </div>
-      </div>
     </div>
   );
 }
