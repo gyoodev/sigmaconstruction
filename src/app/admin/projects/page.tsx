@@ -186,10 +186,10 @@ export default function AdminProjectsPage() {
       </div>
 
       {/* Projects Table */}
-      <div className="bg-charcoal/80 border border-white/10 overflow-hidden shadow-xl">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left font-mono text-xs">
-            <thead className="bg-obsidian/60 border-b border-white/10 text-concrete text-[10px] uppercase tracking-wider">
+      <div className="bg-charcoal/80 border border-white/10 shadow-2xl overflow-hidden backdrop-blur-md">
+        <div className="overflow-x-auto w-full">
+          <table className="w-full min-w-[800px] text-left font-mono text-xs">
+            <thead className="bg-obsidian/80 border-b border-white/10 text-concrete text-[10px] uppercase tracking-wider">
               <tr>
                 <th className="p-4">{language === 'bg' ? 'Обект' : 'Project'}</th>
                 <th className="p-4">{language === 'bg' ? 'Категория' : 'Category'}</th>

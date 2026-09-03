@@ -149,18 +149,19 @@ export default function AdminMessagesPage() {
       </div>
 
       {/* Messages List Table */}
-      <div className="bg-charcoal/80 border border-white/10 overflow-hidden shadow-xl">
-        <table className="w-full text-left font-mono text-xs">
-          <thead className="bg-obsidian/60 border-b border-white/10 text-concrete text-[10px] uppercase tracking-wider">
-            <tr>
-              <th className="p-4">{t.admin?.messages?.colSender || 'Sender & Company'}</th>
-              <th className="p-4">{language === 'bg' ? 'Типология / Бюджет' : 'Typology / Budget'}</th>
-              <th className="p-4">{t.admin?.messages?.colMessage || 'Message Snippet'}</th>
-              <th className="p-4">{t.admin?.messages?.colStatus || 'Status'}</th>
-              <th className="p-4">{t.admin?.messages?.colDate || 'Received'}</th>
-              <th className="p-4 text-right">{t.admin?.messages?.colActions || 'Actions'}</th>
-            </tr>
-          </thead>
+      <div className="bg-charcoal/80 border border-white/10 shadow-2xl overflow-hidden backdrop-blur-md">
+        <div className="overflow-x-auto w-full">
+          <table className="w-full min-w-[850px] text-left font-mono text-xs">
+            <thead className="bg-obsidian/80 border-b border-white/10 text-concrete text-[10px] uppercase tracking-wider">
+              <tr>
+                <th className="p-4">{t.admin?.messages?.colSender || 'Sender & Company'}</th>
+                <th className="p-4">{language === 'bg' ? 'Типология / Бюджет' : 'Typology / Budget'}</th>
+                <th className="p-4">{t.admin?.messages?.colMessage || 'Message Snippet'}</th>
+                <th className="p-4">{t.admin?.messages?.colStatus || 'Status'}</th>
+                <th className="p-4">{t.admin?.messages?.colDate || 'Received'}</th>
+                <th className="p-4 text-right">{t.admin?.messages?.colActions || 'Actions'}</th>
+              </tr>
+            </thead>
           <tbody className="divide-y divide-white/5">
             {filteredMessages.length === 0 ? (
               <tr>

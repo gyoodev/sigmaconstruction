@@ -14,13 +14,13 @@ import {
   serverTimestamp,
   onSnapshot,
 } from 'firebase/firestore';
-import { db } from './client';
+import { db, auth } from './client';
 import { Project, ProjectStatus } from '../types/project';
 import { Service } from '../types/service';
 import { ContactMessage, MessageStatus } from '../types/message';
 import { SiteSettings, NavigationItem } from '../types/settings';
 import { HeroContent, IntroContent, StatItem, ProcessStage, TechHighlight, TimelineEvent, TeamMember, Testimonial, CTAContent } from '../types/content';
-import { ActivityLog, ActivityAction, MediaItem, EmailTemplate } from '../types/activity';
+import { ActivityLog, ActivityAction, MediaItem, EmailTemplate, AdminUser } from '../types/activity';
 import {
   INITIAL_PROJECTS,
   INITIAL_SERVICES,
@@ -550,10 +550,31 @@ export async function logActivity(
   entityName?: string,
   details?: string
 ): Promise<ActivityLog> {
+  let currentUid = 'admin-master';
+  let currentEmail = 'admin@sigmaconstruction.com';
+
+  if (auth && auth.currentUser) {
+    currentUid = auth.currentUser.uid;
+    const displayName = auth.currentUser.displayName;
+    const email = auth.currentUser.email || 'admin@sigmaconstruction.com';
+    currentEmail = displayName ? `${displayName} (${email})` : email;
+  } else if (typeof window !== 'undefined') {
+    const saved = localStorage.getItem('sigma_admin_current');
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        if (parsed?.displayName) {
+          currentEmail = `${parsed.displayName} (${parsed.email || 'admin@sigmaconstruction.com'})`;
+          currentUid = parsed.uid || currentUid;
+        }
+      } catch {}
+    }
+  }
+
   const log: ActivityLog = {
     id: `act-${Date.now()}-${Math.random().toString(36).substr(2, 4)}`,
-    adminUid: 'admin-master',
-    adminEmail: 'admin@sigmaconstruction.com',
+    adminUid: currentUid,
+    adminEmail: currentEmail,
     action,
     entityType,
     entityId,
@@ -583,12 +604,59 @@ export async function getActivityLogs(): Promise<ActivityLog[]> {
     const q = query(colRef, orderBy('timestamp', 'desc'), limit(50));
     const snapshot = await getDocs(q);
     if (!snapshot.empty) {
-      return snapshot.docs.map((d) => ({ id: d.id, ...d.data() } as ActivityLog));
+      const items = snapshot.docs.map((d) => ({ id: d.id, ...d.data() } as ActivityLog));
+      localActivityLogs = items;
+      return items;
     }
   } catch (err) {
     console.warn('Firestore getActivityLogs notice:', err);
   }
   return localActivityLogs;
+}
+
+// ==================== ADMIN PROFILE ====================
+
+export async function getAdminProfile(uid: string): Promise<AdminUser | null> {
+  try {
+    if (db && uid) {
+      const docRef = doc(db, 'admins', uid);
+      const snap = await getDoc(docRef);
+      if (snap.exists()) {
+        return snap.data() as AdminUser;
+      }
+    }
+  } catch (err) {
+    console.warn('Firestore getAdminProfile notice:', err);
+  }
+
+  if (typeof window !== 'undefined' && uid) {
+    const saved = localStorage.getItem(`sigma_admin_${uid}`);
+    if (saved) {
+      try {
+        return JSON.parse(saved);
+      } catch {}
+    }
+  }
+  return null;
+}
+
+export async function saveAdminProfile(profile: AdminUser): Promise<AdminUser> {
+  try {
+    if (db && profile.uid) {
+      const docRef = doc(db, 'admins', profile.uid);
+      await setDoc(docRef, profile, { merge: true });
+    }
+  } catch (err) {
+    console.warn('Firestore saveAdminProfile notice:', err);
+  }
+
+  if (typeof window !== 'undefined' && profile.uid) {
+    localStorage.setItem(`sigma_admin_${profile.uid}`, JSON.stringify(profile));
+    localStorage.setItem('sigma_admin_current', JSON.stringify(profile));
+  }
+
+  await logActivity('SETTINGS_UPDATED', 'settings', profile.uid, profile.displayName, `Admin profile updated for ${profile.displayName}`);
+  return profile;
 }
 
 // ==================== MEDIA LIBRARY ====================
@@ -663,3 +731,4 @@ export async function updateEmailTemplate(id: string, updates: Partial<EmailTemp
   await logActivity('EMAIL_TEMPLATE_UPDATED', 'template', id, updated.name, `Updated template ${updated.name}`);
   return updated;
 }
+

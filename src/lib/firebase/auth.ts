@@ -3,6 +3,8 @@ import {
   signOut,
   sendPasswordResetEmail,
   onAuthStateChanged,
+  updateProfile,
+  updatePassword,
   User,
   IdTokenResult,
 } from 'firebase/auth';
@@ -20,8 +22,6 @@ export async function loginAdmin(email: string, pass: string): Promise<User> {
     throw new Error('Firebase Auth not initialized');
   }
   const credential = await signInWithEmailAndPassword(auth, email, pass);
-  // Verify token
-  const tokenResult = await credential.user.getIdTokenResult(true);
   return credential.user;
 }
 
@@ -34,6 +34,23 @@ export async function logoutAdmin(): Promise<void> {
 export async function requestPasswordReset(email: string): Promise<void> {
   if (auth) {
     await sendPasswordResetEmail(auth, email);
+  }
+}
+
+export async function updateAdminAuthProfile(
+  displayName: string,
+  photoURL?: string,
+  newPassword?: string
+): Promise<void> {
+  if (!auth || !auth.currentUser) {
+    return;
+  }
+  await updateProfile(auth.currentUser, {
+    displayName,
+    ...(photoURL ? { photoURL } : {}),
+  });
+  if (newPassword && newPassword.trim().length >= 6) {
+    await updatePassword(auth.currentUser, newPassword);
   }
 }
 

@@ -99,17 +99,18 @@ export default function AdminServicesPage() {
         </Link>
       </div>
 
-      <div className="bg-charcoal/80 border border-white/10 overflow-hidden shadow-xl">
-        <table className="w-full text-left font-mono text-xs">
-          <thead className="bg-obsidian/60 border-b border-white/10 text-concrete text-[10px] uppercase tracking-wider">
-            <tr>
-              <th className="p-4">{t.admin?.services?.colNumber || 'Number'}</th>
-              <th className="p-4">{t.admin?.services?.colName || 'Service Name'}</th>
-              <th className="p-4">{t.admin?.services?.colIcon || 'Icon'}</th>
-              <th className="p-4">{t.admin?.services?.colStatus || 'Status'}</th>
-              <th className="p-4 text-right">{t.admin?.services?.colActions || 'Actions'}</th>
-            </tr>
-          </thead>
+      <div className="bg-charcoal/80 border border-white/10 shadow-2xl overflow-hidden backdrop-blur-md">
+        <div className="overflow-x-auto w-full">
+          <table className="w-full min-w-[720px] text-left font-mono text-xs">
+            <thead className="bg-obsidian/80 border-b border-white/10 text-concrete text-[10px] uppercase tracking-wider">
+              <tr>
+                <th className="p-4">{t.admin?.services?.colNumber || 'Number'}</th>
+                <th className="p-4">{t.admin?.services?.colName || 'Service Name'}</th>
+                <th className="p-4">{t.admin?.services?.colIcon || 'Icon'}</th>
+                <th className="p-4">{t.admin?.services?.colStatus || 'Status'}</th>
+                <th className="p-4 text-right">{t.admin?.services?.colActions || 'Actions'}</th>
+              </tr>
+            </thead>
           <tbody className="divide-y divide-white/5">
             {services.map((srv) => (
               <tr key={srv.id} className="hover:bg-obsidian/40 transition-colors">

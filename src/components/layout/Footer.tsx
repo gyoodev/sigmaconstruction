@@ -136,11 +136,22 @@ export function Footer() {
 
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-concrete">
-          <div>
-            © 2026 {t.brand.name}. {t.footer.rights}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+            <span>© 2026 {t.brand.name}. {t.footer.rights}</span>
+            <span className="hidden sm:inline text-white/20">•</span>
+            <a
+              href="https://www.gkdev.org"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-concrete hover:text-gold transition-colors inline-flex items-center gap-1 group font-medium"
+            >
+              <span>Developed by</span>
+              <span className="font-bold text-offwhite group-hover:text-gold transition-colors">GKDEV</span>
+              <ArrowUpRight className="w-3 h-3 text-gold opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+            </a>
           </div>
 
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-6">
             <Link href="/privacy-policy" className="hover:text-offwhite transition-colors">
               {t.footer.privacy}
             </Link>
