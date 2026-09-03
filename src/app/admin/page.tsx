@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   Building2,
   HardHat,
@@ -14,6 +15,11 @@ import {
   Activity,
   Layers,
   Sparkles,
+  FileText,
+  ShieldCheck,
+  Compass,
+  Cpu,
+  RefreshCw,
 } from 'lucide-react';
 import {
   ResponsiveContainer,
@@ -35,61 +41,82 @@ import {
   getContactMessages,
   getActivityLogs,
   getSiteSettings,
+  getServices,
 } from '@/lib/firebase/firestore';
 import { Project } from '@/lib/types/project';
+import { Service } from '@/lib/types/service';
 import { ContactMessage } from '@/lib/types/message';
 import { ActivityLog } from '@/lib/types/activity';
 import { SiteSettings } from '@/lib/types/settings';
 import { formatDate } from '@/lib/utils';
 import { useLanguage } from '@/context/LanguageContext';
+import { useAuth } from '@/context/AuthContext';
 
 const INQUIRY_CHART_DATA = [
-  { month: 'Mar', inquiries: 3, commercial: 2, residential: 1 },
-  { month: 'Apr', inquiries: 5, commercial: 3, residential: 2 },
-  { month: 'May', inquiries: 8, commercial: 5, residential: 3 },
-  { month: 'Jun', inquiries: 6, commercial: 4, residential: 2 },
-  { month: 'Jul', inquiries: 11, commercial: 7, residential: 4 },
-  { month: 'Aug', inquiries: 14, commercial: 9, residential: 5 },
+  { month: 'Mar', inquiries: 4, commercial: 2, residential: 2 },
+  { month: 'Apr', inquiries: 6, commercial: 4, residential: 2 },
+  { month: 'May', inquiries: 9, commercial: 6, residential: 3 },
+  { month: 'Jun', inquiries: 8, commercial: 5, residential: 3 },
+  { month: 'Jul', inquiries: 13, commercial: 8, residential: 5 },
+  { month: 'Aug', inquiries: 17, commercial: 11, residential: 6 },
 ];
 
-const PIE_COLORS = ['#C8A96B', '#3B82F6', '#10B981', '#F59E0B', '#8B5CF6'];
+const PIE_COLORS = ['#C8A96B', '#3B82F6', '#10B981', '#F59E0B', '#8B5CF6', '#EC4899'];
 
 export default function AdminDashboardPage() {
   const { t, language } = useLanguage();
+  const { adminProfile, user } = useAuth();
+
   const [projects, setProjects] = useState<Project[]>([]);
+  const [services, setServices] = useState<Service[]>([]);
   const [messages, setMessages] = useState<ContactMessage[]>([]);
   const [activities, setActivities] = useState<ActivityLog[]>([]);
   const [settings, setSettings] = useState<SiteSettings | null>(null);
   const [loading, setLoading] = useState(true);
+  const [isRefreshing, setIsRefreshing] = useState(false);
+
+  const loadData = async () => {
+    setIsRefreshing(true);
+    try {
+      const [proj, srv, msg, act, set] = await Promise.all([
+        getProjects(),
+        getServices(),
+        getContactMessages(),
+        getActivityLogs(),
+        getSiteSettings(),
+      ]);
+      setProjects(proj);
+      setServices(srv);
+      setMessages(msg);
+      setActivities(act);
+      setSettings(set);
+    } catch (err) {
+      console.warn('Dashboard fetch notice:', err);
+    } finally {
+      setLoading(false);
+      setIsRefreshing(false);
+    }
+  };
 
   useEffect(() => {
-    async function loadData() {
-      try {
-        const [proj, msg, act, set] = await Promise.all([
-          getProjects(),
-          getContactMessages(),
-          getActivityLogs(),
-          getSiteSettings(),
-        ]);
-        setProjects(proj);
-        setMessages(msg);
-        setActivities(act);
-        setSettings(set);
-      } catch (err) {
-        console.warn('Dashboard fetch notice:', err);
-      } finally {
-        setLoading(false);
-      }
-    }
     loadData();
   }, []);
 
   const safeProjects = Array.isArray(projects) ? projects : [];
+  const safeServices = Array.isArray(services) ? services : [];
   const safeMessages = Array.isArray(messages) ? messages : [];
+  const safeActivities = Array.isArray(activities) ? activities : [];
+
   const totalProjects = safeProjects.length;
   const publishedProjects = safeProjects.filter((p) => p.status === 'PUBLISHED').length;
   const draftProjects = safeProjects.filter((p) => p.status === 'DRAFT').length;
+  const totalServices = safeServices.length;
   const unreadMessages = safeMessages.filter((m) => m.status === 'NEW').length;
+
+  const username =
+    adminProfile?.displayName ||
+    user?.displayName ||
+    (user?.email ? user.email.split('@')[0] : 'Admin');
 
   // Category distribution data for chart
   const categoryData = React.useMemo(() => {
@@ -102,42 +129,85 @@ export default function AdminDashboardPage() {
   }, [safeProjects, language]);
 
   return (
-    <div className="space-y-8">
-      {/* Header & Quick Action */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-6">
-        <div className="space-y-1">
-          <h1 className="font-sans text-2xl sm:text-3xl font-black uppercase tracking-tight text-offwhite">
-            {t.admin?.dashboard?.title || 'EXECUTIVE DASHBOARD'}
-          </h1>
-          <p className="font-mono text-xs text-concrete">
-            {t.admin?.dashboard?.subtitle || 'Real-time analytics and management for Sigma Construction digital assets.'}
-          </p>
-        </div>
+    <div className="space-y-8 animate-in fade-in duration-300">
+      {/* 1. Hero Executive Command Bar */}
+      <div className="p-6 sm:p-8 bg-charcoal/90 border border-white/10 relative overflow-hidden backdrop-blur-xl shadow-2xl">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-gold/5 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="flex items-center gap-3">
-          <Link
-            href="/admin/projects/new"
-            className="px-4 py-2.5 bg-gold hover:bg-gold-light text-obsidian font-mono text-xs font-bold uppercase tracking-wider transition-colors flex items-center gap-2"
-          >
-            <Plus className="w-4 h-4" />
-            <span>{language === 'bg' ? 'НОВ ОБЕКТ' : 'NEW PROJECT'}</span>
-          </Link>
-          <Link
-            href="/admin/messages"
-            className="px-4 py-2.5 bg-charcoal hover:bg-white/10 text-offwhite border border-white/10 font-mono text-xs uppercase tracking-wider transition-colors flex items-center gap-2"
-          >
-            <MessageSquare className="w-4 h-4 text-gold" />
-            <span>{language === 'bg' ? `ВХОДЯЩИ (${unreadMessages})` : `INBOX (${unreadMessages})`}</span>
-          </Link>
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] text-gold uppercase tracking-widest">
+              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-gold/10 border border-gold/30">
+                <ShieldCheck className="w-3 h-3 text-gold animate-pulse" />
+                {language === 'bg' ? 'ГЛАВНО УПРАВЛЕНИЕ' : 'EXECUTIVE CONTROL'}
+              </span>
+              <span className="text-concrete">•</span>
+              <span className="text-concrete">
+                {language === 'bg' ? 'СИГМА СТРОИТЕЛСТВО CMS 2026' : 'SIGMA CONSTRUCTION CMS 2026'}
+              </span>
+            </div>
+
+            <h1 className="font-sans text-2xl sm:text-3xl lg:text-4xl font-black uppercase tracking-tight text-offwhite">
+              {language === 'bg' ? `ДОБРЕ ДОШЛИ, ${username.toUpperCase()}` : `WELCOME, ${username.toUpperCase()}`}
+            </h1>
+
+            <p className="font-mono text-xs text-concrete max-w-2xl">
+              {language === 'bg'
+                ? 'Централизирано управление на архитектурни проекти, строителни услуги, цифрово съдържание и клиентски запитвания в реално време.'
+                : 'Centralized management of structural assets, engineering disciplines, digital content, and real-time client proposals.'}
+            </p>
+          </div>
+
+          {/* Action Command Buttons */}
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              onClick={loadData}
+              disabled={isRefreshing}
+              className="px-4 py-2.5 bg-obsidian hover:bg-white/10 text-concrete hover:text-offwhite border border-white/10 font-mono text-xs uppercase tracking-wider transition-colors flex items-center gap-2"
+              title="Refresh Firestore data"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin text-gold' : ''}`} />
+              <span>{isRefreshing ? (language === 'bg' ? 'Синхронизиране...' : 'Syncing...') : (language === 'bg' ? 'Опресни' : 'Refresh')}</span>
+            </button>
+
+            <Link
+              href="/admin/projects/new"
+              className="px-4 py-2.5 bg-gold hover:bg-gold-light text-obsidian font-mono text-xs font-bold uppercase tracking-wider transition-all shadow-lg hover:shadow-gold/20 flex items-center gap-2"
+            >
+              <Plus className="w-4 h-4" />
+              <span>{language === 'bg' ? '+ Нов Обект' : '+ New Project'}</span>
+            </Link>
+
+            <Link
+              href="/admin/services/new"
+              className="px-4 py-2.5 bg-charcoal hover:bg-white/10 text-offwhite border border-white/15 font-mono text-xs uppercase tracking-wider transition-colors flex items-center gap-2"
+            >
+              <HardHat className="w-4 h-4 text-gold" />
+              <span>{language === 'bg' ? '+ Услуга' : '+ Service'}</span>
+            </Link>
+
+            <Link
+              href="/admin/messages"
+              className="px-4 py-2.5 bg-charcoal hover:bg-white/10 text-offwhite border border-white/15 font-mono text-xs uppercase tracking-wider transition-colors flex items-center gap-2 relative"
+            >
+              <MessageSquare className="w-4 h-4 text-gold" />
+              <span>{language === 'bg' ? 'Входящи' : 'Inbox'}</span>
+              {unreadMessages > 0 && (
+                <span className="px-1.5 py-0.2 bg-gold text-obsidian rounded-full text-[10px] font-bold font-mono">
+                  {unreadMessages}
+                </span>
+              )}
+            </Link>
+          </div>
         </div>
       </div>
 
-      {/* 6 Key Metric Cards */}
+      {/* 2. Key Metrics Grid (6 KPI Bento Cards) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
         <MetricsCard
           title={t.admin?.dashboard?.totalProjects || 'TOTAL PROJECTS'}
           value={totalProjects}
-          subtitle={language === 'bg' ? 'Всички обекти' : 'All structural assets'}
+          subtitle={language === 'bg' ? 'Всички обекти в базата' : 'All structural assets'}
           icon={Building2}
           trend={language === 'bg' ? '+2 За тримесечието' : '+2 This Quarter'}
           trendPositive={true}
@@ -145,30 +215,30 @@ export default function AdminDashboardPage() {
         <MetricsCard
           title={t.admin?.dashboard?.publishedProjects || 'PUBLISHED'}
           value={publishedProjects}
-          subtitle={language === 'bg' ? 'Видими в уебсайта' : 'Live on website'}
+          subtitle={language === 'bg' ? 'Публично достъпни' : 'Live on website'}
           icon={CheckCircle2}
-          trend={language === 'bg' ? 'Публично достъпни' : 'Publicly visible'}
+          trend={language === 'bg' ? 'Активни онлайн' : 'Publicly visible'}
           trendPositive={true}
         />
         <MetricsCard
           title={t.admin?.dashboard?.draftProjects || 'DRAFTS / STAGING'}
           value={draftProjects}
-          subtitle={language === 'bg' ? 'Непубликувани чернови' : 'Unpublished assets'}
+          subtitle={language === 'bg' ? 'Вътрешен преглед' : 'Unpublished assets'}
           icon={Layers}
-          trend={language === 'bg' ? 'Вътрешен преглед' : 'Internal review'}
+          trend={language === 'bg' ? 'Чернови за редакция' : 'Internal review'}
         />
         <MetricsCard
-          title={language === 'bg' ? 'ОБЩО ЗАПИТВАНИЯ' : 'TOTAL INQUIRIES'}
-          value={messages.length}
-          subtitle={language === 'bg' ? 'Подадени RFP форми' : 'RFP submissions'}
-          icon={MessageSquare}
-          trend={language === 'bg' ? '+18% спрямо миналия месец' : '+18% vs Last Mo.'}
+          title={language === 'bg' ? 'ДИСЦИПЛИНИ' : 'SERVICES'}
+          value={totalServices}
+          subtitle={language === 'bg' ? 'Строителни услуги' : 'Engineering capabilities'}
+          icon={HardHat}
+          trend={language === 'bg' ? '100% Покритие' : 'LOD 400 Standards'}
           trendPositive={true}
         />
         <MetricsCard
           title={t.admin?.dashboard?.unreadInquiries || 'UNREAD MESSAGES'}
           value={unreadMessages}
-          subtitle={language === 'bg' ? 'Чакащи обработка' : 'Needs executive review'}
+          subtitle={language === 'bg' ? 'Клиентски запитвания' : 'Needs executive review'}
           icon={Activity}
           trend={unreadMessages > 0 ? (language === 'bg' ? 'Изисква действие' : 'Requires Action') : (language === 'bg' ? 'Всички обработени' : 'All Clear')}
           trendPositive={unreadMessages === 0}
@@ -176,21 +246,21 @@ export default function AdminDashboardPage() {
         <MetricsCard
           title={language === 'bg' ? 'СТАТУС НА СИСТЕМАТА' : 'SYSTEM STATUS'}
           value={settings?.maintenanceMode ? (language === 'bg' ? 'ПРОФИЛАКТИКА' : 'MAINTENANCE') : (language === 'bg' ? 'АКТИВНА' : 'OPERATIONAL')}
-          subtitle={language === 'bg' ? 'Публична достъпност' : 'Public Availability'}
+          subtitle={language === 'bg' ? 'Облачна достъпност' : 'Public Availability'}
           icon={Sparkles}
           trend={language === 'bg' ? '100% Онлайн' : 'Cloud 100% Up'}
           trendPositive={!settings?.maintenanceMode}
         />
       </div>
 
-      {/* Recharts Analytics Row */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        {/* Main Inquiries Over Time Area Chart */}
-        <div className="lg:col-span-8 p-6 bg-charcoal/80 border border-white/10 space-y-6">
+      {/* 3. Recharts Analytics Row */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        {/* Inquiries Over Time Area Chart */}
+        <div className="lg:col-span-8 p-6 bg-charcoal/80 border border-white/10 space-y-6 backdrop-blur-md">
           <div className="flex items-center justify-between border-b border-white/10 pb-4">
             <div>
               <span className="font-mono text-[10px] uppercase tracking-widest text-gold block">
-                {language === 'bg' ? 'АНАЛИЗ & КОНВЕРСИИ' : 'ANALYTICS & CONVERSIONS'}
+                {language === 'bg' ? 'АНАЛИЗ & ДИНАМИКА НА ЗАПИТВАНИЯТА' : 'ANALYTICS & CONVERSIONS'}
               </span>
               <h3 className="font-sans text-lg font-bold uppercase tracking-tight text-offwhite">
                 {t.admin?.dashboard?.inquiriesTrend || 'PROJECT INQUIRIES & RFP VELOCITY (2026)'}
@@ -235,8 +305,8 @@ export default function AdminDashboardPage() {
           </div>
         </div>
 
-        {/* Category Distribution Pie Chart */}
-        <div className="lg:col-span-4 p-6 bg-charcoal/80 border border-white/10 space-y-6 flex flex-col justify-between">
+        {/* Category Breakdown Pie Chart */}
+        <div className="lg:col-span-4 p-6 bg-charcoal/80 border border-white/10 space-y-6 flex flex-col justify-between backdrop-blur-md">
           <div>
             <span className="font-mono text-[10px] uppercase tracking-widest text-gold block">
               {language === 'bg' ? 'СТРУКТУРА НА ПОРТФОЛИОТО' : 'PORTFOLIO BREAKDOWN'}
@@ -291,19 +361,24 @@ export default function AdminDashboardPage() {
         </div>
       </div>
 
-      {/* Two Column Section: Recent Projects Table & Recent Inquiries */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        {/* Recent Projects */}
-        <div className="lg:col-span-7 p-6 bg-charcoal/80 border border-white/10 space-y-4">
+      {/* 4. Two Column Section: Recent Projects & Recent Inquiries */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        {/* Recent Projects Table */}
+        <div className="lg:col-span-7 p-6 bg-charcoal/80 border border-white/10 space-y-4 backdrop-blur-md">
           <div className="flex items-center justify-between border-b border-white/10 pb-4">
-            <h3 className="font-sans text-lg font-bold uppercase tracking-tight text-offwhite">
-              {language === 'bg' ? 'ПОСЛЕДНИ ОБЕКТИ' : 'RECENT PROJECTS'}
-            </h3>
+            <div>
+              <span className="font-mono text-[10px] uppercase tracking-widest text-gold block">
+                {language === 'bg' ? 'СТРОИТЕЛНИ АКТИВИ' : 'PORTFOLIO ASSETS'}
+              </span>
+              <h3 className="font-sans text-lg font-bold uppercase tracking-tight text-offwhite">
+                {language === 'bg' ? 'ПОСЛЕДНИ ОБЕКТИ' : 'RECENT PROJECTS'}
+              </h3>
+            </div>
             <Link
               href="/admin/projects"
               className="font-mono text-xs text-gold hover:underline uppercase flex items-center gap-1"
             >
-              <span>{language === 'bg' ? 'Управлявай всички' : 'Manage All'}</span>
+              <span>{language === 'bg' ? 'Всички Обекти' : 'Manage All'}</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -322,22 +397,39 @@ export default function AdminDashboardPage() {
                 {safeProjects.slice(0, 4).map((p) => (
                   <tr key={p.id} className="hover:bg-obsidian/40 transition-colors">
                     <td className="py-3 font-sans font-bold text-offwhite">
-                      <div>{p.name}</div>
-                      <span className="font-mono text-[10px] text-concrete font-normal">
-                        {p.projectNumber} • {p.location}
-                      </span>
+                      <div className="flex items-center gap-3">
+                        <div className="relative w-10 h-8 bg-obsidian border border-white/10 overflow-hidden flex-shrink-0">
+                          <Image src={p.mainImage} alt="" fill className="object-cover" />
+                        </div>
+                        <div>
+                          <div>{p.name}</div>
+                          <span className="font-mono text-[10px] text-concrete font-normal">
+                            {p.projectNumber} • {p.location}
+                          </span>
+                        </div>
+                      </div>
                     </td>
                     <td className="py-3 text-concrete">{p.category}</td>
                     <td className="py-3">
                       <StatusBadge status={p.status} />
                     </td>
                     <td className="py-3 text-right">
-                      <Link
-                        href={`/admin/projects/${p.id}/edit`}
-                        className="text-gold hover:underline text-[11px]"
-                      >
-                        {language === 'bg' ? 'Редакция →' : 'Edit →'}
-                      </Link>
+                      <div className="flex items-center justify-end gap-2">
+                        <Link
+                          href={`/projects/${p.slug}`}
+                          target="_blank"
+                          title="Live Preview"
+                          className="p-1 hover:text-gold text-concrete transition-colors"
+                        >
+                          <Eye className="w-3.5 h-3.5" />
+                        </Link>
+                        <Link
+                          href={`/admin/projects/${p.id}/edit`}
+                          className="text-gold hover:underline text-[11px] font-mono"
+                        >
+                          {language === 'bg' ? 'Редакция →' : 'Edit →'}
+                        </Link>
+                      </div>
                     </td>
                   </tr>
                 ))}
@@ -347,11 +439,16 @@ export default function AdminDashboardPage() {
         </div>
 
         {/* Recent Contact Messages */}
-        <div className="lg:col-span-5 p-6 bg-charcoal/80 border border-white/10 space-y-4">
+        <div className="lg:col-span-5 p-6 bg-charcoal/80 border border-white/10 space-y-4 backdrop-blur-md">
           <div className="flex items-center justify-between border-b border-white/10 pb-4">
-            <h3 className="font-sans text-lg font-bold uppercase tracking-tight text-offwhite">
-              {t.admin?.dashboard?.recentInquiries || 'RECENT INQUIRIES'}
-            </h3>
+            <div>
+              <span className="font-mono text-[10px] uppercase tracking-widest text-gold block">
+                {language === 'bg' ? 'КОМУНИКАЦИЯ' : 'COMMUNICATIONS'}
+              </span>
+              <h3 className="font-sans text-lg font-bold uppercase tracking-tight text-offwhite">
+                {t.admin?.dashboard?.recentInquiries || 'RECENT INQUIRIES'}
+              </h3>
+            </div>
             <Link
               href="/admin/messages"
               className="font-mono text-xs text-gold hover:underline uppercase flex items-center gap-1"
@@ -373,7 +470,7 @@ export default function AdminDashboardPage() {
                   <StatusBadge status={msg.status} />
                 </div>
                 <div className="font-mono text-[11px] text-concrete flex items-center justify-between">
-                  <span>{msg.projectType} • {msg.estimatedBudget || (language === 'bg' ? 'Неуказан бюджет' : 'Unspecified')}</span>
+                  <span>{msg.projectType} • {msg.estimatedBudget || (language === 'bg' ? 'Неуказан' : 'Unspecified')}</span>
                   <span>{formatDate(msg.createdAt)}</span>
                 </div>
               </Link>
@@ -387,14 +484,19 @@ export default function AdminDashboardPage() {
         </div>
       </div>
 
-      {/* Audit Activity Log Feed */}
-      <div className="p-6 bg-charcoal/80 border border-white/10 space-y-4">
+      {/* 5. Live System Audit Trail */}
+      <div className="p-6 bg-charcoal/80 border border-white/10 space-y-4 backdrop-blur-md">
         <div className="flex items-center justify-between border-b border-white/10 pb-4">
           <div className="flex items-center gap-2">
             <Activity className="w-4 h-4 text-gold" />
-            <h3 className="font-sans text-lg font-bold uppercase tracking-tight text-offwhite">
-              {t.admin?.dashboard?.recentActivity || 'RECENT SYSTEM AUDIT LOG'}
-            </h3>
+            <div>
+              <span className="font-mono text-[10px] uppercase tracking-widest text-gold block">
+                {language === 'bg' ? 'СИСТЕМНА СИГУРНОСТ' : 'SECURITY & TRACEABILITY'}
+              </span>
+              <h3 className="font-sans text-lg font-bold uppercase tracking-tight text-offwhite">
+                {t.admin?.dashboard?.recentActivity || 'RECENT SYSTEM AUDIT LOG'}
+              </h3>
+            </div>
           </div>
           <Link
             href="/admin/activity-log"
@@ -406,10 +508,10 @@ export default function AdminDashboardPage() {
         </div>
 
         <div className="divide-y divide-white/5 font-mono text-xs">
-          {activities.slice(0, 4).map((act) => (
-            <div key={act.id} className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          {safeActivities.slice(0, 4).map((act) => (
+            <div key={act.id} className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-obsidian/30 transition-colors px-2">
               <div className="flex items-center gap-3">
-                <span className="px-2 py-0.5 bg-obsidian border border-white/10 text-gold text-[10px] font-bold">
+                <span className="px-2 py-0.5 bg-obsidian border border-gold/30 text-gold text-[10px] font-bold">
                   {act.action}
                 </span>
                 <span className="text-offwhite">{act.details || act.entityName}</span>
@@ -420,7 +522,7 @@ export default function AdminDashboardPage() {
               </div>
             </div>
           ))}
-          {activities.length === 0 && (
+          {safeActivities.length === 0 && (
             <p className="font-mono text-xs text-concrete py-4 text-center">
               {t.admin?.dashboard?.noActivity || 'No audit logs recorded.'}
             </p>

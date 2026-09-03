@@ -1,9 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import { usePathname } from 'next/navigation';
 import { AdminGuard } from '@/components/admin/AdminGuard';
-import { AdminSidebar } from '@/components/admin/AdminSidebar';
 import { AdminHeader } from '@/components/admin/AdminHeader';
 
 export default function AdminLayout({
@@ -12,7 +11,6 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const isAuthRoute =
     pathname === '/admin/login' ||
@@ -24,28 +22,25 @@ export default function AdminLayout({
       {isAuthRoute ? (
         <div className="min-h-screen bg-obsidian text-offwhite">{children}</div>
       ) : (
-        <div className="min-h-screen bg-obsidian text-offwhite flex flex-col">
-          {/* Persistent/Drawer Sidebar */}
-          <AdminSidebar
-            isOpen={sidebarOpen}
-            onClose={() => setSidebarOpen(false)}
-          />
+        <div className="min-h-screen bg-obsidian text-offwhite flex flex-col selection:bg-gold selection:text-obsidian">
+          {/* Executive Top Command Navbar (Replacing Sidebar) */}
+          <AdminHeader />
 
-          {/* Backdrop for mobile drawer */}
-          {sidebarOpen && (
-            <div
-              onClick={() => setSidebarOpen(false)}
-              className="fixed inset-0 z-30 bg-obsidian/80 backdrop-blur-sm lg:hidden"
-            />
-          )}
+          {/* Main Workspace Area */}
+          <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 py-8 sm:py-10">
+            {children}
+          </main>
 
-          {/* Main Content Area */}
-          <div className="lg:pl-64 flex flex-col flex-1">
-            <AdminHeader onToggleSidebar={() => setSidebarOpen(!sidebarOpen)} />
-            <main className="flex-1 p-6 sm:p-8 max-w-7xl w-full mx-auto">
-              {children}
-            </main>
-          </div>
+          {/* Footer Status Bar */}
+          <footer className="border-t border-white/5 bg-charcoal/40 py-4 px-6 sm:px-8 font-mono text-[10px] text-concrete flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <span>SIGMA CONSTRUCTION CMS PORTAL • REAL-TIME FIRESTORE SYNCHRONIZATION</span>
+            </div>
+            <div className="text-concrete/60">
+              VERSION 2.4.0 • HIGH-SECURITY EXECUTIVE ENVIRONMENT
+            </div>
+          </footer>
         </div>
       )}
     </AdminGuard>
