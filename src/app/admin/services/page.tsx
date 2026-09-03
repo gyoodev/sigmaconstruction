@@ -160,6 +160,7 @@ export default function AdminServicesPage() {
             ))}
           </tbody>
         </table>
+        </div>
       </div>
     </div>
   );
