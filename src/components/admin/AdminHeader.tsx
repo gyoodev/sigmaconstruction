@@ -26,7 +26,6 @@ import {
   ShieldCheck,
   Menu,
   X,
-  Sparkles,
 } from 'lucide-react';
 import { getContactMessages } from '@/lib/firebase/firestore';
 
@@ -105,28 +104,28 @@ export function AdminHeader() {
 
   return (
     <header className="sticky top-0 z-40 w-full bg-charcoal/95 backdrop-blur-xl border-b border-white/10 shadow-2xl">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8">
-        <div className="flex items-center justify-between h-20">
+      <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-20 gap-2 lg:gap-4">
           {/* 1. Left: Brand Mark & Identity */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 shrink-0">
             <Link
               href="/admin"
               className="flex items-center gap-3 group transition-transform hover:scale-[1.02]"
             >
-              <div className="w-9 h-9 bg-obsidian border border-gold/40 flex items-center justify-center shadow-lg group-hover:border-gold transition-colors">
+              <div className="w-9 h-9 bg-obsidian border border-gold/40 flex items-center justify-center shadow-lg group-hover:border-gold transition-colors shrink-0">
                 <span className="font-mono text-sm font-bold text-gold">Σ</span>
               </div>
-              <div>
+              <div className="shrink-0">
                 <div className="flex items-center gap-2">
                   <span className="font-sans text-sm font-black tracking-widest text-offwhite uppercase">
                     SIGMA CMS
                   </span>
-                  <span className="hidden lg:inline-flex items-center gap-1 px-1.5 py-0.5 bg-emerald-950/60 border border-emerald-700/50 font-mono text-[9px] text-emerald-400 font-bold uppercase">
+                  <span className="hidden sm:inline-flex items-center gap-1 px-1.5 py-0.5 bg-emerald-950/60 border border-emerald-700/50 font-mono text-[9px] text-emerald-400 font-bold uppercase">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                     LIVE DB
                   </span>
                 </div>
-                <span className="font-mono text-[9px] tracking-wider text-gold uppercase block">
+                <span className="font-mono text-[9px] tracking-wider text-gold uppercase hidden xl:block">
                   {language === 'bg' ? 'АДМИНИСТРАТИВЕН ПАНЕЛ' : 'EXECUTIVE PORTAL'}
                 </span>
               </div>
@@ -134,64 +133,64 @@ export function AdminHeader() {
           </div>
 
           {/* 2. Center: Desktop Command Navigation */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
+          <nav className="hidden lg:flex items-center gap-1 xl:gap-1.5 shrink-0">
             {/* Dashboard */}
             <Link
               href="/admin"
-              className={`flex items-center gap-2 px-3 py-2 text-xs font-mono transition-all border ${
+              className={`flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 xl:py-2 text-[11px] xl:text-xs font-mono whitespace-nowrap transition-all border shrink-0 ${
                 pathname === '/admin'
                   ? 'bg-gold/15 text-gold border-gold/60 font-bold shadow-sm shadow-gold/10'
                   : 'text-concrete border-transparent hover:text-offwhite hover:bg-white/5'
               }`}
             >
-              <LayoutDashboard className="w-4 h-4" />
-              <span>{t.admin?.nav?.dashboard || 'Dashboard'}</span>
+              <LayoutDashboard className="w-3.5 h-3.5 xl:w-4 xl:h-4 shrink-0" />
+              <span>{t.admin?.nav?.dashboard || (language === 'bg' ? 'Табло' : 'Dashboard')}</span>
             </Link>
 
             {/* Projects */}
             <Link
               href="/admin/projects"
-              className={`flex items-center gap-2 px-3 py-2 text-xs font-mono transition-all border ${
+              className={`flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 xl:py-2 text-[11px] xl:text-xs font-mono whitespace-nowrap transition-all border shrink-0 ${
                 pathname.startsWith('/admin/projects')
                   ? 'bg-gold/15 text-gold border-gold/60 font-bold shadow-sm shadow-gold/10'
                   : 'text-concrete border-transparent hover:text-offwhite hover:bg-white/5'
               }`}
             >
-              <Building2 className="w-4 h-4" />
-              <span>{t.admin?.nav?.projects || 'Projects'}</span>
+              <Building2 className="w-3.5 h-3.5 xl:w-4 xl:h-4 shrink-0" />
+              <span>{t.admin?.nav?.projects || (language === 'bg' ? 'Обекти' : 'Projects')}</span>
             </Link>
 
             {/* Services */}
             <Link
               href="/admin/services"
-              className={`flex items-center gap-2 px-3 py-2 text-xs font-mono transition-all border ${
+              className={`flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 xl:py-2 text-[11px] xl:text-xs font-mono whitespace-nowrap transition-all border shrink-0 ${
                 pathname.startsWith('/admin/services')
                   ? 'bg-gold/15 text-gold border-gold/60 font-bold shadow-sm shadow-gold/10'
                   : 'text-concrete border-transparent hover:text-offwhite hover:bg-white/5'
               }`}
             >
-              <HardHat className="w-4 h-4" />
-              <span>{t.admin?.nav?.services || 'Services'}</span>
+              <HardHat className="w-3.5 h-3.5 xl:w-4 xl:h-4 shrink-0" />
+              <span>{t.admin?.nav?.services || (language === 'bg' ? 'Услуги' : 'Services')}</span>
             </Link>
 
             {/* Content CMS Dropdown */}
-            <div className="relative" ref={contentMenuRef}>
+            <div className="relative shrink-0" ref={contentMenuRef}>
               <button
                 type="button"
                 onClick={() => {
                   setContentDropdownOpen(!contentDropdownOpen);
                   setSettingsDropdownOpen(false);
                 }}
-                className={`flex items-center gap-2 px-3 py-2 text-xs font-mono transition-all border ${
+                className={`flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 xl:py-2 text-[11px] xl:text-xs font-mono whitespace-nowrap transition-all border shrink-0 ${
                   isContentActive
                     ? 'bg-gold/15 text-gold border-gold/60 font-bold shadow-sm shadow-gold/10'
                     : 'text-concrete border-transparent hover:text-offwhite hover:bg-white/5'
                 }`}
               >
-                <FileText className="w-4 h-4" />
-                <span>{t.admin?.nav?.contentManagement || 'Content CMS'}</span>
+                <FileText className="w-3.5 h-3.5 xl:w-4 xl:h-4 shrink-0" />
+                <span>{t.admin?.nav?.contentManagement || (language === 'bg' ? 'Съдържание' : 'Content')}</span>
                 <ChevronDown
-                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                  className={`w-3.5 h-3.5 transition-transform duration-200 shrink-0 ${
                     contentDropdownOpen ? 'rotate-180 text-gold' : ''
                   }`}
                 />
@@ -211,7 +210,7 @@ export function AdminHeader() {
                         : 'text-concrete hover:bg-white/5 hover:text-offwhite'
                     }`}
                   >
-                    <FileText className="w-3.5 h-3.5 text-gold" />
+                    <FileText className="w-3.5 h-3.5 text-gold shrink-0" />
                     <span>{t.admin?.nav?.homepageCms || 'Homepage CMS'}</span>
                   </Link>
 
@@ -223,8 +222,8 @@ export function AdminHeader() {
                         : 'text-concrete hover:bg-white/5 hover:text-offwhite'
                     }`}
                   >
-                    <Compass className="w-3.5 h-3.5 text-gold" />
-                    <span>{t.admin?.nav?.aboutTimeline || 'About & Timeline'}</span>
+                    <Compass className="w-3.5 h-3.5 text-gold shrink-0" />
+                    <span>{t.admin?.nav?.aboutTimeline || 'About & Team'}</span>
                   </Link>
 
                   <Link
@@ -235,7 +234,7 @@ export function AdminHeader() {
                         : 'text-concrete hover:bg-white/5 hover:text-offwhite'
                     }`}
                   >
-                    <Layers className="w-3.5 h-3.5 text-gold" />
+                    <Layers className="w-3.5 h-3.5 text-gold shrink-0" />
                     <span>{t.admin?.nav?.processSteps || 'Process Stages'}</span>
                   </Link>
 
@@ -247,7 +246,7 @@ export function AdminHeader() {
                         : 'text-concrete hover:bg-white/5 hover:text-offwhite'
                     }`}
                   >
-                    <Cpu className="w-3.5 h-3.5 text-gold" />
+                    <Cpu className="w-3.5 h-3.5 text-gold shrink-0" />
                     <span>{t.admin?.nav?.technologyBim || 'Technology / BIM'}</span>
                   </Link>
                 </div>
@@ -257,14 +256,14 @@ export function AdminHeader() {
             {/* Inquiries */}
             <Link
               href="/admin/messages"
-              className={`flex items-center gap-2 px-3 py-2 text-xs font-mono transition-all border relative ${
+              className={`flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 xl:py-2 text-[11px] xl:text-xs font-mono whitespace-nowrap transition-all border relative shrink-0 ${
                 pathname.startsWith('/admin/messages')
                   ? 'bg-gold/15 text-gold border-gold/60 font-bold shadow-sm shadow-gold/10'
                   : 'text-concrete border-transparent hover:text-offwhite hover:bg-white/5'
               }`}
             >
-              <MessageSquare className="w-4 h-4" />
-              <span>{t.admin?.nav?.inquiries || 'Inquiries'}</span>
+              <MessageSquare className="w-3.5 h-3.5 xl:w-4 xl:h-4 shrink-0" />
+              <span>{t.admin?.nav?.inquiries || (language === 'bg' ? 'Запитвания' : 'Inquiries')}</span>
               {unreadCount > 0 && (
                 <span className="px-1.5 py-0.2 bg-gold text-obsidian rounded-full text-[10px] font-bold font-mono">
                   {unreadCount}
@@ -275,34 +274,34 @@ export function AdminHeader() {
             {/* Media Library */}
             <Link
               href="/admin/media"
-              className={`flex items-center gap-2 px-3 py-2 text-xs font-mono transition-all border ${
+              className={`flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 xl:py-2 text-[11px] xl:text-xs font-mono whitespace-nowrap transition-all border shrink-0 ${
                 pathname.startsWith('/admin/media')
                   ? 'bg-gold/15 text-gold border-gold/60 font-bold shadow-sm shadow-gold/10'
                   : 'text-concrete border-transparent hover:text-offwhite hover:bg-white/5'
               }`}
             >
-              <ImageIcon className="w-4 h-4" />
-              <span>{t.admin?.nav?.mediaLibrary || 'Media'}</span>
+              <ImageIcon className="w-3.5 h-3.5 xl:w-4 xl:h-4 shrink-0" />
+              <span>{t.admin?.nav?.mediaLibrary || (language === 'bg' ? 'Медия' : 'Media')}</span>
             </Link>
 
             {/* Settings Dropdown */}
-            <div className="relative" ref={settingsMenuRef}>
+            <div className="relative shrink-0" ref={settingsMenuRef}>
               <button
                 type="button"
                 onClick={() => {
                   setSettingsDropdownOpen(!settingsDropdownOpen);
                   setContentDropdownOpen(false);
                 }}
-                className={`flex items-center gap-2 px-3 py-2 text-xs font-mono transition-all border ${
+                className={`flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 xl:py-2 text-[11px] xl:text-xs font-mono whitespace-nowrap transition-all border shrink-0 ${
                   isSettingsActive
                     ? 'bg-gold/15 text-gold border-gold/60 font-bold shadow-sm shadow-gold/10'
                     : 'text-concrete border-transparent hover:text-offwhite hover:bg-white/5'
                 }`}
               >
-                <Settings className="w-4 h-4" />
+                <Settings className="w-3.5 h-3.5 xl:w-4 xl:h-4 shrink-0" />
                 <span>{language === 'bg' ? 'Настройки' : 'Settings'}</span>
                 <ChevronDown
-                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                  className={`w-3.5 h-3.5 transition-transform duration-200 shrink-0 ${
                     settingsDropdownOpen ? 'rotate-180 text-gold' : ''
                   }`}
                 />
@@ -322,7 +321,7 @@ export function AdminHeader() {
                         : 'text-concrete hover:bg-white/5 hover:text-offwhite'
                     }`}
                   >
-                    <Settings className="w-3.5 h-3.5 text-gold" />
+                    <Settings className="w-3.5 h-3.5 text-gold shrink-0" />
                     <span>{t.admin?.nav?.generalSettings || 'General Settings'}</span>
                   </Link>
 
@@ -334,7 +333,7 @@ export function AdminHeader() {
                         : 'text-concrete hover:bg-white/5 hover:text-offwhite'
                     }`}
                   >
-                    <FileText className="w-3.5 h-3.5 text-gold" />
+                    <FileText className="w-3.5 h-3.5 text-gold shrink-0" />
                     <span>{t.admin?.nav?.seoMetadata || 'SEO & Metadata'}</span>
                   </Link>
 
@@ -346,8 +345,8 @@ export function AdminHeader() {
                         : 'text-concrete hover:bg-white/5 hover:text-offwhite'
                     }`}
                   >
-                    <Layers className="w-3.5 h-3.5 text-gold" />
-                    <span>{t.admin?.nav?.navigationMenu || 'Navigation Menu'}</span>
+                    <Layers className="w-3.5 h-3.5 text-gold shrink-0" />
+                    <span>{t.admin?.nav?.navigationMenu || 'Navigation'}</span>
                   </Link>
 
                   <Link
@@ -358,8 +357,8 @@ export function AdminHeader() {
                         : 'text-concrete hover:bg-white/5 hover:text-offwhite'
                     }`}
                   >
-                    <FileText className="w-3.5 h-3.5 text-gold" />
-                    <span>{t.admin?.nav?.footerSettings || 'Footer Settings'}</span>
+                    <FileText className="w-3.5 h-3.5 text-gold shrink-0" />
+                    <span>{t.admin?.nav?.footerSettings || 'Footer'}</span>
                   </Link>
 
                   <Link
@@ -370,7 +369,7 @@ export function AdminHeader() {
                         : 'text-concrete hover:bg-white/5 hover:text-offwhite'
                     }`}
                   >
-                    <History className="w-3.5 h-3.5 text-gold" />
+                    <History className="w-3.5 h-3.5 text-gold shrink-0" />
                     <span>{t.admin?.nav?.auditLog || 'Audit Activity Log'}</span>
                   </Link>
 
@@ -382,8 +381,8 @@ export function AdminHeader() {
                         : 'text-concrete hover:bg-white/5 hover:text-offwhite'
                     }`}
                   >
-                    <User className="w-3.5 h-3.5 text-gold" />
-                    <span>{t.admin?.nav?.adminProfile || 'Administrator Profile'}</span>
+                    <User className="w-3.5 h-3.5 text-gold shrink-0" />
+                    <span>{t.admin?.nav?.adminProfile || 'Admin Profile'}</span>
                   </Link>
                 </div>
               )}
@@ -391,9 +390,9 @@ export function AdminHeader() {
           </nav>
 
           {/* 3. Right: Toggles, Public Link, User Badge & Logout */}
-          <div className="flex items-center gap-3 sm:gap-4">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             {/* Language & Theme Controls */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 shrink-0">
               <LanguageToggle />
               <ThemeToggle />
             </div>
@@ -403,7 +402,7 @@ export function AdminHeader() {
               href="/"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 bg-obsidian hover:bg-white/5 border border-white/10 font-mono text-xs text-concrete hover:text-offwhite transition-colors"
+              className="hidden 2xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-obsidian hover:bg-white/5 border border-white/10 font-mono text-[11px] text-concrete hover:text-offwhite transition-colors shrink-0"
               title={t.nav.liveSite}
             >
               <span>{t.nav.liveSite}</span>
@@ -411,16 +410,16 @@ export function AdminHeader() {
             </Link>
 
             {/* User Profile Card & Role */}
-            <div className="hidden sm:flex items-center gap-3 pl-3 border-l border-white/10">
-              <div className="w-8 h-8 rounded-full bg-gold/20 border border-gold/40 flex items-center justify-center text-gold font-mono text-xs font-bold flex-shrink-0 relative">
+            <div className="hidden sm:flex items-center gap-2.5 pl-2.5 xl:pl-3 border-l border-white/10 shrink-0">
+              <div className="w-8 h-8 rounded-full bg-gold/20 border border-gold/40 flex items-center justify-center text-gold font-mono text-xs font-bold shrink-0 relative">
                 {avatarLetter}
                 <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 bg-emerald-500 rounded-full border border-charcoal animate-pulse" />
               </div>
-              <div className="flex flex-col items-start text-left">
-                <span className="font-sans text-xs font-bold text-offwhite tracking-tight">
+              <div className="flex flex-col items-start text-left shrink-0">
+                <span className="font-sans text-xs font-bold text-offwhite tracking-tight truncate max-w-[100px] xl:max-w-[140px]">
                   {username}
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-1.5 py-0.5 mt-0.5 bg-gold/10 border border-gold/30 rounded-xs font-mono text-[8px] font-bold text-gold uppercase tracking-wider shadow-sm shadow-gold/5">
+                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 mt-0.5 bg-gold/10 border border-gold/30 rounded-xs font-mono text-[8px] font-bold text-gold uppercase tracking-wider shadow-sm shadow-gold/5 shrink-0">
                   <ShieldCheck className="w-2.5 h-2.5 text-gold animate-pulse" />
                   <span>{roleName}</span>
                 </span>
@@ -428,17 +427,17 @@ export function AdminHeader() {
 
               <button
                 onClick={handleLogout}
-                className="p-2 bg-obsidian hover:bg-rose-950/60 hover:text-rose-400 text-concrete border border-white/10 transition-colors"
+                className="p-1.5 xl:p-2 bg-obsidian hover:bg-rose-950/60 hover:text-rose-400 text-concrete border border-white/10 transition-colors shrink-0"
                 title={t.admin?.signOut || 'Sign Out of CMS'}
               >
-                <LogOut className="w-4 h-4" />
+                <LogOut className="w-3.5 h-3.5 xl:w-4 xl:h-4" />
               </button>
             </div>
 
             {/* Mobile Menu Hamburger Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2.5 bg-obsidian hover:bg-white/10 text-offwhite border border-white/10 lg:hidden transition-colors"
+              className="p-2 bg-obsidian hover:bg-white/10 text-offwhite border border-white/10 lg:hidden transition-colors shrink-0"
               title="Toggle Menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5 text-gold" /> : <Menu className="w-5 h-5" />}

@@ -203,11 +203,11 @@ export default function AdminDashboardPage() {
       </div>
 
       {/* 2. Key Metrics Grid (6 KPI Bento Cards) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3.5 sm:gap-4">
         <MetricsCard
           title={t.admin?.dashboard?.totalProjects || 'TOTAL PROJECTS'}
           value={totalProjects}
-          subtitle={language === 'bg' ? 'Всички обекти в базата' : 'All structural assets'}
+          subtitle={language === 'bg' ? 'Всички обекти' : 'All structural assets'}
           icon={Building2}
           trend={language === 'bg' ? '+2 За тримесечието' : '+2 This Quarter'}
           trendPositive={true}
@@ -215,28 +215,28 @@ export default function AdminDashboardPage() {
         <MetricsCard
           title={t.admin?.dashboard?.publishedProjects || 'PUBLISHED'}
           value={publishedProjects}
-          subtitle={language === 'bg' ? 'Публично достъпни' : 'Live on website'}
+          subtitle={language === 'bg' ? 'Публично активни' : 'Live on website'}
           icon={CheckCircle2}
           trend={language === 'bg' ? 'Активни онлайн' : 'Publicly visible'}
           trendPositive={true}
         />
         <MetricsCard
-          title={t.admin?.dashboard?.draftProjects || 'DRAFTS / STAGING'}
+          title={t.admin?.dashboard?.draftProjects || 'DRAFTS'}
           value={draftProjects}
           subtitle={language === 'bg' ? 'Вътрешен преглед' : 'Unpublished assets'}
           icon={Layers}
-          trend={language === 'bg' ? 'Чернови за редакция' : 'Internal review'}
+          trend={language === 'bg' ? 'Чернови' : 'Internal review'}
         />
         <MetricsCard
-          title={language === 'bg' ? 'ДИСЦИПЛИНИ' : 'SERVICES'}
+          title={language === 'bg' ? 'УСЛУГИ' : 'SERVICES'}
           value={totalServices}
           subtitle={language === 'bg' ? 'Строителни услуги' : 'Engineering capabilities'}
           icon={HardHat}
-          trend={language === 'bg' ? '100% Покритие' : 'LOD 400 Standards'}
+          trend={language === 'bg' ? 'LOD 400 Стандарт' : 'LOD 400 Standards'}
           trendPositive={true}
         />
         <MetricsCard
-          title={t.admin?.dashboard?.unreadInquiries || 'UNREAD MESSAGES'}
+          title={t.admin?.dashboard?.unreadInquiries || 'INQUIRIES'}
           value={unreadMessages}
           subtitle={language === 'bg' ? 'Клиентски запитвания' : 'Needs executive review'}
           icon={Activity}
