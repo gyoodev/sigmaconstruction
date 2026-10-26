@@ -19,10 +19,10 @@ export function ProjectsSection({ projects, showAllLink = true }: ProjectsSectio
 
   const CATEGORIES: { label: string; value: string }[] = [
     { label: t.projects.all, value: 'ALL' },
-    { label: t.projects.residential, value: 'Residential' },
-    { label: t.projects.commercial, value: 'Commercial' },
-    { label: t.projects.industrial, value: 'Industrial' },
-    { label: t.projects.renovation, value: 'Renovation' },
+    { label: t.projects.road, value: 'Road' },
+    { label: t.projects.excavation, value: 'Excavation' },
+    { label: t.projects.asphalt, value: 'Asphalt' },
+    { label: t.projects.infrastructure, value: 'Infrastructure' },
   ];
 
   const filteredProjects = projects.filter((proj) => {

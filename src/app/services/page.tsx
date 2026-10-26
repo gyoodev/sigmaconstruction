@@ -5,8 +5,9 @@ import { INITIAL_SERVICES, INITIAL_PROCESS_STAGES } from '@/lib/initial-data';
 import { ServicesPageClient } from './ServicesPageClient';
 
 export const metadata: Metadata = {
-  title: 'Engineering & Construction Services | Sigma Construction',
-  description: 'Comprehensive general contracting, residential building, commercial towers, industrial logistics facilities, structural retrofits, and 3D BIM management.',
+  title: 'Услуги по Пътно Строителство, Изкопи и Асфалтиране | Сигма',
+  description:
+    'Цялостно пътно строителство, масови изкопни дейности, полагане на горещ асфалт, вертикална планировка, фрезоване и инфраструктурно оформление.',
 };
 
 export const revalidate = 60;

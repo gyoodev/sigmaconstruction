@@ -66,7 +66,7 @@ export function BentoStatsSection({ stats }: BentoStatsSectionProps = {}) {
                 <StatCounter value={stat1Value} suffix={stat1Suffix} />
               </div>
               <span className="font-sans text-sm font-bold text-gold uppercase mt-2 block">
-                {language === 'bg' ? 'ГОДИНИ ИНЖЕНЕРЕН ОПИТ' : 'YEARS STRUCTURAL EXPERIENCE'}
+                {language === 'bg' ? 'ГОДИНИ В ПЪТНОТО СТРОИТЕЛСТВО' : 'YEARS INFRASTRUCTURE MASTERY'}
               </span>
             </div>
             <p className="font-sans text-xs text-concrete leading-relaxed">
@@ -91,7 +91,7 @@ export function BentoStatsSection({ stats }: BentoStatsSectionProps = {}) {
                 <StatCounter value={stat2Value} suffix={stat2Suffix} />
               </div>
               <span className="font-sans text-sm font-bold text-gold uppercase mt-2 block">
-                {language === 'bg' ? 'ЗАВЪРШЕНИ ОБЕКТА' : 'COMPLETED CAPITAL ASSETS'}
+                {language === 'bg' ? 'РЕАЛИЗИРАНИ ОБЕКТА' : 'COMPLETED INFRASTRUCTURE ASSETS'}
               </span>
             </div>
             <p className="font-sans text-xs text-concrete leading-relaxed">
@@ -116,7 +116,7 @@ export function BentoStatsSection({ stats }: BentoStatsSectionProps = {}) {
                 <StatCounter value={stat3Value} suffix={stat3Suffix} />
               </div>
               <span className="font-sans text-sm font-bold text-gold uppercase mt-2 block">
-                {language === 'bg' ? 'ТОЧНОСТ В СРОКОВЕТЕ' : 'ON-TIME HANDOVER RATE'}
+                {language === 'bg' ? 'ТОЧНОСТ В СРОКОВЕТЕ И ГРАФИКА' : 'ON-TIME ROAD OPENING'}
               </span>
             </div>
             <p className="font-sans text-xs text-concrete leading-relaxed">
@@ -150,7 +150,7 @@ export function BentoStatsSection({ stats }: BentoStatsSectionProps = {}) {
                 <StatCounter value={stat4Value} suffix={stat4Suffix} />
               </div>
               <span className="font-mono text-xs text-concrete uppercase mt-1">
-                {language === 'bg' ? 'СТРОИТЕЛНИ ИНЖЕНЕРИ НА ТЕРЕН' : 'FIELD STRUCTURAL ENGINEERS'}
+                {language === 'bg' ? 'ИНЖЕНЕРИ И ОПЕРАТОРИ НА ТЕЖКА ТЕХНИКА' : 'FIELD ENGINEERS & FLEET OPERATORS'}
               </span>
             </div>
           </motion.div>

@@ -5,8 +5,9 @@ import { INITIAL_TIMELINE, INITIAL_TEAM } from '@/lib/initial-data';
 import { AboutPageClient } from './AboutPageClient';
 
 export const metadata: Metadata = {
-  title: 'About Sigma Construction | Precision Engineering & Heritage',
-  description: 'Built on precision. Driven by progress. Learn about Sigma Construction’s engineering philosophy, leadership team, and landmark project history.',
+  title: 'За Сигма Пътно Строителство | Тежка Механизация, Опит и Стандарти',
+  description:
+    'Повече от 15 години опит в пътното строителство, масовите изкопи и асфалтирането. Запознайте се с нашия инженерен екип, модерен машинен парк и европейски стандарти.',
 };
 
 export const revalidate = 60;

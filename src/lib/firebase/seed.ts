@@ -1,4 +1,4 @@
-import { doc, setDoc, collection, getDocs, writeBatch } from 'firebase/firestore';
+import { doc, setDoc, deleteDoc, collection, getDocs, writeBatch } from 'firebase/firestore';
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from 'firebase/auth';
 import { db, auth } from './client';
 import {
@@ -162,8 +162,12 @@ export async function seedFirestoreDatabase(options?: {
     errors.push(`Content: ${err.message}`);
   }
 
-  // 6. Insert All Projects
+  // 6. Clean up old projects & Insert New Road / Excavation Projects
   try {
+    const existingProjectsSnap = await getDocs(collection(db, 'projects'));
+    for (const d of existingProjectsSnap.docs) {
+      await deleteDoc(d.ref);
+    }
     for (const project of INITIAL_PROJECTS) {
       await setDoc(doc(db, 'projects', project.id), project, { merge: true });
       counts.projects++;
@@ -173,8 +177,12 @@ export async function seedFirestoreDatabase(options?: {
     errors.push(`Projects: ${err.message}`);
   }
 
-  // 7. Insert All Services
+  // 7. Clean up old services & Insert New Road / Earthmoving Services
   try {
+    const existingServicesSnap = await getDocs(collection(db, 'services'));
+    for (const d of existingServicesSnap.docs) {
+      await deleteDoc(d.ref);
+    }
     for (const service of INITIAL_SERVICES) {
       await setDoc(doc(db, 'services', service.id), service, { merge: true });
       counts.services++;

@@ -23,11 +23,13 @@ import {
 import { useLanguage } from '@/context/LanguageContext';
 
 const PROJECT_TYPE_LABELS: Record<string, { bg: string; en: string }> = {
-  Commercial: { bg: 'Търговски сгради', en: 'Commercial' },
-  Residential: { bg: 'Жилищно строителство', en: 'Residential' },
-  Industrial: { bg: 'Индустриални обекти', en: 'Industrial' },
-  Renovation: { bg: 'Реконструкция и реновация', en: 'Renovation' },
-  Infrastructure: { bg: 'Инфраструктура', en: 'Infrastructure' },
+  RoadConstruction: { bg: 'Пътно строителство', en: 'Road Construction' },
+  Excavation: { bg: 'Изкопни дейности и земни маси', en: 'Excavation & Earthmoving' },
+  Asphalting: { bg: 'Асфалтиране и настилки', en: 'Asphalting & Paving' },
+  VerticalPlanning: { bg: 'Вертикална планировка', en: 'Site Grading & Leveling' },
+  Infrastructure: { bg: 'Инфраструктура & Дренажи', en: 'Infrastructure & Drainage' },
+  Commercial: { bg: 'Индустриални и търговски площи', en: 'Commercial & Industrial' },
+  Other: { bg: 'Други дейности', en: 'Other' },
 };
 
 export function ContactFormClient() {
@@ -49,8 +51,8 @@ export function ContactFormClient() {
       email: '',
       company: '',
       phone: '',
-      projectType: 'Commercial',
-      estimatedBudget: '€1M — €3M',
+      projectType: 'RoadConstruction',
+      estimatedBudget: '€500K — €1M',
       message: '',
     },
   });

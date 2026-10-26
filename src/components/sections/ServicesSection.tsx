@@ -5,6 +5,10 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
+  Route,
+  Shovel,
+  Tractor,
+  Truck,
   Building2,
   House,
   Building,
@@ -21,12 +25,17 @@ import { Service } from '@/lib/types/service';
 import { useLanguage } from '@/context/LanguageContext';
 
 const ICON_MAP: Record<string, React.ReactNode> = {
+  Route: <Route className="w-5 h-5" />,
+  Shovel: <Shovel className="w-5 h-5" />,
+  Tractor: <Tractor className="w-5 h-5" />,
+  Truck: <Truck className="w-5 h-5" />,
+  Layers: <Layers className="w-5 h-5" />,
+  Hammer: <Hammer className="w-5 h-5" />,
+  DraftingCompass: <DraftingCompass className="w-5 h-5" />,
   Building2: <Building2 className="w-5 h-5" />,
   House: <House className="w-5 h-5" />,
   Building: <Building className="w-5 h-5" />,
   Factory: <Factory className="w-5 h-5" />,
-  Hammer: <Hammer className="w-5 h-5" />,
-  DraftingCompass: <DraftingCompass className="w-5 h-5" />,
 };
 
 interface ServicesSectionProps {

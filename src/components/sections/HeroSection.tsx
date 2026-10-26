@@ -26,9 +26,9 @@ export function HeroSection({ content }: HeroSectionProps) {
 
   const trustMetrics = [
     { label: language === 'bg' ? '15+ ГОДИНИ ОПИТ' : '15+ YRS MASTERY', value: '2011 — 2026' },
-    { label: language === 'bg' ? 'ДИГИТАЛЕН БЛИЗНАК' : 'DIGITAL TWIN', value: 'LOD 400 BIM' },
-    { label: language === 'bg' ? 'СТРОИТЕЛЕН ТОЛЕРАНС' : 'FIELD TOLERANCE', value: '±0.8 MM' },
-    { label: language === 'bg' ? 'СТРУКТУРНА ГАРАНЦИЯ' : 'STRUCTURAL WARRANTY', value: '10 ГОДИНИ' },
+    { label: language === 'bg' ? 'ТЕЖКА МЕХАНИЗАЦИЯ' : 'HEAVY FLEET', value: '50+ ЕДИНИЦИ' },
+    { label: language === 'bg' ? 'АСФАЛТИРАНА ПЛОЩ' : 'PAVED AREA', value: '1 500 000+ M²' },
+    { label: language === 'bg' ? 'ПЛЪТНОСТ НА НАСТИЛКАТА' : 'COMPACTION SPEC', value: '99.8% PROCTOR' },
   ];
 
   return (

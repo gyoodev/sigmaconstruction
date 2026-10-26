@@ -4,7 +4,7 @@ export const projectFormSchema = z.object({
   name: z.string().min(2, 'Project name is required'),
   slug: z.string().min(2, 'Slug is required').regex(/^[a-z0-9-]+$/, 'Slug must only contain lowercase alphanumeric characters and hyphens'),
   projectNumber: z.string().min(1, 'Project number is required (e.g. SIGMA / 001)'),
-  category: z.enum(['Residential', 'Commercial', 'Industrial', 'Renovation', 'Infrastructure']),
+  category: z.enum(['Road', 'Excavation', 'Asphalt', 'Infrastructure', 'Residential', 'Commercial', 'Industrial', 'Renovation']),
   location: z.string().min(2, 'Location is required'),
   year: z.string().min(4, 'Year is required'),
   status: z.enum(['DRAFT', 'PUBLISHED', 'ARCHIVED']),

@@ -5,8 +5,9 @@ import { INITIAL_PROJECTS } from '@/lib/initial-data';
 import { ProjectsPageClient } from './ProjectsPageClient';
 
 export const metadata: Metadata = {
-  title: 'Selected Architectural Projects | Sigma Construction',
-  description: 'Explore our portfolio of landmark residential villas, commercial high-rise towers, and industrial logistics facilities built across Southeast Europe.',
+  title: 'Реализирани Пътни и Изкопни Обекти | Сигма Пътно Строителство',
+  description:
+    'Разгледайте нашето портфолио от реализирани автомагистрални участъци, масови изкопни площадки, градски булеварди и тежки индустриални настилки.',
 };
 
 export const revalidate = 60;

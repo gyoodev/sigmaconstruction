@@ -64,7 +64,7 @@ export function Navbar() {
                 {language === 'bg' ? 'СИГМА' : 'SIGMA'}
               </span>
               <span className="font-mono text-[9px] tracking-mega text-concrete uppercase">
-                {language === 'bg' ? 'СТРОИТЕЛСТВО' : 'CONSTRUCTION'}
+                {language === 'bg' ? 'ПЪТНО СТРОИТЕЛСТВО' : 'ROAD & PAVING'}
               </span>
             </div>
           </Link>

@@ -18,13 +18,13 @@ export function LayeredConstruction3D() {
 
   const layersInfo = useMemo(
     () => [
-      { id: 0, bg: '01 ГЕОТЕХНИКА & ОСТРОВ', en: '01 GEOTECHNICAL ISLAND', spec: 'Earth Stratum & Concrete Foundation Mat' },
-      { id: 1, bg: '02 ПЛОЩАДКА & ТЕЖКА ТЕХНИКА', en: '02 SITE SETUP & EQUIPMENT', spec: 'Excavator, Cabin, Blueprints Desk, Mixer' },
-      { id: 2, bg: '03 ПАРТЕР, КОЛОНИ & СТЪЛБИ', en: '03 GROUND FLOOR & STAIRS', spec: 'Concrete Columns, Infill Masonry, Staircase' },
-      { id: 3, bg: '04 ЕТАЖНА ПЛОЧА & СКЕЛЕ', en: '04 1ST FLOOR & SCAFFOLDING', spec: 'Concrete Slab, Timber Formwork & Scaffolding' },
-      { id: 4, bg: '05 ПОКРИВЕН ДЕК & АРМИРОВКА', en: '05 TOP DECK & REBAR CAGES', spec: 'Roof Slab, Formwork Boards, Vertical Rebar' },
-      { id: 5, bg: '06 КУЛОКРАН & ТОВАР', en: '06 TOWER CRANE & PAYLOAD', spec: 'Lattice Crane, Rotating Jib & Hoisted Load' },
-      { id: 6, bg: '07 ЕКИП, ТЕЛЕМЕТРИЯ & ОБЛАЦИ', en: '07 WORKERS & ATMOSPHERE', spec: 'Field Engineers, Safety Crew & Cloud Layer' },
+      { id: 0, bg: '01 ЗЕМНА ОСНОВА & ИЗКОП', en: '01 SUBGRADE & EARTH CUT', spec: 'Subgrade Compaction & Drainage Geotextile' },
+      { id: 1, bg: '02 ТЕЖКА МЕХАНИЗАЦИЯ & БАГЕРИ', en: '02 HEAVY FLEET & EXCAVATION', spec: 'Tracked Excavator, Dump Trucks & Compactor' },
+      { id: 2, bg: '03 НОСЕЩА ОСНОВА (0-63 MM)', en: '03 AGGREGATE SUB-BASE (0-63 MM)', spec: 'Crushed Stone Base Course & Laser Grading' },
+      { id: 3, bg: '04 БИНДЕР & БОРДЮРНИ ЛИНИИ', en: '04 BITUMINOUS BINDER & CURBS', spec: 'Dense Bitumen Base & Concrete Curb Layout' },
+      { id: 4, bg: '05 ИЗНОСВАЩ АСФАЛТ (SMA 11)', en: '05 WEARING COURSE (SMA 11)', spec: 'Polymer-Modified Asphalt Surface Layer' },
+      { id: 5, bg: '06 ПЪТНА МАРКИРОВКА & СИГНАЛИЗАЦИЯ', en: '06 ROAD MARKING & SIGNAGE', spec: 'Thermoplastic Stripes, Cat Eyes & Guardrails' },
+      { id: 6, bg: '07 ТЕЛЕМЕТРИЯ & ЛАБОРАТОРЕН КОНТРОЛ', en: '07 TELEMETRY & QC LAB', spec: 'Density Gauge, GPS Leveling & Field QA' },
     ],
     []
   );
@@ -37,10 +37,10 @@ export function LayeredConstruction3D() {
           <span className="w-2.5 h-2.5 rounded-full bg-gold animate-pulse" />
           <div>
             <h3 className="font-sans text-sm font-bold uppercase tracking-wider text-offwhite">
-              {language === 'bg' ? 'ИНТЕРАКТИВНА СТРАТИГРАФИЯ НА СТРОЕЖА' : 'INTERACTIVE CONSTRUCTION STRATIGRAPHY'}
+              {language === 'bg' ? 'ИНТЕРАКТИВНА СТРАТИГРАФИЯ НА ПЪТНОТО ТЯЛО' : 'INTERACTIVE ROADWAY STRATIGRAPHY'}
             </h3>
             <p className="font-mono text-[10px] text-concrete">
-              {language === 'bg' ? 'РАЗГЛОБЯВАНЕ И ДИАГНОСТИКА ПО СЛОЕВЕ (4D BIM)' : 'LAYERED DISSECTION & DIAGNOSTICS (4D BIM)'}
+              {language === 'bg' ? 'ПОСЛОЙНО РАЗГЛОБЯВАНЕ: ЗЕМЕН ИЗКОП, ОСНОВА И АСФАЛТ' : 'CROSS-SECTION DISSECTION: SUBGRADE, BASE & ASPHALT'}
             </p>
           </div>
         </div>

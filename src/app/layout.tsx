@@ -11,35 +11,37 @@ import { CookieConsent } from '@/components/layout/CookieConsent';
 import { MaintenanceGuard } from '@/components/layout/MaintenanceGuard';
 
 export const metadata: Metadata = {
-  title: 'Сигма Строителство — Архитектура, Инженерство и Прецизност | Sigma Construction',
+  title: 'Сигма Пътно Строителство — Изкопни дейности, Асфалтиране и Пътна Инфраструктура | Sigma Road Construction',
   description:
-    'Сигма Строителство предоставя първокласно жилищно, търговско и индустриално строителство чрез инженерна прецизност, съвременни технологии и майсторство.',
+    'Сигма Пътно Строителство предоставя професионално пътно строителство, масови изкопни дейности, асфалтиране, вертикална планировка и фрезоване с модерна тежка механизация и 3D GPS нивелиране.',
   keywords: [
-    'Сигма Строителство',
-    'Sigma Construction',
-    'Строителство София',
-    'Строителство Варна',
-    'Архитектура',
-    'Инженерство',
-    '3D BIM Моделиране',
-    'Луксозни къщи',
-    'Офис сгради',
-    'Индустриални халета',
+    'Сигма Пътно Строителство',
+    'Sigma Road Construction',
+    'Пътно строителство',
+    'Изкопни дейности',
+    'Асфалтиране',
+    'Полагане на асфалт',
+    'Масови изкопи',
+    'Вертикална планировка',
+    'Фрезоване на асфалт',
+    'Пътна инфраструктура',
+    'Тежка механизация',
+    'Строителна техника',
   ],
-  authors: [{ name: 'Sigma Construction Group' }],
+  authors: [{ name: 'Sigma Road & Infrastructure Group' }],
   metadataBase: new URL('https://sigmaconstruction.com'),
   openGraph: {
-    title: 'Сигма Строителство — Ние строим бъдещето | Sigma Construction',
+    title: 'Сигма Пътно Строителство — Мащабна Пътна Инфраструктура & Асфалтиране',
     description:
-      'Високотехнологично строителство и конструктивно инженерство за пространства, проектирани да издържат изпитанието на времето.',
+      'Лидер в пътното строителство, масовите изкопи, полагането на асфалтови настилки и вертикалната планировка с високотехнологична тежка техника.',
     url: 'https://sigmaconstruction.com',
-    siteName: 'Sigma Construction',
+    siteName: 'Sigma Road Construction',
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=2075&auto=format&fit=crop',
+        url: 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?q=80&w=2070&auto=format&fit=crop',
         width: 1200,
         height: 630,
-        alt: 'Sigma Construction Architectural Project',
+        alt: 'Sigma Road Construction and Paving Project',
       },
     ],
     locale: 'bg_BG',
@@ -47,10 +49,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Сигма Строителство — Ние строим бъдещето | Sigma Construction',
+    title: 'Сигма Пътно Строителство — Мащабна Пътна Инфраструктура & Асфалтиране',
     description:
-      'Високотехнологично строителство и конструктивно инженерство за пространства, проектирани да издържат изпитанието на времето.',
-    images: ['https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=2075&auto=format&fit=crop'],
+      'Лидер в пътното строителство, масовите изкопи, полагането на асфалтови настилки и вертикалната планировка с високотехнологична тежка техника.',
+    images: ['https://images.unsplash.com/photo-1578575437130-527eed3abbec?q=80&w=2070&auto=format&fit=crop'],
   },
   robots: {
     index: true,

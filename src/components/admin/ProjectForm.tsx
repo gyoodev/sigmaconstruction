@@ -78,7 +78,7 @@ export function ProjectForm({ initialProject, isEdit = false }: ProjectFormProps
           name: '',
           slug: '',
           projectNumber: 'SIGMA / 00',
-          category: 'Commercial',
+          category: 'Road',
           location: 'Sofia, Bulgaria',
           year: '2026',
           status: 'DRAFT',
@@ -281,11 +281,14 @@ export function ProjectForm({ initialProject, isEdit = false }: ProjectFormProps
                   {...register('category')}
                   className="w-full bg-obsidian border border-white/10 p-3 font-mono text-xs text-offwhite focus:border-gold focus:outline-none"
                 >
+                  <option value="Road">Road Construction</option>
+                  <option value="Excavation">Excavation & Earthmoving</option>
+                  <option value="Asphalt">Asphalting & Pavement</option>
+                  <option value="Infrastructure">Infrastructure</option>
                   <option value="Residential">Residential</option>
                   <option value="Commercial">Commercial</option>
                   <option value="Industrial">Industrial</option>
                   <option value="Renovation">Renovation</option>
-                  <option value="Infrastructure">Infrastructure</option>
                 </select>
               </div>
 

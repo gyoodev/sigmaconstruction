@@ -1,4 +1,12 @@
-export type ProjectCategory = 'Residential' | 'Commercial' | 'Industrial' | 'Renovation' | 'Infrastructure';
+export type ProjectCategory =
+  | 'Road'
+  | 'Excavation'
+  | 'Asphalt'
+  | 'Infrastructure'
+  | 'Commercial'
+  | 'Residential'
+  | 'Industrial'
+  | 'Renovation';
 
 export type ProjectStatus = 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';
 

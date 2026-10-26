@@ -23,39 +23,39 @@ export function KineticCadBlueprintHero({
   const [mouseCoord, setMouseCoord] = useState({ x: 0, y: 0, rx: 0, ry: 0 });
   const [isHovered, setIsHovered] = useState(false);
 
-  // Stages Dictionary
+  // Stages Dictionary for Road Construction, Excavation and Asphalting
   const stages = [
     {
       id: 1,
       code: 'PH-01',
-      title: language === 'bg' ? '01 ФУНДАМЕНТИ & СОНДАЖИ' : '01 FOUNDATIONS & PILING',
-      sub: language === 'bg' ? '16 стоманобетонни пилота • C35/45' : '16 Deep Bored Piles • C35/45',
-      nodes: 48,
-      stress: '0.12 MPa',
+      title: language === 'bg' ? '01 ТЕРЕН & МАСОВ ИЗКОП' : '01 SUBGRADE & EXCAVATION',
+      sub: language === 'bg' ? 'Изкоп на земни маси • Геотекстил & Дренажни канавки' : 'Bulk Earthmoving • Geotextile & Ditches',
+      nodes: 64,
+      stress: '98.5% Proctor',
     },
     {
       id: 2,
       code: 'PH-02',
-      title: language === 'bg' ? '02 СТОМАНОБЕТОННО ЯДРО' : '02 SHEAR CORE & STEEL',
-      sub: language === 'bg' ? '42.8m сеизмично ядро • S355 стомана' : '42.8m Seismic Core • S355 Steel',
-      nodes: 112,
-      stress: '2.45 MPa',
+      title: language === 'bg' ? '02 ТРОШЕНОКАМЕННА ОСНОВА' : '02 AGGREGATE SUB-BASE',
+      sub: language === 'bg' ? 'Фракция 0-63 mm • 3D GPS Лазерно грейдиране' : '0-63mm Crushed Stone • 3D Laser Grader',
+      nodes: 128,
+      stress: 'Ev2 > 120 MPa',
     },
     {
       id: 3,
       code: 'PH-03',
-      title: language === 'bg' ? '03 4D MEP & ИНСТАЛАЦИИ' : '03 MEP & FLOOR DECKS',
-      sub: language === 'bg' ? 'ОВК канали • Предварително напрегнати' : 'HVAC Conduits • Post-Tensioned',
-      nodes: 184,
-      stress: '4.10 MPa',
+      title: language === 'bg' ? '03 БИНДЕР & БИТУМНА ОСНОВА' : '03 BINDER & BASE COURSE',
+      sub: language === 'bg' ? 'Битумизиран трошен камък • Бордюри 18/35' : 'Bituminous Asphalt Base • Concrete Curbs',
+      nodes: 196,
+      stress: '4.20 MPa',
     },
     {
       id: 4,
       code: 'PH-04',
-      title: language === 'bg' ? '04 ЕНЕРГИЙНА ФАСАДА & КРАН' : '04 ENVELOPE & TOWER CRANE',
-      sub: language === 'bg' ? 'Saint-Gobain троен стъклопакет • LOD 400' : 'Saint-Gobain Triple Glazing • LOD 400',
-      nodes: 260,
-      stress: '5.80 MPa (Nominal)',
+      title: language === 'bg' ? '04 ИЗНОСВАЩ АСФАЛТ & ВАЛИРАНЕ' : '04 WEARING ASPHALT & COMPACTION',
+      sub: language === 'bg' ? 'Плътен асфалтобетон SMA 11 • Термопластична маркировка' : 'Dense Asphalt SMA 11 • Road Markings',
+      nodes: 280,
+      stress: '99.8% (LOD 400)',
     },
   ];
 
@@ -91,7 +91,7 @@ export function KineticCadBlueprintHero({
   }, []);
 
   // --------------------------------------------------------------------------
-  // Canvas2D Interactive Vector CAD Drafting Engine
+  // Canvas2D Interactive Vector CAD Roadway Drafting Engine
   // --------------------------------------------------------------------------
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -124,7 +124,6 @@ export function KineticCadBlueprintHero({
 
       // Colors based on theme
       const gridColor = isLight ? 'rgba(0, 0, 0, 0.04)' : 'rgba(255, 255, 255, 0.03)';
-      const subGridColor = isLight ? 'rgba(158, 119, 40, 0.08)' : 'rgba(200, 169, 107, 0.06)';
       const goldColor = isLight ? '#9E7728' : '#C8A96B';
       const cyanColor = isLight ? '#0284C7' : '#38BDF8';
       const greenColor = isLight ? '#059669' : '#10B981';
@@ -149,7 +148,7 @@ export function KineticCadBlueprintHero({
         ctx.stroke();
       }
 
-      // 2. Animated Laser Scanner Sweep Plane
+      // 2. Animated Laser Scanner Sweep Plane (LiDAR cross-section survey)
       const sweepY = (Math.sin(time * 0.8) * 0.5 + 0.5) * height;
       ctx.beginPath();
       ctx.strokeStyle = isLight ? 'rgba(158, 119, 40, 0.3)' : 'rgba(200, 169, 107, 0.25)';
@@ -163,26 +162,28 @@ export function KineticCadBlueprintHero({
       // Laser Sweep Indicator Label
       ctx.font = '10px monospace';
       ctx.fillStyle = goldColor;
-      ctx.fillText(`LIDAR SCAN ALTITUDE: ${(height - sweepY).toFixed(1)}MM`, width - 240, sweepY - 6);
+      ctx.fillText(
+        language === 'bg'
+          ? `3D GPS ЛАЗЕРНА НИВЕЛАЦИЯ: ${(height - sweepY).toFixed(1)}MM`
+          : `3D GPS LASER SCAN ELEVATION: ${(height - sweepY).toFixed(1)}MM`,
+        width - 280,
+        sweepY - 6
+      );
 
-      // 3. Central Isometric Architectural Building Drawing
-      // Center origin in the right hemisphere of the hero
+      // 3. Central Isometric Roadway Infrastructure Model
       const originX = width * 0.62;
-      const originY = height * 0.58;
+      const originY = height * 0.56;
 
       const iso = (ix: number, iy: number, iz: number) => {
-        // Isometric projection formula:
-        // screenX = originX + (ix - iz) * cos(30 deg)
-        // screenY = originY + (ix + iz) * sin(30 deg) - iy
         const angle = Math.PI / 6;
         const cosA = Math.cos(angle);
         const sinA = Math.sin(angle);
-        const sx = originX + (ix - iz) * cosA * 26;
-        const sy = originY + (ix + iz) * sinA * 26 - iy * 26;
+        const sx = originX + (ix - iz) * cosA * 24;
+        const sy = originY + (ix + iz) * sinA * 24 - iy * 24;
         return { x: sx, y: sy };
       };
 
-      // Helper function to draw projected 3D wireframe box
+      // Helper function to draw 3D box
       const drawIsoBox = (
         bx: number,
         by: number,
@@ -209,9 +210,9 @@ export function KineticCadBlueprintHero({
         const p7 = iso(bx + bw, by + bh, bz + bd);
         const p8 = iso(bx, by + bh, bz + bd);
 
-        // Fill top deck if specified
         if (fillColor) {
           ctx.fillStyle = fillColor;
+          // Top Face
           ctx.beginPath();
           ctx.moveTo(p5.x, p5.y);
           ctx.lineTo(p6.x, p6.y);
@@ -220,7 +221,7 @@ export function KineticCadBlueprintHero({
           ctx.closePath();
           ctx.fill();
 
-          // Left Face
+          // Side Face
           ctx.beginPath();
           ctx.moveTo(p4.x, p4.y);
           ctx.lineTo(p8.x, p8.y);
@@ -230,23 +231,19 @@ export function KineticCadBlueprintHero({
           ctx.fill();
         }
 
-        // Draw Frame Lines
         ctx.beginPath();
-        // Bottom Base
         ctx.moveTo(p1.x, p1.y);
         ctx.lineTo(p2.x, p2.y);
         ctx.lineTo(p3.x, p3.y);
         ctx.lineTo(p4.x, p4.y);
         ctx.closePath();
 
-        // Top Deck
         ctx.moveTo(p5.x, p5.y);
         ctx.lineTo(p6.x, p6.y);
         ctx.lineTo(p7.x, p7.y);
         ctx.lineTo(p8.x, p8.y);
         ctx.closePath();
 
-        // Vertical Pillars
         ctx.moveTo(p1.x, p1.y);
         ctx.lineTo(p5.x, p5.y);
         ctx.moveTo(p2.x, p2.y);
@@ -260,181 +257,224 @@ export function KineticCadBlueprintHero({
         ctx.restore();
       };
 
-      // --- PHASE 1: GEOTECHNICAL BASE & FOUNDATION PILES ---
-      // Ground foundation mat
-      drawIsoBox(-5, -0.6, -5, 10, 0.6, 10, goldColor, isLight ? 'rgba(0,0,0,0.02)' : 'rgba(255,255,255,0.02)');
+      // --- PHASE 1: GEOLOGICAL SUBGRADE & BULK EXCAVATION PROFILE ---
+      // Natural deep terrain foundation block
+      drawIsoBox(-6.5, -2.5, -7, 13, 1.8, 14, dimColor, isLight ? 'rgba(0,0,0,0.03)' : 'rgba(255,255,255,0.02)');
 
-      // 16 Bored foundation micro-piles extending into bedrock
-      const pileFill = isLight ? 'rgba(158,119,40,0.15)' : 'rgba(200,169,107,0.15)';
-      [-4, -1.5, 1.5, 4].forEach((px) => {
-        [-4, -1.5, 1.5, 4].forEach((pz) => {
-          drawIsoBox(px - 0.2, -3.2, pz - 0.2, 0.4, 2.6, 0.4, dimColor, pileFill, [2, 2]);
-        });
-      });
+      // Excavated roadbed subgrade (подравнено земно легло)
+      drawIsoBox(-5.0, -0.7, -6.5, 10.0, 0.7, 13, goldColor, isLight ? 'rgba(158,119,40,0.1)' : 'rgba(200,169,107,0.1)');
 
-      // Bedrock stratum guidelines
-      ctx.beginPath();
-      const b1 = iso(-5, -3.2, -5);
-      const b2 = iso(5, -3.2, -5);
-      const b3 = iso(5, -3.2, 5);
-      const b4 = iso(-5, -3.2, 5);
+      // Left & Right excavation side slope cuts (откоси)
+      ctx.save();
       ctx.strokeStyle = dimColor;
-      ctx.lineWidth = 0.6;
       ctx.setLineDash([4, 4]);
-      ctx.moveTo(b1.x, b1.y);
-      ctx.lineTo(b2.x, b2.y);
-      ctx.lineTo(b3.x, b3.y);
-      ctx.lineTo(b4.x, b4.y);
-      ctx.closePath();
+      const sL1 = iso(-6.5, -0.7, -6.5);
+      const sL2 = iso(-5.0, 0, -6.5);
+      const sR1 = iso(6.5, -0.7, -6.5);
+      const sR2 = iso(5.0, 0, -6.5);
+      const sL1b = iso(-6.5, -0.7, 6.5);
+      const sL2b = iso(-5.0, 0, 6.5);
+      const sR1b = iso(6.5, -0.7, 6.5);
+      const sR2b = iso(5.0, 0, 6.5);
+
+      ctx.beginPath();
+      ctx.moveTo(sL1.x, sL1.y);
+      ctx.lineTo(sL2.x, sL2.y);
+      ctx.moveTo(sR1.x, sR1.y);
+      ctx.lineTo(sR2.x, sR2.y);
+      ctx.moveTo(sL1b.x, sL1b.y);
+      ctx.lineTo(sL2b.x, sL2b.y);
+      ctx.moveTo(sR1b.x, sR1b.y);
+      ctx.lineTo(sR2b.x, sR2b.y);
       ctx.stroke();
-      ctx.setLineDash([]);
+      ctx.restore();
 
-      // --- PHASE 2: CENTRAL MONOLITHIC SHEAR CORE & STEEL SKELETON ---
+      // Heavy Excavator Wireframe digging on the shoulder (Phase 1 machinery)
+      const excBase = iso(-3.8, 0, -3.2);
+      const excCab = iso(-3.8, 1.8, -3.2);
+      const excBoomJoint = iso(-2.6, 2.6, -2.5);
+      const excArmTip = iso(-1.2, 0.4 + Math.sin(time * 2) * 0.4, -1.8);
+      const excBucket = iso(-0.6, Math.sin(time * 2) * 0.4 - 0.2, -1.5);
+
+      ctx.save();
+      ctx.strokeStyle = goldColor;
+      ctx.lineWidth = 1.4;
+      // Tracks
+      drawIsoBox(-4.5, 0, -4.0, 1.4, 0.6, 2.0, goldColor, isLight ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.08)');
+      // Boom & Arm
+      ctx.beginPath();
+      ctx.moveTo(excCab.x, excCab.y);
+      ctx.lineTo(excBoomJoint.x, excBoomJoint.y);
+      ctx.lineTo(excArmTip.x, excArmTip.y);
+      ctx.lineTo(excBucket.x, excBucket.y);
+      ctx.stroke();
+
+      // Bucket teeth
+      ctx.fillStyle = goldColor;
+      ctx.beginPath();
+      ctx.arc(excBucket.x, excBucket.y, 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // --- PHASE 2: CRUSHED STONE AGGREGATE SUB-BASE (0-63 MM) ---
       if (activeStage >= 2) {
-        // Monolithic Concrete Core
-        const coreFill = isLight ? 'rgba(0,0,0,0.04)' : 'rgba(255,255,255,0.05)';
-        drawIsoBox(-1.5, 0, -1.5, 3, 10.5, 3, goldColor, coreFill);
+        // Stabilized crushed stone base layer (трошенокаменна настилка)
+        const stoneFill = isLight ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.06)';
+        drawIsoBox(-4.6, 0, -6.2, 9.2, 0.8, 12.4, strokeColor, stoneFill);
 
-        // Core Elevator Shaft Cutout
-        drawIsoBox(-0.6, 0, 1.4, 1.2, 10.2, 0.2, cyanColor);
-
-        // Perimeter Heavy Steel Columns
-        [-3.6, 3.6].forEach((cx) => {
-          [-3.6, 3.6].forEach((cz) => {
-            drawIsoBox(cx - 0.25, 0, cz - 0.25, 0.5, 9.8, 0.5, strokeColor);
-          });
-        });
-
-        // Diagonal Seismic Wind Bracing Trusses (K-Bracing)
+        // Geotextile tension grid underneath
         ctx.save();
-        ctx.strokeStyle = goldColor;
-        ctx.lineWidth = 1;
-        [0, 2.5, 5.0, 7.5].forEach((ly) => {
-          const pA = iso(-3.6, ly, 3.6);
-          const pB = iso(3.6, ly + 2.5, 3.6);
-          const pC = iso(3.6, ly, 3.6);
-          const pD = iso(-3.6, ly + 2.5, 3.6);
+        ctx.strokeStyle = cyanColor;
+        ctx.lineWidth = 0.8;
+        ctx.setLineDash([3, 3]);
+        for (let gz = -6; gz <= 6; gz += 2) {
+          const gStart = iso(-4.6, 0.05, gz);
+          const gEnd = iso(4.6, 0.05, gz);
           ctx.beginPath();
-          ctx.moveTo(pA.x, pA.y);
-          ctx.lineTo(pB.x, pB.y);
-          ctx.moveTo(pC.x, pC.y);
-          ctx.lineTo(pD.x, pD.y);
+          ctx.moveTo(gStart.x, gStart.y);
+          ctx.lineTo(gEnd.x, gEnd.y);
           ctx.stroke();
-        });
+        }
+        ctx.restore();
+
+        // Drainage ditch along lateral shoulder
+        const d1 = iso(4.8, -0.4, -5.5);
+        const d2 = iso(4.8, -0.4, 5.5);
+        ctx.save();
+        ctx.strokeStyle = cyanColor;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(d1.x, d1.y);
+        ctx.lineTo(d2.x, d2.y);
+        ctx.stroke();
         ctx.restore();
       }
 
-      // --- PHASE 3: MULTI-TIER FLOOR DECKS & 4D MEP NETWORKS ---
+      // --- PHASE 3: BITUMINOUS BINDER BASE COURSE & CURBS ---
       if (activeStage >= 3) {
-        // Floor Slabs Level 1, 2, 3, 4
-        [2.5, 5.0, 7.5, 10.0].forEach((floorY) => {
-          drawIsoBox(-3.8, floorY, -3.8, 7.6, 0.3, 7.6, strokeColor, isLight ? 'rgba(0,0,0,0.03)' : 'rgba(255,255,255,0.03)');
-        });
+        // Bituminous asphalt binder course
+        const binderFill = isLight ? 'rgba(0,0,0,0.18)' : 'rgba(20,20,20,0.45)';
+        drawIsoBox(-4.2, 0.8, -6.0, 8.4, 0.6, 12.0, goldColor, binderFill);
 
-        // 4D MEP Conduit Line Trajectories (Cyan Air, Green Water, Amber Electric)
+        // Precast concrete curbs along left & right shoulders (бордюри 18/35)
+        const curbColor = isLight ? '#444444' : '#E5E5DF';
+        // Left Curb
+        drawIsoBox(-4.3, 0.8, -5.9, 0.3, 0.45, 11.8, curbColor);
+        // Right Curb
+        drawIsoBox(4.0, 0.8, -5.9, 0.3, 0.45, 11.8, curbColor);
+
+        // Storm drainage pipe trajectory underground
         ctx.save();
-        ctx.lineWidth = 1.5;
-        // Cyan Air Ducts
         ctx.strokeStyle = cyanColor;
+        ctx.lineWidth = 2;
+        const pipe1 = iso(3.2, -1.2, -6.0);
+        const pipe2 = iso(3.2, -1.2, 6.0);
         ctx.beginPath();
-        const d1 = iso(-2.2, 5.4, -3.2);
-        const d2 = iso(2.2, 5.4, -3.2);
-        const d3 = iso(2.2, 5.4, 2.2);
-        ctx.moveTo(d1.x, d1.y);
-        ctx.lineTo(d2.x, d2.y);
-        ctx.lineTo(d3.x, d3.y);
+        ctx.moveTo(pipe1.x, pipe1.y);
+        ctx.lineTo(pipe2.x, pipe2.y);
         ctx.stroke();
 
-        // Green Hydraulic Risers
-        ctx.strokeStyle = greenColor;
-        ctx.beginPath();
-        const r1 = iso(1.8, 0, 1.8);
-        const r2 = iso(1.8, 10.2, 1.8);
-        ctx.moveTo(r1.x, r1.y);
-        ctx.lineTo(r2.x, r2.y);
-        ctx.stroke();
-
-        // Pulsing MEP Signal Nodes
-        [d1, d2, d3, r2].forEach((pt, pi) => {
+        // Pulsing storm basin nodes
+        [-4, 0, 4].forEach((pz, pi) => {
+          const pt = iso(3.2, 0.8, pz);
           const pulse = (Math.sin(time * 3 + pi) * 0.5 + 0.5) * 4 + 2;
           ctx.beginPath();
-          ctx.fillStyle = goldColor;
+          ctx.fillStyle = greenColor;
           ctx.arc(pt.x, pt.y, pulse, 0, Math.PI * 2);
           ctx.fill();
         });
         ctx.restore();
       }
 
-      // --- PHASE 4: UNITIZED GLASS CURTAIN WALL & ROOFTOP TOWER CRANE ---
+      // --- PHASE 4: WEARING ASPHALT COURSE (SMA 11), ROAD MARKINGS & COMPACTOR ---
       if (activeStage >= 4) {
-        // Glass Curtain Wall Double-Skin Outline
-        const glassStroke = isLight ? 'rgba(2, 132, 199, 0.5)' : 'rgba(56, 189, 248, 0.6)';
-        const glassFill = isLight ? 'rgba(2, 132, 199, 0.06)' : 'rgba(56, 189, 248, 0.08)';
-        drawIsoBox(-3.9, 0.4, -3.9, 7.8, 9.8, 7.8, glassStroke, glassFill);
+        // Top wearing asphalt course (плътен износващ асфалт)
+        const asphaltFill = isLight ? 'rgba(10,10,10,0.3)' : 'rgba(10,10,10,0.7)';
+        drawIsoBox(-4.0, 1.4, -5.8, 8.0, 0.4, 11.6, goldColor, asphaltFill);
 
-        // Rooftop Tower Crane
-        const craneBase = iso(2.2, 10.3, -2.2);
-        const cranePeak = iso(2.2, 15.2, -2.2);
-        const craneJibTip = iso(-4.2, 14.2, -2.2);
-        const craneCounter = iso(4.8, 14.2, -2.2);
+        // Road Surface Lane Markings (бяла & жълта маркировка)
+        ctx.save();
+        ctx.strokeStyle = isLight ? '#FFFFFF' : '#FFFFFF';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([8, 8]);
+
+        // Center Dashed White Line
+        const c1 = iso(0, 1.82, -5.5);
+        const c2 = iso(0, 1.82, 5.5);
+        ctx.beginPath();
+        ctx.moveTo(c1.x, c1.y);
+        ctx.lineTo(c2.x, c2.y);
+        ctx.stroke();
+
+        // Solid Shoulder Lines
+        ctx.setLineDash([]);
+        ctx.lineWidth = 1.5;
+        const lLine1 = iso(-3.4, 1.82, -5.5);
+        const lLine2 = iso(-3.4, 1.82, 5.5);
+        const rLine1 = iso(3.4, 1.82, -5.5);
+        const rLine2 = iso(3.4, 1.82, 5.5);
+        ctx.beginPath();
+        ctx.moveTo(lLine1.x, lLine1.y);
+        ctx.lineTo(lLine2.x, lLine2.y);
+        ctx.moveTo(rLine1.x, rLine1.y);
+        ctx.lineTo(rLine2.x, rLine2.y);
+        ctx.stroke();
+        ctx.restore();
+
+        // Heavy Road Roller / Compactor Wireframe (валяк в действие)
+        const rollerZ = Math.sin(time * 1.2) * 2.8;
+        const rollerBase = iso(1.6, 1.8, rollerZ);
 
         ctx.save();
         ctx.strokeStyle = goldColor;
-        ctx.lineWidth = 1.8;
-
-        // Mast
+        ctx.lineWidth = 1.6;
+        // Main Roller Frame Box
+        drawIsoBox(0.8, 1.8, rollerZ - 1.2, 1.6, 1.2, 2.4, goldColor, isLight ? 'rgba(158,119,40,0.2)' : 'rgba(200,169,107,0.2)');
+        // Front Drum Cylinder indicator
+        const drumPt = iso(1.6, 1.9, rollerZ + 1.2);
         ctx.beginPath();
-        ctx.moveTo(craneBase.x, craneBase.y);
-        ctx.lineTo(cranePeak.x, cranePeak.y);
+        ctx.arc(drumPt.x, drumPt.y, 8, 0, Math.PI * 2);
         ctx.stroke();
-
-        // Jib & Counter-Jib
-        ctx.beginPath();
-        ctx.moveTo(craneCounter.x, craneCounter.y);
-        ctx.lineTo(craneJibTip.x, craneJibTip.y);
-        ctx.stroke();
-
-        // Crane Cable & Hoisted Payload
-        const hoistProgress = Math.sin(time * 1.5) * 1.2 + 12.0;
-        const hoistPoint = iso(-2.5, 14.2, -2.2);
-        const loadPoint = iso(-2.5, hoistProgress, -2.2);
-
-        ctx.strokeStyle = isLight ? 'rgba(0,0,0,0.6)' : 'rgba(255,255,255,0.7)';
-        ctx.lineWidth = 0.8;
-        ctx.beginPath();
-        ctx.moveTo(hoistPoint.x, hoistPoint.y);
-        ctx.lineTo(loadPoint.x, loadPoint.y);
-        ctx.stroke();
-
-        // Suspended Concrete Precast Deck
-        drawIsoBox(-3.1, hoistProgress - 0.3, -2.8, 1.2, 0.25, 1.2, goldColor, isLight ? '#E5E5DF' : '#262626');
         ctx.restore();
       }
 
-      // 4. Draw Dimension Measurement Callouts & Calipers
+      // 4. Draw Dimension Measurement Callouts & Road Cross-Section Annotations
       ctx.save();
       ctx.font = '10px monospace';
       ctx.fillStyle = goldColor;
       ctx.strokeStyle = goldColor;
       ctx.lineWidth = 0.8;
 
-      // Base Width Dimension Line
-      const pDim1 = iso(-5, -0.6, 5.8);
-      const pDim2 = iso(5, -0.6, 5.8);
+      // Road Cross-Section Width Dimension Line
+      const pDim1 = iso(-4.0, 1.8, 6.2);
+      const pDim2 = iso(4.0, 1.8, 6.2);
       ctx.beginPath();
       ctx.moveTo(pDim1.x, pDim1.y);
       ctx.lineTo(pDim2.x, pDim2.y);
       ctx.stroke();
-      ctx.fillText('SPAN: 38.40 M', (pDim1.x + pDim2.x) / 2 - 35, (pDim1.y + pDim2.y) / 2 + 14);
+      ctx.fillText(
+        language === 'bg' ? 'ШИРИНА НА ПЛАТНОТО: 14.50 M' : 'ROADWAY WIDTH: 14.50 M',
+        (pDim1.x + pDim2.x) / 2 - 50,
+        (pDim1.y + pDim2.y) / 2 + 16
+      );
 
-      // Height Elevation Dimension Line
-      const pHeight1 = iso(-5.6, 0, 5);
-      const pHeight2 = iso(-5.6, activeStage >= 4 ? 15.2 : 10.5, 5);
+      // Layer Thickness Elevation Callout
+      const pElev1 = iso(4.6, 0, -5.8);
+      const pElev2 = iso(4.6, activeStage >= 4 ? 1.8 : 0.8, -5.8);
       ctx.beginPath();
-      ctx.moveTo(pHeight1.x, pHeight1.y);
-      ctx.lineTo(pHeight2.x, pHeight2.y);
+      ctx.moveTo(pElev1.x, pElev1.y);
+      ctx.lineTo(pElev2.x, pElev2.y);
       ctx.stroke();
-      ctx.fillText(`ELEVATION: +${(activeStage * 35.7).toFixed(1)}M`, pHeight2.x - 110, (pHeight1.y + pHeight2.y) / 2);
+      ctx.fillText(
+        language === 'bg'
+          ? `ДЕБЕЛИНА НА ПАКЕТА: ${(activeStage * 12.5).toFixed(0)} СМ`
+          : `PAVEMENT THICKNESS: ${(activeStage * 12.5).toFixed(0)} CM`,
+        pElev2.x + 12,
+        (pElev1.y + pElev2.y) / 2
+      );
+
+      // Slope callout
+      ctx.fillText(language === 'bg' ? 'НАДЛЪЖЕН НАКЛОН: 2.5%' : 'CROSS-SLOPE: 2.5%', pDim1.x - 70, pDim1.y - 10);
       ctx.restore();
 
       // 5. Interactive Drafting Crosshair Cursor Following
@@ -444,25 +484,21 @@ export function KineticCadBlueprintHero({
         ctx.lineWidth = 0.8;
         ctx.setLineDash([4, 4]);
 
-        // Full Horizontal Line
         ctx.beginPath();
         ctx.moveTo(0, mouseCoord.y);
         ctx.lineTo(width, mouseCoord.y);
         ctx.stroke();
 
-        // Full Vertical Line
         ctx.beginPath();
         ctx.moveTo(mouseCoord.x, 0);
         ctx.lineTo(mouseCoord.x, height);
         ctx.stroke();
 
-        // Center Drafting Reticle Ring
         ctx.setLineDash([]);
         ctx.beginPath();
         ctx.arc(mouseCoord.x, mouseCoord.y, 16, 0, Math.PI * 2);
         ctx.stroke();
 
-        // Coordinates Label next to cursor
         ctx.font = '10px monospace';
         ctx.fillStyle = goldColor;
         ctx.fillText(
@@ -470,7 +506,11 @@ export function KineticCadBlueprintHero({
           mouseCoord.x + 22,
           mouseCoord.y - 10
         );
-        ctx.fillText(`CAD MODE: 4D BIM LOD 400`, mouseCoord.x + 22, mouseCoord.y + 6);
+        ctx.fillText(
+          language === 'bg' ? 'РЕЖИМ: 3D GPS ПЪТЕН КОНТРОЛ' : 'MODE: 3D GPS ROADWAY CAD',
+          mouseCoord.x + 22,
+          mouseCoord.y + 6
+        );
         ctx.restore();
       }
 
@@ -483,7 +523,7 @@ export function KineticCadBlueprintHero({
       window.removeEventListener('resize', resizeCanvas);
       cancelAnimationFrame(animationFrameId);
     };
-  }, [activeStage, isHovered, mouseCoord, isLight]);
+  }, [activeStage, isHovered, mouseCoord, isLight, language]);
 
   return (
     <div

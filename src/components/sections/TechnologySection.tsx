@@ -17,33 +17,33 @@ export function TechnologySection({ highlights }: TechnologySectionProps) {
   const defaultHighlights = [
     {
       id: '1',
-      tag: language === 'bg' ? '4D BIM & ДИГИТАЛЕН БЛИЗНАК' : '4D BIM & DIGITAL TWIN',
-      metrics: 'LOD 400',
-      title: language === 'bg' ? 'ПРЕДВАРИТЕЛНА ВИРТУАЛНА СГЛОБКА' : 'PRE-CONSTRUCTION VIRTUAL ASSEMBLY',
+      tag: language === 'bg' ? '3D GPS & ТЕЛЕМАТИКА' : '3D GPS MACHINE CONTROL',
+      metrics: '± 2.0 MM',
+      title: language === 'bg' ? 'АВТОМАТИЗИРАНО ГРЕЙДИРАНЕ & НИВЕЛАЦИЯ' : 'AUTOMATED 3D GRADE CONTROL',
       description:
         language === 'bg'
-          ? 'Елиминиране на пространствени колизии между носещата конструкция и ОВК трасетата преди полагането на първия кубик бетон.'
-          : 'Total spatial collision elimination between load-bearing structural frames and MEP networks before ground excavation.',
+          ? 'Автоматично лазерно управление на греблото на грейдера с Trimble 3D GPS за идеални надлъжни и напречни наклони на земното легло.'
+          : 'Automated Trimble 3D blade guidance ensuring sub-centimeter roadway slopes, perfect cross-fall, and optimal water drainage.',
     },
     {
       id: '2',
-      tag: language === 'bg' ? 'ЛАЗЕРНА ТЕЛЕМЕТРИЯ' : 'LASER TELEMETRY',
-      metrics: '± 1.0 MM',
-      title: language === 'bg' ? 'СУБМИЛИМЕТРОВ ГЕОДЕЗИЧЕН КОНТРОЛ' : 'SUB-MILLIMETER GEODETIC CONTROL',
+      tag: language === 'bg' ? 'ТЕРМИЧНО СКАНИРАНЕ' : 'THERMAL PROFILING',
+      metrics: '160°C CONST',
+      title: language === 'bg' ? 'НЕПРЕКЪСНАТ ТЕМПЕРАТУРЕН МОНИТОРИНГ' : 'NON-STOP THERMAL HOMOGENEITY',
       description:
         language === 'bg'
-          ? 'Роботизирано 3D облачно лазерно сканиране на кофражите и армировката за гарантирано съответствие с архитектурния модел.'
-          : 'Robotic 3D point-cloud laser verification of formwork and rebar cages ensuring 100% compliance with engineered tolerances.',
+          ? 'Инфрачервени сензори следят температурата на асфалтовата смес зад дъската на асфалтополагача за елиминиране на студени зони.'
+          : 'Real-time infrared scanners inspect asphalt mat temperature directly behind the screed, eliminating thermal segregation.',
     },
     {
       id: '3',
-      tag: language === 'bg' ? 'СЕИЗМИЧНОСТ И ЕВРОКОД' : 'SEISMIC EUROCODE 8',
-      metrics: 'CLASS IX',
-      title: language === 'bg' ? 'НЕЛИНЕЕН КОНСТРУКТИВЕН АНАЛИЗ' : 'NONLINEAR FINITE ELEMENT CALCULUS',
+      tag: language === 'bg' ? 'ПЛЪТНОСТ & ИЗНОСВАНЕ' : 'COMPACTION & RUT RESISTANCE',
+      metrics: '99.8% PROCTOR',
+      title: language === 'bg' ? 'ЛАБОРАТОРЕН И ДИНАМИЧЕН КОНТРОЛ' : 'NUCLEAR & DYNAMIC DENSITY VERIFICATION',
       description:
         language === 'bg'
-          ? 'Динамични сеизмични симулации и предварително напрегнати плочи за максимални светли отвори и дълговечност над 100 години.'
-          : 'Dynamic time-history seismic simulations and post-tensioned slabs delivering column-free spans engineered for century-long lifespans.',
+          ? 'Послоен изотопен и динамичен контрол на модула на еластичност Ev2 за максимална устойчивост на натоварване от тежкотоварен трафик.'
+          : 'In-situ nuclear density verification and Ev2 plate load testing ensuring total resistance to heavy axle rutting and freeze-thaw cycles.',
     },
   ];
 

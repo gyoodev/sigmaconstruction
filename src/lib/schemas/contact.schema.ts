@@ -1,11 +1,15 @@
 import { z } from 'zod';
 
 export const PROJECT_TYPES = [
-  'Residential',
+  'RoadConstruction',
+  'Excavation',
+  'Asphalting',
+  'VerticalPlanning',
+  'Infrastructure',
   'Commercial',
+  'Residential',
   'Industrial',
   'Renovation',
-  'Infrastructure',
   'Other',
 ] as const;
 

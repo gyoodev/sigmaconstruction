@@ -1,6 +1,16 @@
 export type MessageStatus = 'NEW' | 'READ' | 'IN_PROGRESS' | 'REPLIED' | 'ARCHIVED';
 
-export type InquiryProjectType = 'Residential' | 'Commercial' | 'Industrial' | 'Renovation' | 'Infrastructure' | 'Other';
+export type InquiryProjectType =
+  | 'RoadConstruction'
+  | 'Excavation'
+  | 'Asphalting'
+  | 'VerticalPlanning'
+  | 'Infrastructure'
+  | 'Residential'
+  | 'Commercial'
+  | 'Industrial'
+  | 'Renovation'
+  | 'Other';
 
 export interface ContactMessage {
   id: string;
