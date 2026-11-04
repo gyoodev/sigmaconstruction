@@ -10,6 +10,7 @@ import {
   Layers,
   SquarePen,
   HardHat,
+  Hammer,
 } from 'lucide-react';
 import { RoadConstructionHeroVisual } from '../hero/RoadConstructionHeroVisual';
 import { MagneticButton } from '../ui/MagneticButton';
@@ -85,28 +86,34 @@ export function HeroSection({ content }: HeroSectionProps) {
               {subtitle}
             </motion.p>
 
-            {/* 3 Core Pillars Strip (Проектиране / Надзор / Пълен Инженеринг) */}
+            {/* 4 Core Pillars Strip (Проектиране / Изпълнение / Надзор / Пълен Инженеринг) */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              className="grid grid-cols-3 divide-x divide-white/10 py-2 max-w-lg"
+              className="grid grid-cols-4 divide-x divide-white/10 py-2 max-w-xl"
             >
-              <div className="flex flex-col items-center justify-start text-center px-2 sm:px-4 gap-2.5">
+              <div className="flex flex-col items-center justify-start text-center px-1.5 sm:px-3.5 gap-2.5">
                 <SquarePen className="w-6 h-6 sm:w-7 sm:h-7 text-gold stroke-[1.5]" />
-                <span className="font-mono text-[11px] sm:text-xs tracking-widest text-offwhite/90 uppercase leading-tight">
+                <span className="font-mono text-[10px] sm:text-xs tracking-widest text-offwhite/90 uppercase leading-tight">
                   {language === 'bg' ? 'ПРОЕКТИРАНЕ' : 'DESIGN'}
                 </span>
               </div>
-              <div className="flex flex-col items-center justify-start text-center px-2 sm:px-4 gap-2.5">
+              <div className="flex flex-col items-center justify-start text-center px-1.5 sm:px-3.5 gap-2.5">
+                <Hammer className="w-6 h-6 sm:w-7 sm:h-7 text-gold stroke-[1.5]" />
+                <span className="font-mono text-[10px] sm:text-xs tracking-widest text-offwhite/90 uppercase leading-tight">
+                  {language === 'bg' ? 'ИЗПЪЛНЕНИЕ' : 'EXECUTION'}
+                </span>
+              </div>
+              <div className="flex flex-col items-center justify-start text-center px-1.5 sm:px-3.5 gap-2.5">
                 <HardHat className="w-6 h-6 sm:w-7 sm:h-7 text-gold stroke-[1.5]" />
-                <span className="font-mono text-[11px] sm:text-xs tracking-widest text-offwhite/90 uppercase leading-tight">
+                <span className="font-mono text-[10px] sm:text-xs tracking-widest text-offwhite/90 uppercase leading-tight">
                   {language === 'bg' ? 'НАДЗОР' : 'SUPERVISION'}
                 </span>
               </div>
-              <div className="flex flex-col items-center justify-start text-center px-2 sm:px-4 gap-2.5">
+              <div className="flex flex-col items-center justify-start text-center px-1.5 sm:px-3.5 gap-2.5">
                 <Layers className="w-6 h-6 sm:w-7 sm:h-7 text-gold stroke-[1.5]" />
-                <span className="font-mono text-[11px] sm:text-xs tracking-widest text-offwhite/90 uppercase leading-tight">
+                <span className="font-mono text-[10px] sm:text-xs tracking-widest text-offwhite/90 uppercase leading-tight">
                   {language === 'bg' ? 'ПЪЛЕН ИНЖЕНЕРИНГ' : 'FULL ENGINEERING'}
                 </span>
               </div>
