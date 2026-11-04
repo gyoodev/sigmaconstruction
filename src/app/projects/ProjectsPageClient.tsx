@@ -31,26 +31,6 @@ export function ProjectsPageClient({ projects }: ProjectsPageClientProps) {
             {t.projects.archiveDesc}
           </p>
         </div>
-
-        {/* Portfolio Key Stats Banner */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pt-12 border-t border-white/10 mt-12 font-mono text-xs">
-          <div>
-            <span className="text-concrete block">{t.projects.statBuiltArea}</span>
-            <span className="text-xl font-bold text-offwhite">180,000+ m²</span>
-          </div>
-          <div>
-            <span className="text-concrete block">{t.projects.statSeismic}</span>
-            <span className="text-xl font-bold text-gold">EUROCODE 8</span>
-          </div>
-          <div>
-            <span className="text-concrete block">{t.projects.statStandard}</span>
-            <span className="text-xl font-bold text-offwhite">ISO 9001:2015</span>
-          </div>
-          <div>
-            <span className="text-concrete block">{t.projects.statBim}</span>
-            <span className="text-xl font-bold text-emerald-400">100% 4D INTEGRATED</span>
-          </div>
-        </div>
       </div>
 
       {/* Projects Showcase Grid */}

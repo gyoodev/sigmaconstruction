@@ -23,10 +23,10 @@ export const translations = {
     },
     // Hero & HUD
     hero: {
-      eyebrow: 'СИГМА СТРОИТЕЛСТВО / ПЪТНО СТРОИТЕЛСТВО / ИЗКОПНИ ДЕЙНОСТИ / АСФАЛТИРАНЕ',
-      titleLine1: 'НИЕ СТРОИМ',
-      titleLine2: 'ПЪТИЩАТА НА БЪДЕЩЕТО.',
-      subtitle: 'Професионално пътно строителство, масови изкопи и първокласно асфалтиране. Разполагаме с модерен машинен парк, 3D GPS нивелиране и безкомпромисен лабораторен контрол.',
+      eyebrow: 'ВиК ПОДЗЕМНА ИНФРАСТРУКТУРА • ПЪТНА ИНФРАСТРУКТУРА',
+      titleLine1: 'КОМПЛЕКСНИ РЕШЕНИЯ ЗА',
+      titleLine2: 'ВиК И ПЪТНА ИНФРАСТРУКТУРА.',
+      subtitle: 'Проектиране, строителен надзор и пълен инженеринг на ВиК подземна инфраструктура и пътна инфраструктура. От идеята до завършения обект – с професионализъм, контрол и качество.',
       exploreProjects: 'РАЗГЛЕДАЙ ОБЕКТИТЕ',
       startProject: 'ЗАЯВИ ОФЕРТА / ОГЛЕД',
       scrollPrompt: 'СКРОЛНИ ЗА ИЗСЛЕДВАНЕ',
@@ -511,10 +511,10 @@ export const translations = {
     },
     // Hero & HUD
     hero: {
-      eyebrow: 'SIGMA CONSTRUCTION / ROAD INFRASTRUCTURE / EARTHMOVING / ASPHALT PAVING',
-      titleLine1: 'WE BUILD',
-      titleLine2: 'THE ROADS OF TOMORROW.',
-      subtitle: 'Professional road construction, bulk excavation, and high-precision asphalt paving. Equipped with an advanced machinery fleet, 3D GPS laser grading, and certified field lab testing.',
+      eyebrow: 'W&S UNDERGROUND INFRASTRUCTURE • ROAD INFRASTRUCTURE',
+      titleLine1: 'COMPREHENSIVE SOLUTIONS FOR',
+      titleLine2: 'W&S AND ROAD INFRASTRUCTURE.',
+      subtitle: 'Design, construction supervision, and full engineering of underground water & sewage infrastructure and road infrastructure. From concept to completed project – with professionalism, control, and quality.',
       exploreProjects: 'EXPLORE PORTFOLIO',
       startProject: 'REQUEST A SITE SURVEY',
       scrollPrompt: 'SCROLL TO EXPLORE',
