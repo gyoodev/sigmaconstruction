@@ -103,7 +103,7 @@ export function AdminHeader() {
     pathname.startsWith('/admin/settings') || pathname.startsWith('/admin/activity-log');
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-charcoal/95 backdrop-blur-xl border-b border-white/10 shadow-2xl">
+    <header className="sticky top-0 z-40 w-full bg-[#13151A] border-b border-white/10 shadow-2xl">
       <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20 gap-2 lg:gap-4">
           {/* 1. Left: Brand Mark & Identity */}
@@ -197,17 +197,17 @@ export function AdminHeader() {
               </button>
 
               {contentDropdownOpen && (
-                <div className="absolute top-full left-0 mt-2 w-64 bg-charcoal/95 backdrop-blur-2xl border border-white/15 p-2 shadow-2xl z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+                <div className="absolute top-full left-0 mt-2 w-64 bg-[#181A20] border border-white/15 p-2 rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.9)] z-50 animate-in fade-in slide-in-from-top-2 duration-150 ring-1 ring-gold/20">
                   <div className="px-3 py-1.5 font-mono text-[9px] uppercase tracking-widest text-gold border-b border-white/10 mb-1">
                     {language === 'bg' ? 'СТРУКТУРИРАНО СЪДЪРЖАНИЕ' : 'STRUCTURED CMS'}
                   </div>
 
                   <Link
                     href="/admin/content/homepage"
-                    className={`flex items-center gap-2.5 px-3 py-2 text-xs font-mono transition-colors ${
+                    className={`flex items-center gap-2.5 px-3 py-2 text-xs font-mono rounded-lg transition-colors ${
                       pathname === '/admin/content/homepage'
-                        ? 'bg-gold/15 text-gold font-bold'
-                        : 'text-concrete hover:bg-white/5 hover:text-offwhite'
+                        ? 'bg-gold/20 text-gold border-l-2 border-gold font-bold'
+                        : 'text-offwhite hover:bg-white/10 hover:text-gold'
                     }`}
                   >
                     <FileText className="w-3.5 h-3.5 text-gold shrink-0" />
@@ -216,10 +216,10 @@ export function AdminHeader() {
 
                   <Link
                     href="/admin/content/about"
-                    className={`flex items-center gap-2.5 px-3 py-2 text-xs font-mono transition-colors ${
+                    className={`flex items-center gap-2.5 px-3 py-2 text-xs font-mono rounded-lg transition-colors ${
                       pathname === '/admin/content/about'
-                        ? 'bg-gold/15 text-gold font-bold'
-                        : 'text-concrete hover:bg-white/5 hover:text-offwhite'
+                        ? 'bg-gold/20 text-gold border-l-2 border-gold font-bold'
+                        : 'text-offwhite hover:bg-white/10 hover:text-gold'
                     }`}
                   >
                     <Compass className="w-3.5 h-3.5 text-gold shrink-0" />
@@ -228,10 +228,10 @@ export function AdminHeader() {
 
                   <Link
                     href="/admin/content/process"
-                    className={`flex items-center gap-2.5 px-3 py-2 text-xs font-mono transition-colors ${
+                    className={`flex items-center gap-2.5 px-3 py-2 text-xs font-mono rounded-lg transition-colors ${
                       pathname === '/admin/content/process'
-                        ? 'bg-gold/15 text-gold font-bold'
-                        : 'text-concrete hover:bg-white/5 hover:text-offwhite'
+                        ? 'bg-gold/20 text-gold border-l-2 border-gold font-bold'
+                        : 'text-offwhite hover:bg-white/10 hover:text-gold'
                     }`}
                   >
                     <Layers className="w-3.5 h-3.5 text-gold shrink-0" />
@@ -240,14 +240,14 @@ export function AdminHeader() {
 
                   <Link
                     href="/admin/content/technology"
-                    className={`flex items-center gap-2.5 px-3 py-2 text-xs font-mono transition-colors ${
+                    className={`flex items-center gap-2.5 px-3 py-2 text-xs font-mono rounded-lg transition-colors ${
                       pathname === '/admin/content/technology'
-                        ? 'bg-gold/15 text-gold font-bold'
-                        : 'text-concrete hover:bg-white/5 hover:text-offwhite'
+                        ? 'bg-gold/20 text-gold border-l-2 border-gold font-bold'
+                        : 'text-offwhite hover:bg-white/10 hover:text-gold'
                     }`}
                   >
                     <Cpu className="w-3.5 h-3.5 text-gold shrink-0" />
-                    <span>{t.admin?.nav?.technologyBim || 'Technology / BIM'}</span>
+                    <span>{t.admin?.nav?.technologyBim || (language === 'bg' ? 'Технологии & Иновации' : 'Technology & Innovations')}</span>
                   </Link>
                 </div>
               )}
@@ -308,17 +308,17 @@ export function AdminHeader() {
               </button>
 
               {settingsDropdownOpen && (
-                <div className="absolute top-full right-0 mt-2 w-64 bg-charcoal/95 backdrop-blur-2xl border border-white/15 p-2 shadow-2xl z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+                <div className="absolute top-full right-0 mt-2 w-64 bg-[#181A20] border border-white/15 p-2 rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.9)] z-50 animate-in fade-in slide-in-from-top-2 duration-150 ring-1 ring-gold/20">
                   <div className="px-3 py-1.5 font-mono text-[9px] uppercase tracking-widest text-gold border-b border-white/10 mb-1">
                     {language === 'bg' ? 'СИСТЕМНИ НАСТРОЙКИ' : 'SYSTEM SETTINGS'}
                   </div>
 
                   <Link
                     href="/admin/settings/general"
-                    className={`flex items-center gap-2.5 px-3 py-2 text-xs font-mono transition-colors ${
+                    className={`flex items-center gap-2.5 px-3 py-2 text-xs font-mono rounded-lg transition-colors ${
                       pathname === '/admin/settings/general'
-                        ? 'bg-gold/15 text-gold font-bold'
-                        : 'text-concrete hover:bg-white/5 hover:text-offwhite'
+                        ? 'bg-gold/20 text-gold border-l-2 border-gold font-bold'
+                        : 'text-offwhite hover:bg-white/10 hover:text-gold'
                     }`}
                   >
                     <Settings className="w-3.5 h-3.5 text-gold shrink-0" />
@@ -327,10 +327,10 @@ export function AdminHeader() {
 
                   <Link
                     href="/admin/settings/seo"
-                    className={`flex items-center gap-2.5 px-3 py-2 text-xs font-mono transition-colors ${
+                    className={`flex items-center gap-2.5 px-3 py-2 text-xs font-mono rounded-lg transition-colors ${
                       pathname === '/admin/settings/seo'
-                        ? 'bg-gold/15 text-gold font-bold'
-                        : 'text-concrete hover:bg-white/5 hover:text-offwhite'
+                        ? 'bg-gold/20 text-gold border-l-2 border-gold font-bold'
+                        : 'text-offwhite hover:bg-white/10 hover:text-gold'
                     }`}
                   >
                     <FileText className="w-3.5 h-3.5 text-gold shrink-0" />
@@ -339,10 +339,10 @@ export function AdminHeader() {
 
                   <Link
                     href="/admin/settings/navigation"
-                    className={`flex items-center gap-2.5 px-3 py-2 text-xs font-mono transition-colors ${
+                    className={`flex items-center gap-2.5 px-3 py-2 text-xs font-mono rounded-lg transition-colors ${
                       pathname === '/admin/settings/navigation'
-                        ? 'bg-gold/15 text-gold font-bold'
-                        : 'text-concrete hover:bg-white/5 hover:text-offwhite'
+                        ? 'bg-gold/20 text-gold border-l-2 border-gold font-bold'
+                        : 'text-offwhite hover:bg-white/10 hover:text-gold'
                     }`}
                   >
                     <Layers className="w-3.5 h-3.5 text-gold shrink-0" />
@@ -351,10 +351,10 @@ export function AdminHeader() {
 
                   <Link
                     href="/admin/settings/footer"
-                    className={`flex items-center gap-2.5 px-3 py-2 text-xs font-mono transition-colors ${
+                    className={`flex items-center gap-2.5 px-3 py-2 text-xs font-mono rounded-lg transition-colors ${
                       pathname === '/admin/settings/footer'
-                        ? 'bg-gold/15 text-gold font-bold'
-                        : 'text-concrete hover:bg-white/5 hover:text-offwhite'
+                        ? 'bg-gold/20 text-gold border-l-2 border-gold font-bold'
+                        : 'text-offwhite hover:bg-white/10 hover:text-gold'
                     }`}
                   >
                     <FileText className="w-3.5 h-3.5 text-gold shrink-0" />
@@ -363,10 +363,10 @@ export function AdminHeader() {
 
                   <Link
                     href="/admin/activity-log"
-                    className={`flex items-center gap-2.5 px-3 py-2 text-xs font-mono transition-colors ${
+                    className={`flex items-center gap-2.5 px-3 py-2 text-xs font-mono rounded-lg transition-colors ${
                       pathname === '/admin/activity-log'
-                        ? 'bg-gold/15 text-gold font-bold'
-                        : 'text-concrete hover:bg-white/5 hover:text-offwhite'
+                        ? 'bg-gold/20 text-gold border-l-2 border-gold font-bold'
+                        : 'text-offwhite hover:bg-white/10 hover:text-gold'
                     }`}
                   >
                     <History className="w-3.5 h-3.5 text-gold shrink-0" />
@@ -375,10 +375,10 @@ export function AdminHeader() {
 
                   <Link
                     href="/admin/settings/profile"
-                    className={`flex items-center gap-2.5 px-3 py-2 text-xs font-mono transition-colors ${
+                    className={`flex items-center gap-2.5 px-3 py-2 text-xs font-mono rounded-lg transition-colors ${
                       pathname === '/admin/settings/profile'
-                        ? 'bg-gold/15 text-gold font-bold'
-                        : 'text-concrete hover:bg-white/5 hover:text-offwhite'
+                        ? 'bg-gold/20 text-gold border-l-2 border-gold font-bold'
+                        : 'text-offwhite hover:bg-white/10 hover:text-gold'
                     }`}
                   >
                     <User className="w-3.5 h-3.5 text-gold shrink-0" />
@@ -448,7 +448,7 @@ export function AdminHeader() {
 
       {/* 4. Mobile Executive Command Sheet */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-white/10 bg-charcoal/95 backdrop-blur-2xl px-6 py-6 space-y-6 animate-in slide-in-from-top-2 duration-200 max-h-[calc(100vh-80px)] overflow-y-auto">
+        <div className="lg:hidden border-t border-white/10 bg-[#14161C] px-6 py-6 space-y-6 animate-in slide-in-from-top-2 duration-200 max-h-[calc(100vh-80px)] overflow-y-auto">
           {/* Mobile User Profile Header */}
           <div className="flex items-center justify-between pb-4 border-b border-white/10">
             <div className="flex items-center gap-3">
@@ -564,7 +564,7 @@ export function AdminHeader() {
                   }`}
                 >
                   <Cpu className="w-4 h-4 text-gold" />
-                  <span>{t.admin?.nav?.technologyBim || 'Technology / BIM'}</span>
+                  <span>{t.admin?.nav?.technologyBim || (language === 'bg' ? 'Технологии & Иновации' : 'Technology & Innovations')}</span>
                 </Link>
               </div>
             </div>

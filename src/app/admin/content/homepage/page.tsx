@@ -95,11 +95,11 @@ export default function AdminHomepageContentPage() {
       </div>
 
       <div className="grid grid-cols-1 gap-8">
-        {/* 1. Hero 3D Section CMS */}
+        {/* 1. Hero Section CMS */}
         <div className="p-6 bg-charcoal/80 border border-white/10 space-y-4">
           <div className="flex items-center justify-between border-b border-white/10 pb-3">
             <span className="font-mono text-xs text-gold uppercase tracking-widest">
-              01 / HERO & 3D HUD COPY
+              HERO COPY & VALUE PROPOSITION
             </span>
             <span className="font-mono text-[10px] text-concrete">HOMEPAGE HERO</span>
           </div>
@@ -149,29 +149,6 @@ export default function AdminHomepageContentPage() {
                 className="w-full bg-obsidian border border-white/10 p-3 font-sans text-sm text-offwhite focus:border-gold focus:outline-none"
               />
             </div>
-
-            {/* Technical HUD fields */}
-            <div>
-              <label className="block font-mono text-[11px] uppercase tracking-wider text-concrete mb-1">
-                HUD COORDINATES
-              </label>
-              <input
-                value={hero.hudCoordinates}
-                onChange={(e) => setHero({ ...hero, hudCoordinates: e.target.value })}
-                className="w-full bg-obsidian border border-white/10 p-3 font-mono text-xs text-offwhite focus:border-gold focus:outline-none"
-              />
-            </div>
-
-            <div>
-              <label className="block font-mono text-[11px] uppercase tracking-wider text-concrete mb-1">
-                HUD STRUCTURAL SYSTEM
-              </label>
-              <input
-                value={hero.hudStructuralSystem}
-                onChange={(e) => setHero({ ...hero, hudStructuralSystem: e.target.value })}
-                className="w-full bg-obsidian border border-white/10 p-3 font-mono text-xs text-offwhite focus:border-gold focus:outline-none"
-              />
-            </div>
           </div>
         </div>
 
@@ -179,56 +156,27 @@ export default function AdminHomepageContentPage() {
         <div className="p-6 bg-charcoal/80 border border-white/10 space-y-4">
           <div className="flex items-center justify-between border-b border-white/10 pb-3">
             <span className="font-mono text-xs text-gold uppercase tracking-widest">
-              02 / INTRODUCTION TYPOGRAPHY
+              INTRODUCTION NARRATIVE
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="space-y-4">
             <div>
               <label className="block font-mono text-[11px] uppercase tracking-wider text-concrete mb-1">
-                HEADLINE LINE 1
+                HEADLINE / STATEMENT
               </label>
               <input
-                value={intro.headlineLine1}
-                onChange={(e) => setIntro({ ...intro, headlineLine1: e.target.value })}
+                value={intro.headlineLine1 ? `${intro.headlineLine1} ${intro.headlineLine2 || ''} ${intro.headlineLine3 || ''} ${intro.headlineLine4 || ''}`.trim() : (intro.headlineLine1 || '')}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setIntro({ ...intro, headlineLine1: val, headlineLine2: '', headlineLine3: '', headlineLine4: '' });
+                }}
+                placeholder="Пътят не е просто настилка — той е основата на всеки успешен проект."
                 className="w-full bg-obsidian border border-white/10 p-3 font-sans text-sm font-bold text-offwhite focus:border-gold focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block font-mono text-[11px] uppercase tracking-wider text-concrete mb-1">
-                HEADLINE LINE 2
-              </label>
-              <input
-                value={intro.headlineLine2}
-                onChange={(e) => setIntro({ ...intro, headlineLine2: e.target.value })}
-                className="w-full bg-obsidian border border-white/10 p-3 font-sans text-sm font-bold text-offwhite focus:border-gold focus:outline-none"
-              />
-            </div>
-
-            <div>
-              <label className="block font-mono text-[11px] uppercase tracking-wider text-concrete mb-1">
-                HEADLINE LINE 3 (GOLD)
-              </label>
-              <input
-                value={intro.headlineLine3}
-                onChange={(e) => setIntro({ ...intro, headlineLine3: e.target.value })}
-                className="w-full bg-obsidian border border-white/10 p-3 font-sans text-sm font-bold text-gold focus:border-gold focus:outline-none"
-              />
-            </div>
-
-            <div>
-              <label className="block font-mono text-[11px] uppercase tracking-wider text-concrete mb-1">
-                HEADLINE LINE 4 (GOLD)
-              </label>
-              <input
-                value={intro.headlineLine4}
-                onChange={(e) => setIntro({ ...intro, headlineLine4: e.target.value })}
-                className="w-full bg-obsidian border border-white/10 p-3 font-sans text-sm font-bold text-gold focus:border-gold focus:outline-none"
-              />
-            </div>
-
-            <div className="sm:col-span-2">
               <label className="block font-mono text-[11px] uppercase tracking-wider text-concrete mb-1">
                 EDITORIAL BODY TEXT
               </label>
@@ -246,7 +194,7 @@ export default function AdminHomepageContentPage() {
         <div className="p-6 bg-charcoal/80 border border-white/10 space-y-4">
           <div className="flex items-center justify-between border-b border-white/10 pb-3">
             <span className="font-mono text-xs text-gold uppercase tracking-widest">
-              03 / FULL-SCREEN CALL TO ACTION
+              FULL-SCREEN CALL TO ACTION
             </span>
           </div>
 

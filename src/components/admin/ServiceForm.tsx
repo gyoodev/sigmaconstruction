@@ -21,19 +21,37 @@ import {
   Layers,
   ShieldCheck,
   Compass,
+  Route,
+  Shovel,
+  Tractor,
+  Truck,
 } from 'lucide-react';
 
 const AVAILABLE_ICONS = [
-  'Building2',
-  'House',
-  'Building',
-  'Factory',
+  'Route',
+  'Shovel',
+  'Tractor',
+  'Truck',
+  'Layers',
   'Hammer',
   'DraftingCompass',
-  'Layers',
   'ShieldCheck',
-  'Compass',
+  'Building2',
+  'Factory',
 ];
+
+const ICON_MAP: Record<string, React.ReactNode> = {
+  Route: <Route className="w-4 h-4" />,
+  Shovel: <Shovel className="w-4 h-4" />,
+  Tractor: <Tractor className="w-4 h-4" />,
+  Truck: <Truck className="w-4 h-4" />,
+  Layers: <Layers className="w-4 h-4" />,
+  Hammer: <Hammer className="w-4 h-4" />,
+  DraftingCompass: <DraftingCompass className="w-4 h-4" />,
+  ShieldCheck: <ShieldCheck className="w-4 h-4" />,
+  Building2: <Building2 className="w-4 h-4" />,
+  Factory: <Factory className="w-4 h-4" />,
+};
 
 interface ServiceFormProps {
   initialService?: Service;
@@ -74,9 +92,9 @@ export function ServiceForm({ initialService, isEdit = false }: ServiceFormProps
           slug: '',
           description: '',
           longDescription: '',
-          icon: 'Building2',
+          icon: 'Route',
           image: 'https://images.unsplash.com/photo-1541888946425-d0fbb186c5f8?q=80&w=2070&auto=format&fit=crop',
-          features: ['Precision General Contracting', 'Integrated BIM Delivery'],
+          features: ['Пътно строителство и асфалтиране', '3D GPS лазерно нивелиране Trimble', 'Контрол по БДС EN 13108'],
           published: true,
           order: 7,
         },
@@ -203,7 +221,7 @@ export function ServiceForm({ initialService, isEdit = false }: ServiceFormProps
             {/* Icon Picker */}
             <div>
               <label className="block font-mono text-[11px] uppercase tracking-wider text-concrete mb-2">
-                SELECT ARCHITECTURAL ICON *
+                SELECT SERVICE / MACHINERY ICON *
               </label>
               <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
                 {AVAILABLE_ICONS.map((iconName) => (
@@ -217,6 +235,9 @@ export function ServiceForm({ initialService, isEdit = false }: ServiceFormProps
                         : 'bg-obsidian text-concrete hover:text-offwhite border-white/10'
                     }`}
                   >
+                    <div className={selectedIcon === iconName ? 'text-obsidian' : 'text-gold'}>
+                      {ICON_MAP[iconName]}
+                    </div>
                     <span className="font-mono text-[10px] truncate w-full text-center">{iconName}</span>
                   </button>
                 ))}
@@ -233,7 +254,7 @@ export function ServiceForm({ initialService, isEdit = false }: ServiceFormProps
                   type="text"
                   value={featureInput}
                   onChange={(e) => setFeatureInput(e.target.value)}
-                  placeholder="e.g. Daily 3D Drone Site Verification"
+                  placeholder="e.g. 3D GPS лазерно нивелиране с точност ±2.0 мм"
                   className="flex-1 bg-obsidian border border-white/10 p-2.5 font-sans text-xs text-offwhite focus:border-gold focus:outline-none"
                 />
                 <button

@@ -463,58 +463,39 @@ export function RoadConstructionHeroVisual({ onPhaseSelect }: RoadConstructionHe
   return (
     <div className="relative w-full rounded-2xl bg-gradient-to-b from-charcoal/90 via-obsidian/95 to-obsidian border border-white/10 shadow-2xl overflow-hidden backdrop-blur-xl flex flex-col justify-between select-none">
       {/* Top Header & Telemetry Status Bar */}
-      <div className="relative z-10 px-5 py-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-3 bg-obsidian/60 backdrop-blur-md">
+      <div className="relative z-10 px-5 py-3.5 border-b border-white/10 flex items-center justify-between gap-3 bg-obsidian/70 backdrop-blur-md">
         <div className="flex items-center gap-2.5">
-          <div className="relative flex items-center justify-center">
-            <span className="w-2.5 h-2.5 rounded-full bg-gold animate-ping absolute" />
-            <span className="w-2.5 h-2.5 rounded-full bg-gold relative" />
-          </div>
-          <div>
-            <span className="font-mono text-[10px] tracking-widest text-gold uppercase block font-bold">
-              {language === 'bg' ? 'ИНТЕРАКТИВНО ПЪТНО ПЛАТНО В РЕАЛНО ВРЕМЕ' : 'LIVE HIGHWAY CONSTRUCTION ENGINE'}
-            </span>
-            <span className="font-mono text-[11px] text-offwhite/80 block">
-              {language === 'bg' ? 'СТРАТИГРАФИЯ, ТЕМПЕРАТУРА & 3D ГРЕЙДИРАНЕ' : 'STRATIGRAPHY, MAT TEMP & 3D LASER TELEMETRY'}
-            </span>
-          </div>
+          <span className="w-2 h-2 rounded-full bg-gold animate-pulse" />
+          <span className="font-mono text-xs tracking-wider text-offwhite uppercase font-bold">
+            {language === 'bg' ? 'СИМУЛАЦИЯ НА ПЪТНО ПЛАТНО' : 'ROADWAY SIMULATION'}
+          </span>
+          <span className="hidden sm:inline font-mono text-[10px] text-concrete tracking-widest uppercase">
+            / {language === 'bg' ? '3D СТРАТИГРАФИЯ' : '3D STRATIGRAPHY'}
+          </span>
         </div>
 
-        {/* Play/Pause & Auto-Pave Controller */}
+        {/* Play/Pause Controller */}
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setIsPlaying(!isPlaying)}
-            className={`px-3 py-1.5 rounded-lg border font-mono text-xs flex items-center gap-1.5 transition-all ${
+            className={`px-3 py-1 rounded-full border font-mono text-[11px] flex items-center gap-1.5 transition-all ${
               isPlaying
-                ? 'bg-gold/15 text-gold border-gold/40 shadow-sm shadow-gold/20'
+                ? 'bg-gold/15 text-gold border-gold/40 shadow-sm'
                 : 'bg-white/5 text-concrete border-white/10 hover:text-offwhite'
             }`}
-            title={isPlaying ? 'Pause Auto-Pave' : 'Play Auto-Pave'}
           >
             {isPlaying ? (
               <>
-                <Pause className="w-3.5 h-3.5 text-gold" />
-                <span>{language === 'bg' ? 'СИМУЛАЦИЯ: ВКЛ' : 'AUTO-PAVE: ON'}</span>
+                <Pause className="w-3 h-3 text-gold" />
+                <span>{language === 'bg' ? 'АВТОМАТИЧНО' : 'AUTO'}</span>
               </>
             ) : (
               <>
-                <Play className="w-3.5 h-3.5" />
+                <Play className="w-3 h-3" />
                 <span>{language === 'bg' ? 'ПАУЗА' : 'PAUSED'}</span>
               </>
             )}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setActivePhaseIndex(0);
-              setProgress(0);
-              setIsPlaying(true);
-            }}
-            className="p-1.5 rounded-lg border border-white/10 text-concrete hover:text-offwhite hover:bg-white/5 transition-all"
-            title="Restart cycle"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>
@@ -527,88 +508,28 @@ export function RoadConstructionHeroVisual({ onPhaseSelect }: RoadConstructionHe
         />
 
         {/* Ambient Corner Flare Overlays */}
-        <div className="absolute top-0 right-0 w-48 h-48 bg-gradient-radial from-gold/15 to-transparent pointer-events-none" />
-        <div className="absolute bottom-10 left-0 w-48 h-48 bg-gradient-radial from-cyan-500/10 to-transparent pointer-events-none" />
+        <div className="absolute top-0 right-0 w-48 h-48 bg-gradient-radial from-gold/10 to-transparent pointer-events-none" />
 
-        {/* Floating Real-Time HUD Overlay Badges */}
-        {/* Top-Left: Machinery Status */}
-        <div className="absolute top-4 left-4 z-10 pointer-events-none">
+        {/* Clean, Non-Intrusive Floating Telemetry Badge */}
+        <div className="absolute top-3 right-3 z-10 pointer-events-none">
           <motion.div
-            initial={{ opacity: 0, x: -10 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="px-3 py-2 bg-obsidian/85 border border-white/10 backdrop-blur-md rounded-lg shadow-xl font-mono space-y-0.5"
-          >
-            <div className="flex items-center gap-1.5 text-[9px] text-concrete uppercase tracking-wider">
-              <Truck className="w-3 h-3 text-gold" />
-              <span>{language === 'bg' ? 'АКТИВНА ТЕХНИКА' : 'ACTIVE MACHINERY'}</span>
-            </div>
-            <div className="text-xs font-bold text-offwhite">
-              {currentPhase.machinery}
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Top-Right: Asphalt Mat Temperature */}
-        <div className="absolute top-4 right-4 z-10 pointer-events-none">
-          <motion.div
-            key={currentPhase.temp}
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="px-3 py-2 bg-obsidian/85 border border-gold/30 backdrop-blur-md rounded-lg shadow-xl font-mono space-y-0.5"
-          >
-            <div className="flex items-center gap-1.5 text-[9px] text-gold uppercase tracking-wider">
-              <Flame className="w-3 h-3 text-gold animate-pulse" />
-              <span>{language === 'bg' ? 'ТЕМПЕРАТУРА НА СМЕСТА' : 'MAT TEMPERATURE'}</span>
-            </div>
-            <div className="text-xs font-bold text-gold">
-              {currentPhase.temp}
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Bottom-Left: Proctor Density Spec */}
-        <div className="absolute bottom-14 left-4 z-10 pointer-events-none">
-          <motion.div
-            key={currentPhase.density}
-            initial={{ opacity: 0, y: 10 }}
+            key={currentPhase.id}
+            initial={{ opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
-            className="px-3 py-1.5 bg-obsidian/85 border border-white/10 backdrop-blur-md rounded-lg shadow-xl font-mono flex items-center gap-2"
+            className="px-3 py-1.5 bg-obsidian/80 border border-white/10 backdrop-blur-md rounded-full shadow-lg font-mono text-[11px] text-concrete flex items-center gap-2"
           >
-            <Gauge className="w-3.5 h-3.5 text-emerald-400" />
-            <div>
-              <span className="text-[9px] text-concrete uppercase block">
-                {language === 'bg' ? 'ПЛЪТНОСТ ПРОКТОР' : 'COMPACTION SPEC'}
-              </span>
-              <span className="text-xs font-bold text-emerald-400">
-                {currentPhase.density}
-              </span>
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Bottom-Right: 3D GPS Laser Guidance */}
-        <div className="absolute bottom-14 right-4 z-10 pointer-events-none">
-          <motion.div
-            key={currentPhase.tolerance}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="px-3 py-1.5 bg-obsidian/85 border border-white/10 backdrop-blur-md rounded-lg shadow-xl font-mono flex items-center gap-2"
-          >
-            <Radio className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
-            <div>
-              <span className="text-[9px] text-concrete uppercase block">
-                {language === 'bg' ? '3D GPS ТОЛЕРАНС' : 'GRADE TOLERANCE'}
-              </span>
-              <span className="text-xs font-bold text-cyan-400">
-                {currentPhase.tolerance}
-              </span>
-            </div>
+            <span className="w-1.5 h-1.5 rounded-full bg-gold" />
+            <span className="text-offwhite font-bold">{currentPhase.density}</span>
+            <span className="text-white/20">•</span>
+            <span className="text-gold">{currentPhase.temp.split(' ')[0]}</span>
+            <span className="text-white/20">•</span>
+            <span className="text-cyan-400">{currentPhase.tolerance}</span>
           </motion.div>
         </div>
       </div>
 
       {/* Auto-cycle Progress Line */}
-      <div className="relative w-full h-1 bg-white/5">
+      <div className="relative w-full h-0.5 bg-white/5">
         <motion.div
           className="h-full bg-gradient-to-r from-gold via-amber-400 to-gold"
           style={{ width: `${progress}%` }}
@@ -616,8 +537,8 @@ export function RoadConstructionHeroVisual({ onPhaseSelect }: RoadConstructionHe
         />
       </div>
 
-      {/* Interactive 4-Phase Stepper Strip */}
-      <div className="p-4 sm:p-5 bg-charcoal/80 border-t border-white/10 space-y-4">
+      {/* Simplified 4-Phase Stepper Strip */}
+      <div className="p-4 sm:p-5 bg-charcoal/60 border-t border-white/10 space-y-3.5">
         {/* Step Buttons */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
           {PHASES.map((phase, idx) => {
@@ -627,27 +548,21 @@ export function RoadConstructionHeroVisual({ onPhaseSelect }: RoadConstructionHe
                 key={phase.id}
                 type="button"
                 onClick={() => handleSelectPhase(idx)}
-                className={`p-2.5 rounded-lg border text-left transition-all font-mono relative overflow-hidden group ${
+                className={`px-3 py-2.5 rounded-xl border text-left transition-all font-mono relative group ${
                   isSelected
-                    ? 'bg-gold/15 border-gold text-offwhite shadow-lg shadow-gold/10'
-                    : 'bg-obsidian/60 border-white/10 text-concrete hover:border-white/25 hover:text-offwhite'
+                    ? 'bg-gold/15 border-gold text-offwhite shadow-md shadow-gold/5'
+                    : 'bg-obsidian/50 border-white/10 text-concrete hover:border-white/20 hover:text-offwhite'
                 }`}
               >
-                {isSelected && (
-                  <motion.div
-                    layoutId="active-phase-indicator"
-                    className="absolute top-0 left-0 right-0 h-0.5 bg-gold"
-                  />
-                )}
-                <div className="flex items-center justify-between">
-                  <span className={`text-[10px] font-bold ${isSelected ? 'text-gold' : 'text-concrete'}`}>
+                <div className="flex items-center justify-between text-[11px]">
+                  <span className={`font-bold ${isSelected ? 'text-gold' : 'text-concrete'}`}>
                     0{idx + 1}
                   </span>
-                  <span className="text-[9px] uppercase px-1.5 py-0.5 rounded bg-white/5 text-concrete font-medium">
+                  <span className="text-[10px] text-concrete/80 font-mono">
                     {phase.depth}
                   </span>
                 </div>
-                <div className="text-xs font-bold uppercase truncate mt-1">
+                <div className="text-xs font-semibold uppercase truncate mt-1">
                   {language === 'bg' ? phase.layerBg : phase.layerEn}
                 </div>
               </button>
@@ -659,39 +574,30 @@ export function RoadConstructionHeroVisual({ onPhaseSelect }: RoadConstructionHe
         <AnimatePresence mode="wait">
           <motion.div
             key={currentPhase.id}
-            initial={{ opacity: 0, y: 6 }}
+            initial={{ opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.25 }}
-            className="p-3.5 rounded-xl bg-obsidian/70 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.2 }}
+            className="p-3.5 rounded-xl bg-obsidian/60 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
           >
-            <div className="space-y-1 max-w-xl">
+            <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <span className="font-mono text-gold text-xs font-bold uppercase">
                   {language === 'bg' ? currentPhase.nameBg : currentPhase.nameEn}
                 </span>
-                <span className="w-1.5 h-1.5 rounded-full bg-gold/50" />
+                <span className="text-concrete/40">•</span>
                 <span className="font-mono text-concrete text-[11px]">
-                  {currentPhase.depth}
+                  {currentPhase.machinery}
                 </span>
               </div>
-              <p className="text-concrete/90 leading-relaxed font-sans text-xs">
+              <p className="text-concrete/90 leading-relaxed font-sans text-xs max-w-2xl">
                 {language === 'bg' ? currentPhase.descriptionBg : currentPhase.descriptionEn}
               </p>
             </div>
 
-            <div className="flex items-center gap-2 flex-shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-white/10">
-              <div className="text-right font-mono text-[11px]">
-                <span className="text-concrete block text-[9px] uppercase">
-                  {language === 'bg' ? 'СТАНДАРТ' : 'SPECIFICATION'}
-                </span>
-                <span className="text-offwhite font-bold block">
-                  БДС EN 13108
-                </span>
-              </div>
-              <div className="w-7 h-7 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center text-gold">
-                <CheckCircle2 className="w-4 h-4 text-gold" />
-              </div>
+            <div className="flex items-center gap-1.5 flex-shrink-0 text-concrete font-mono text-[11px]">
+              <CheckCircle2 className="w-3.5 h-3.5 text-gold" />
+              <span>БДС EN 13108</span>
             </div>
           </motion.div>
         </AnimatePresence>

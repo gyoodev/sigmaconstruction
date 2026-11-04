@@ -32,14 +32,14 @@ export function BentoStatsSection({ stats }: BentoStatsSectionProps = {}) {
   const stat4Suffix = stats?.[2]?.suffix ?? '';
 
   return (
-    <section className="relative w-full py-32 bg-obsidian text-offwhite border-t border-white/5 overflow-hidden">
+    <section className="relative w-full py-24 sm:py-32 bg-obsidian text-offwhite border-t border-white/5 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-10 relative z-10">
         {/* Header */}
-        <div className="max-w-3xl mb-20 space-y-4">
+        <div className="max-w-3xl mb-16 space-y-4">
           <span className="font-mono text-xs text-gold uppercase tracking-widest block">
-            05 / {t.stats.badge}
+            {t.stats.badge}
           </span>
-          <h2 className="font-sans text-4xl sm:text-6xl font-black uppercase tracking-tight text-offwhite">
+          <h2 className="font-sans text-3xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-offwhite">
             {t.stats.heading}
           </h2>
           <p className="font-sans text-base sm:text-lg text-concrete font-light leading-relaxed">
@@ -55,7 +55,7 @@ export function BentoStatsSection({ stats }: BentoStatsSectionProps = {}) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="md:col-span-4 p-8 bg-charcoal border border-white/10 flex flex-col justify-between group hover:border-gold/50 transition-colors"
+            className="md:col-span-4 p-8 rounded-2xl bg-charcoal/60 border border-white/10 flex flex-col justify-between group hover:border-gold/40 transition-all duration-300"
           >
             <div className="flex items-center justify-between text-concrete">
               <span className="font-mono text-xs uppercase">{t.stats.card1Badge}</span>
@@ -80,7 +80,7 @@ export function BentoStatsSection({ stats }: BentoStatsSectionProps = {}) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="md:col-span-4 p-8 bg-charcoal border border-white/10 flex flex-col justify-between group hover:border-gold/50 transition-colors"
+            className="md:col-span-4 p-8 rounded-2xl bg-charcoal/60 border border-white/10 flex flex-col justify-between group hover:border-gold/40 transition-all duration-300"
           >
             <div className="flex items-center justify-between text-concrete">
               <span className="font-mono text-xs uppercase">{t.stats.card2Badge}</span>
@@ -105,7 +105,7 @@ export function BentoStatsSection({ stats }: BentoStatsSectionProps = {}) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="md:col-span-4 p-8 bg-charcoal border border-white/10 flex flex-col justify-between group hover:border-gold/50 transition-colors"
+            className="md:col-span-4 p-8 rounded-2xl bg-charcoal/60 border border-white/10 flex flex-col justify-between group hover:border-gold/40 transition-all duration-300"
           >
             <div className="flex items-center justify-between text-concrete">
               <span className="font-mono text-xs uppercase">{t.stats.card3Badge}</span>
@@ -130,7 +130,7 @@ export function BentoStatsSection({ stats }: BentoStatsSectionProps = {}) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="md:col-span-12 p-8 sm:p-12 bg-charcoal border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-8 group hover:border-gold/50 transition-colors"
+            className="md:col-span-12 p-8 sm:p-12 rounded-2xl bg-charcoal/60 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-8 group hover:border-gold/40 transition-all duration-300"
           >
             <div className="space-y-3 max-w-2xl">
               <div className="flex items-center gap-2 text-gold font-mono text-xs uppercase">

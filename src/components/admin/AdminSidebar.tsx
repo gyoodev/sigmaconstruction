@@ -66,7 +66,7 @@ export function AdminSidebar({
         { label: t.admin?.nav?.homepageCms || 'Homepage CMS', href: '/admin/content/homepage', icon: FileText },
         { label: t.admin?.nav?.aboutTimeline || 'About & Timeline', href: '/admin/content/about', icon: Compass },
         { label: t.admin?.nav?.processSteps || 'Process Steps', href: '/admin/content/process', icon: Layers },
-        { label: t.admin?.nav?.technologyBim || 'Technology / BIM', href: '/admin/content/technology', icon: Cpu },
+        { label: t.admin?.nav?.technologyBim || (language === 'bg' ? 'Технологии & Иновации' : 'Technology & Innovations'), href: '/admin/content/technology', icon: Cpu },
       ],
     },
     {

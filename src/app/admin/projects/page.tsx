@@ -163,11 +163,14 @@ export default function AdminProjectsPage() {
             className="w-full bg-obsidian border border-white/10 p-2.5 font-mono text-xs text-offwhite focus:border-gold focus:outline-none"
           >
             <option value="ALL">{t.admin?.projects?.categoryFilterAll || 'ALL CATEGORIES'}</option>
-            <option value="Residential">{language === 'bg' ? 'Жилищни' : 'Residential'}</option>
-            <option value="Commercial">{language === 'bg' ? 'Търговски' : 'Commercial'}</option>
-            <option value="Industrial">{language === 'bg' ? 'Индустриални' : 'Industrial'}</option>
-            <option value="Renovation">{language === 'bg' ? 'Реконструкция' : 'Renovation'}</option>
+            <option value="Road">{language === 'bg' ? 'Пътно Строителство' : 'Road Construction'}</option>
+            <option value="Excavation">{language === 'bg' ? 'Изкопни Дейности' : 'Excavation & Earthmoving'}</option>
+            <option value="Asphalt">{language === 'bg' ? 'Асфалтиране & Настилки' : 'Asphalt & Paving'}</option>
             <option value="Infrastructure">{language === 'bg' ? 'Инфраструктура' : 'Infrastructure'}</option>
+            <option value="Industrial">{language === 'bg' ? 'Индустриални Терени' : 'Industrial Sites'}</option>
+            <option value="Commercial">{language === 'bg' ? 'Търговски Площи' : 'Commercial'}</option>
+            <option value="Renovation">{language === 'bg' ? 'Рехабилитация' : 'Rehabilitation'}</option>
+            <option value="Residential">{language === 'bg' ? 'Жилищни Терени' : 'Residential'}</option>
           </select>
         </div>
 

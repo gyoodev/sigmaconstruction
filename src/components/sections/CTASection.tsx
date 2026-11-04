@@ -20,7 +20,7 @@ export function CTASection({ content }: CTASectionProps) {
   const secondaryText = t.cta.secondaryBtn;
 
   return (
-    <section className="relative w-full py-32 bg-obsidian text-offwhite border-t border-white/5 overflow-hidden">
+    <section className="relative w-full py-24 sm:py-32 bg-obsidian text-offwhite border-t border-white/5 overflow-hidden">
       {/* Background Architectural Blueprint grid */}
       <div className="absolute inset-0 bg-grid-architectural opacity-30 pointer-events-none" />
 
@@ -28,11 +28,12 @@ export function CTASection({ content }: CTASectionProps) {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-gold/10 blur-[120px] pointer-events-none" />
 
       <div className="max-w-5xl mx-auto px-6 sm:px-10 relative z-10 text-center space-y-8">
-        <span className="font-mono text-xs text-gold uppercase tracking-widest inline-block px-3 py-1 bg-charcoal border border-white/10">
-          07 / {t.cta.badge}
+        <span className="font-mono text-xs text-gold uppercase tracking-wider inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-charcoal/80 border border-white/10">
+          <span className="w-1.5 h-1.5 rounded-full bg-gold" />
+          <span>{t.cta.badge}</span>
         </span>
 
-        <h2 className="font-sans text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-tight text-offwhite leading-[0.95]">
+        <h2 className="font-sans text-3xl sm:text-5xl lg:text-7xl font-black uppercase tracking-tight text-offwhite leading-[0.98]">
           {headline}
         </h2>
 
@@ -42,7 +43,7 @@ export function CTASection({ content }: CTASectionProps) {
 
         <div className="pt-6 flex flex-wrap items-center justify-center gap-4">
           <Link href={content?.primaryButtonLink || '/contact'}>
-            <MagneticButton className="px-10 py-5 bg-gold hover:bg-gold-light text-obsidian font-mono text-xs font-bold uppercase tracking-widest shadow-xl shadow-gold/10">
+            <MagneticButton className="px-9 py-4 bg-gold hover:bg-gold-light text-obsidian font-mono text-xs font-bold uppercase tracking-widest shadow-xl shadow-gold/10 rounded-lg">
               <span className="flex items-center gap-2">
                 {primaryText}
                 <ArrowRight className="w-4 h-4" />
@@ -51,7 +52,7 @@ export function CTASection({ content }: CTASectionProps) {
           </Link>
 
           <Link href={content?.secondaryButtonLink || '/contact'}>
-            <MagneticButton className="px-8 py-5 bg-charcoal hover:bg-white/10 text-offwhite font-mono text-xs uppercase tracking-widest border border-white/10">
+            <MagneticButton className="px-8 py-4 bg-charcoal/80 hover:bg-white/10 text-offwhite font-mono text-xs uppercase tracking-widest border border-white/10 rounded-lg">
               <span>{secondaryText}</span>
             </MagneticButton>
           </Link>

@@ -47,10 +47,10 @@ export default function AdminTechContentPage() {
       <div className="flex items-center justify-between border-b border-white/10 pb-6">
         <div>
           <h1 className="font-sans text-2xl font-black uppercase tracking-tight text-offwhite">
-            TECHNOLOGY & BIM CMS
+            TECHNOLOGY & INNOVATION CMS
           </h1>
           <p className="font-mono text-xs text-concrete">
-            Manage BIM 3D metrics, structural analysis highlights, and digital twin parameters.
+            Manage 3D GPS machine control, thermal mat profiling, and dynamic compaction lab testing.
           </p>
         </div>
 

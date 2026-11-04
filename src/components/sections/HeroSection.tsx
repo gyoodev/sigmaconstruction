@@ -115,17 +115,17 @@ export function HeroSection({ content }: HeroSectionProps) {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="flex flex-wrap items-center gap-4 pt-2"
+              className="flex flex-wrap items-center gap-3.5 pt-2"
             >
               <Link href="/contact">
-                <MagneticButton className="px-8 py-4 bg-gold hover:bg-gold-light text-obsidian font-mono text-xs font-bold uppercase tracking-widest transition-all duration-300 shadow-xl shadow-gold/20 flex items-center gap-2.5 group rounded-none">
+                <MagneticButton className="px-7 py-3.5 bg-gold hover:bg-gold-light text-obsidian font-mono text-xs font-bold uppercase tracking-widest transition-all duration-300 shadow-xl shadow-gold/20 flex items-center gap-2.5 group rounded-lg">
                   <span>{primaryCta}</span>
                   <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </MagneticButton>
               </Link>
 
               <Link href="/projects">
-                <MagneticButton className="px-7 py-4 bg-charcoal/80 hover:bg-white/10 text-offwhite font-mono text-xs uppercase tracking-widest border border-white/15 backdrop-blur-md transition-all duration-300 rounded-none">
+                <MagneticButton className="px-6 py-3.5 bg-charcoal/80 hover:bg-white/10 text-offwhite font-mono text-xs uppercase tracking-widest border border-white/15 backdrop-blur-md transition-all duration-300 rounded-lg">
                   <span>{secondaryCta}</span>
                 </MagneticButton>
               </Link>
@@ -133,7 +133,7 @@ export function HeroSection({ content }: HeroSectionProps) {
               {/* Direct Quick Hotline Link */}
               <a
                 href="tel:+359888123456"
-                className="inline-flex items-center gap-2 px-4 py-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-none font-mono text-xs text-concrete hover:text-gold transition-colors group"
+                className="inline-flex items-center gap-2 px-4 py-3.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg font-mono text-xs text-concrete hover:text-gold transition-colors group"
                 title={language === 'bg' ? 'Директна връзка с дежурен диспечер' : 'Direct Dispatch Hotline'}
               >
                 <PhoneCall className="w-3.5 h-3.5 text-gold transition-transform group-hover:scale-110" />
@@ -152,7 +152,7 @@ export function HeroSection({ content }: HeroSectionProps) {
                 <div key={`metric-${idx}`} className="space-y-1">
                   <div className="flex items-center gap-1.5">
                     {item.icon}
-                    <span className="text-[9px] text-concrete tracking-wider block uppercase truncate">
+                    <span className="text-[10px] text-concrete tracking-wider block uppercase truncate">
                       {item.label}
                     </span>
                   </div>

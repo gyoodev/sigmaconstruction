@@ -88,10 +88,10 @@ export function ProjectForm({ initialProject, isEdit = false }: ProjectFormProps
           teamSize: '30 SPECIALISTS',
           description: '',
           shortDescription: '',
-          mainImage: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=2075&auto=format&fit=crop',
+          mainImage: 'https://images.unsplash.com/photo-1616401784845-180882ba9ba8?q=80&w=2070&auto=format&fit=crop',
           gallery: [],
-          technologies: ['3D BIM Modeling', 'Post-Tensioned Slabs'],
-          materials: ['Architectural Concrete', 'Saint-Gobain Glass'],
+          technologies: ['3D GPS Автоматизиран Контрол (Trimble)', 'Непрекъснат Контрол на Уплътняването', 'Полимер-Модифициран Битум'],
+          materials: ['Сплитмастик SMA 11', 'Плътен Асфалтобетон AC 22', 'Фракциониран Трошен Камък 0-63 мм'],
           featured: false,
           order: 1,
         },
@@ -281,14 +281,14 @@ export function ProjectForm({ initialProject, isEdit = false }: ProjectFormProps
                   {...register('category')}
                   className="w-full bg-obsidian border border-white/10 p-3 font-mono text-xs text-offwhite focus:border-gold focus:outline-none"
                 >
-                  <option value="Road">Road Construction</option>
-                  <option value="Excavation">Excavation & Earthmoving</option>
-                  <option value="Asphalt">Asphalting & Pavement</option>
-                  <option value="Infrastructure">Infrastructure</option>
-                  <option value="Residential">Residential</option>
-                  <option value="Commercial">Commercial</option>
-                  <option value="Industrial">Industrial</option>
-                  <option value="Renovation">Renovation</option>
+                  <option value="Road">Road Construction (Пътно Строителство)</option>
+                  <option value="Excavation">Excavation & Earthmoving (Изкопни Дейности)</option>
+                  <option value="Asphalt">Asphalting & Pavement (Асфалтиране & Настилки)</option>
+                  <option value="Infrastructure">Infrastructure (Инфраструктура)</option>
+                  <option value="Industrial">Industrial Sites (Индустриални Терени)</option>
+                  <option value="Commercial">Commercial Logistics (Търговски Площи)</option>
+                  <option value="Renovation">Rehabilitation (Рехабилитация)</option>
+                  <option value="Residential">Residential Infrastructure (Жилищна Инфраструктура)</option>
                 </select>
               </div>
 
@@ -457,7 +457,7 @@ export function ProjectForm({ initialProject, isEdit = false }: ProjectFormProps
                       addMaterial();
                     }
                   }}
-                  placeholder="e.g. Fair-Faced Exposed Concrete (C35/45)"
+                  placeholder="e.g. Сплитмастик SMA 11 / Фракция 0-63 мм"
                   className="flex-1 bg-obsidian border border-white/10 p-2.5 font-sans text-xs text-offwhite focus:border-gold focus:outline-none"
                 />
                 <button
@@ -507,7 +507,7 @@ export function ProjectForm({ initialProject, isEdit = false }: ProjectFormProps
                   type="text"
                   value={galleryCaptionInput}
                   onChange={(e) => setGalleryCaptionInput(e.target.value)}
-                  placeholder="Caption (e.g. Cantilever Terrace)"
+                  placeholder="Caption (e.g. Асфалтополагане на износващ пласт)"
                   className="flex-1 bg-obsidian border border-white/10 p-2.5 font-sans text-xs text-offwhite focus:border-gold focus:outline-none"
                 />
                 <button
@@ -575,29 +575,29 @@ export function ProjectForm({ initialProject, isEdit = false }: ProjectFormProps
 
             <div>
               <label className="block font-mono text-[11px] uppercase tracking-wider text-concrete mb-1">
-                ARCHITECT
+                ROAD DESIGNER / ПРОЕКТАНТ НА ПЪТНАТА ЧАСТ
               </label>
               <input
                 {...register('architect')}
-                placeholder="Atelier Architecture"
+                placeholder="ИнфраПроект Консулт ООД"
                 className="w-full bg-obsidian border border-white/10 p-2.5 font-sans text-xs text-offwhite focus:border-gold focus:outline-none"
               />
             </div>
 
             <div>
               <label className="block font-mono text-[11px] uppercase tracking-wider text-concrete mb-1">
-                LEAD STRUCTURAL ENGINEER
+                LEAD HIGHWAY ENGINEER / ГЛАВЕН ИНЖЕНЕР
               </label>
               <input
                 {...register('engineer')}
-                placeholder="Dr. Eng. Todorov"
+                placeholder="инж. Димитър Василев"
                 className="w-full bg-obsidian border border-white/10 p-2.5 font-sans text-xs text-offwhite focus:border-gold focus:outline-none"
               />
             </div>
 
             <div>
               <label className="block font-mono text-[11px] uppercase tracking-wider text-concrete mb-1">
-                CONSTRUCTION MANAGER
+                SITE SUPERVISOR / ТЕХНИЧЕСКИ РЪКОВОДИТЕЛ
               </label>
               <input
                 {...register('constructionManager')}

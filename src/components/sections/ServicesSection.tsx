@@ -49,15 +49,15 @@ export function ServicesSection({ services }: ServicesSectionProps) {
   const activeService = services.find((s) => s.id === activeServiceId) || services[0];
 
   return (
-    <section className="relative w-full py-32 bg-obsidian text-offwhite border-t border-white/5 overflow-hidden">
+    <section className="relative w-full py-24 sm:py-32 bg-obsidian text-offwhite border-t border-white/5 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-10 relative z-10">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-20 border-b border-white/10 pb-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 border-b border-white/10 pb-8">
           <div className="space-y-3">
             <span className="font-mono text-xs text-gold uppercase tracking-widest block">
-              03 / {t.services.badge}
+              {t.services.badge}
             </span>
-            <h2 className="font-sans text-4xl sm:text-6xl font-black uppercase tracking-tight text-offwhite">
+            <h2 className="font-sans text-3xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-offwhite">
               {t.services.heading}
             </h2>
           </div>
@@ -125,10 +125,10 @@ export function ServicesSection({ services }: ServicesSectionProps) {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.98 }}
                   transition={{ duration: 0.4 }}
-                  className="bg-charcoal border border-white/10 overflow-hidden shadow-2xl space-y-6 p-6 sm:p-8"
+                  className="rounded-2xl bg-charcoal/60 border border-white/10 overflow-hidden shadow-2xl space-y-6 p-6 sm:p-8"
                 >
                   {/* Service Image Frame */}
-                  <div className="relative aspect-[16/10] w-full overflow-hidden border border-white/5">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/5">
                     <Image
                       src={activeService.image}
                       alt={activeService.name}
@@ -136,7 +136,7 @@ export function ServicesSection({ services }: ServicesSectionProps) {
                       className="object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent" />
-                    <div className="absolute bottom-4 left-4 font-mono text-xs bg-obsidian/80 backdrop-blur-md px-3 py-1 text-gold border border-white/10">
+                    <div className="absolute bottom-4 left-4 font-mono text-xs bg-obsidian/80 backdrop-blur-md px-3 py-1 rounded-full text-gold border border-white/10">
                       {activeService.number} / {activeService.name}
                     </div>
                   </div>
@@ -152,7 +152,7 @@ export function ServicesSection({ services }: ServicesSectionProps) {
                       {activeService.features.map((feat, idx) => (
                         <div
                           key={idx}
-                          className="flex items-center gap-2 font-mono text-xs text-concrete bg-obsidian/60 p-3 border border-white/5"
+                          className="flex items-center gap-2 font-mono text-xs text-concrete bg-obsidian/60 p-3 rounded-lg border border-white/5"
                         >
                           <span className="w-1.5 h-1.5 rounded-full bg-gold flex-shrink-0" />
                           <span className="text-offwhite">{feat}</span>
@@ -167,33 +167,33 @@ export function ServicesSection({ services }: ServicesSectionProps) {
         </div>
 
         {/* Bottom Capabilities Banner */}
-        <div className="mt-24 grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-white/10 pt-12">
-          <div className="p-6 bg-charcoal/60 border border-white/10 space-y-3">
+        <div className="mt-20 grid grid-cols-1 md:grid-cols-3 gap-6 border-t border-white/10 pt-12">
+          <div className="p-6 rounded-2xl bg-charcoal/50 border border-white/10 space-y-3">
             <ShieldCheck className="w-6 h-6 text-gold" />
             <h4 className="font-sans text-base font-bold uppercase text-offwhite">
               {t.services.zeroDefectTitle}
             </h4>
-            <p className="font-sans text-xs text-concrete leading-relaxed">
+            <p className="font-sans text-xs text-concrete leading-relaxed font-light">
               {t.services.zeroDefectDesc}
             </p>
           </div>
 
-          <div className="p-6 bg-charcoal/60 border border-white/10 space-y-3">
+          <div className="p-6 rounded-2xl bg-charcoal/50 border border-white/10 space-y-3">
             <Award className="w-6 h-6 text-gold" />
             <h4 className="font-sans text-base font-bold uppercase text-offwhite">
               {t.services.directCraftTitle}
             </h4>
-            <p className="font-sans text-xs text-concrete leading-relaxed">
+            <p className="font-sans text-xs text-concrete leading-relaxed font-light">
               {t.services.directCraftDesc}
             </p>
           </div>
 
-          <div className="p-6 bg-charcoal/60 border border-white/10 space-y-3">
+          <div className="p-6 rounded-2xl bg-charcoal/50 border border-white/10 space-y-3">
             <Sparkles className="w-6 h-6 text-gold" />
             <h4 className="font-sans text-base font-bold uppercase text-offwhite">
               {t.services.warrantyTitle}
             </h4>
-            <p className="font-sans text-xs text-concrete leading-relaxed">
+            <p className="font-sans text-xs text-concrete leading-relaxed font-light">
               {t.services.warrantyDesc}
             </p>
           </div>

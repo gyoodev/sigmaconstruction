@@ -53,12 +53,12 @@ import { useLanguage } from '@/context/LanguageContext';
 import { useAuth } from '@/context/AuthContext';
 
 const INQUIRY_CHART_DATA = [
-  { month: 'Mar', inquiries: 4, commercial: 2, residential: 2 },
-  { month: 'Apr', inquiries: 6, commercial: 4, residential: 2 },
-  { month: 'May', inquiries: 9, commercial: 6, residential: 3 },
-  { month: 'Jun', inquiries: 8, commercial: 5, residential: 3 },
-  { month: 'Jul', inquiries: 13, commercial: 8, residential: 5 },
-  { month: 'Aug', inquiries: 17, commercial: 11, residential: 6 },
+  { month: 'Mar', inquiries: 4, road: 2, excavation: 2 },
+  { month: 'Apr', inquiries: 6, road: 4, excavation: 2 },
+  { month: 'May', inquiries: 9, road: 5, asphalt: 3, excavation: 1 },
+  { month: 'Jun', inquiries: 8, road: 4, asphalt: 3, excavation: 1 },
+  { month: 'Jul', inquiries: 13, road: 6, asphalt: 4, excavation: 3 },
+  { month: 'Aug', inquiries: 17, road: 8, asphalt: 5, excavation: 4 },
 ];
 
 const PIE_COLORS = ['#C8A96B', '#3B82F6', '#10B981', '#F59E0B', '#8B5CF6', '#EC4899'];
@@ -232,7 +232,7 @@ export default function AdminDashboardPage() {
           value={totalServices}
           subtitle={language === 'bg' ? 'Строителни услуги' : 'Engineering capabilities'}
           icon={HardHat}
-          trend={language === 'bg' ? 'LOD 400 Стандарт' : 'LOD 400 Standards'}
+          trend={language === 'bg' ? 'БДС EN 13108 Стандарт' : 'EN 13108 Standards'}
           trendPositive={true}
         />
         <MetricsCard
