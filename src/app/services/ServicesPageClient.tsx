@@ -89,9 +89,6 @@ export function ServicesPageClient({ services, processStages }: ServicesPageClie
         </div>
       </div>
 
-      {/* 5-Stage Process */}
-      <ProcessSection stages={processStages} />
-
       {/* Bottom CTA */}
       <CTASection content={INITIAL_CTA_CONTENT} />
     </div>

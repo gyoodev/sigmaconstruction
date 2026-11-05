@@ -204,6 +204,10 @@ export async function getServices(): Promise<Service[]> {
       const items = snapshot.docs
         .map((d) => ({ id: d.id, ...d.data() } as Service))
         .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+      const hasVik = items.some((s) => s.slug === 'water-sewage-infrastructure' || s.name.includes('ВиК'));
+      if (!hasVik) {
+        return localServices;
+      }
       localServices = items;
       return items;
     }
@@ -223,6 +227,10 @@ export async function getPublishedServices(): Promise<Service[]> {
         .map((d) => ({ id: d.id, ...d.data() } as Service))
         .filter((s) => s.published !== false)
         .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+      const hasVik = items.some((s) => s.slug === 'water-sewage-infrastructure' || s.name.includes('ВиК'));
+      if (!hasVik) {
+        return localServices.filter((s) => s.published !== false);
+      }
       localServices = items;
       return items;
     }

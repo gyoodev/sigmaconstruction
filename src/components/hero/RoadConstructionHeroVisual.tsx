@@ -43,62 +43,62 @@ interface ConstructionPhase {
 const PHASES: ConstructionPhase[] = [
   {
     id: 'subgrade',
-    nameBg: '01 / МАСОВ ИЗКОП & ЗЕМНО ЛЕГЛО',
-    nameEn: '01 / SUBGRADE & EARTH CUT',
-    layerBg: 'Земна основа & Дренаж',
-    layerEn: 'Compacted Subgrade & Drainage',
-    depth: '50 — 120 cm',
-    temp: '18°C (Околна)',
-    density: '98.2% Proctor',
+    nameBg: '01 / ВиК МРЕЖИ, ПОДЗЕМНА ИНФРАСТРУКТУРА & ЛЕГЛО',
+    nameEn: '01 / W&S PIPELINES, UNDERGROUND & SUBGRADE',
+    layerBg: 'ВиК & Земна основа',
+    layerEn: 'W&S & Subgrade',
+    depth: '80 — 180 cm',
+    temp: '10+ bar проба',
+    density: '98.5% Proctor',
     tolerance: '± 5.0 mm',
-    machinery: 'CAT 336 36t Багер & Дъмпери',
-    descriptionBg: 'Отнемане на хумусен пласт, масов изкоп на скално-глинести маси, профилиране на откоси и полагане на дренажен геотекстил.',
-    descriptionEn: 'Bulk earthmoving, heavy excavation, slope trimming, subgrade stabilization, and installation of non-woven geotextile grids.',
-    color: '#8D6E63',
+    machinery: 'CAT Багер & Заваряване на ПЕВП Водопровод',
+    descriptionBg: 'Траншейни изкопи, полагане на общински и частни водопроводи (ПЕВП / HDPE), канализационни колектори, ревизионни шахти и уплътняване на земното легло.',
+    descriptionEn: 'Trench excavation, municipal and private HDPE water mains, sewage collectors, inspection manholes, and subgrade compaction.',
+    color: '#0EA5E9',
   },
   {
     id: 'subbase',
     nameBg: '02 / ТРОШЕНОКАМЕННА ОСНОВА 0-63',
     nameEn: '02 / AGGREGATE SUB-BASE 0-63',
-    layerBg: 'Несвързан минерален пласт',
-    layerEn: 'Crushed Stone Aggregate (0-63mm)',
+    layerBg: 'Основа 0-63 мм',
+    layerEn: 'Sub-base 0-63mm',
     depth: '25 — 35 cm',
     temp: '22°C (Околна)',
     density: '99.5% Proctor',
     tolerance: '± 3.0 mm',
     machinery: 'CAT 140M Грейдер 3D GPS',
-    descriptionBg: 'Разстилане на фракциониран трошен камък 0-63 мм с автоматизирано 3D лазерно нивелиране и тежко виброуплътняване.',
-    descriptionEn: 'Spreading and grading 0-63mm crushed stone with Trimble 3D laser-guided motor graders and heavy vibratory rollers.',
+    descriptionBg: 'Обратен насип над подземните ВиК комуникации и разстилане на фракциониран трошен камък 0-63 мм с 3D лазерно нивелиране.',
+    descriptionEn: 'Backfilling over underground utilities and spreading 0-63mm crushed stone with Trimble 3D laser-guided motor graders.',
     color: '#B0BEC5',
   },
   {
     id: 'binder',
     nameBg: '03 / БИТУМИЗИРАН БИНДЕР & БОРДЮРИ',
     nameEn: '03 / BITUMINOUS BINDER & CURBS',
-    layerBg: 'Асфалтобетон за долен пласт (AC 22)',
-    layerEn: 'Dense Bitumen Binder Course (AC 22)',
+    layerBg: 'Биндер AC 22',
+    layerEn: 'Binder AC 22',
     depth: '6 — 8 cm',
     temp: '155°C (Гореща смес)',
     density: '99.7% Proctor',
     tolerance: '± 2.0 mm',
     machinery: 'Vögele Super 2100 & Hamm HD+',
-    descriptionBg: 'Полагане на свързващ асфалтов пласт с висока носимоспособност, монтаж на пътни бордюри и монолитни отводнителни улеи.',
-    descriptionEn: 'Hot-mix asphalt binder placement resisting shear stresses, mechanical curb laying, and reinforced drainage channels.',
+    descriptionBg: 'Полагане на свързващ асфалтов пласт с висока носимоспособност, нивелиране на чугунени капаци за ВиК шахти и монтаж на бордюри.',
+    descriptionEn: 'Hot-mix asphalt binder placement, leveling ductile iron manhole covers, and mechanical curb installation.',
     color: '#546E7A',
   },
   {
     id: 'wearing',
     nameBg: '04 / ИЗНОСВАЩ АСФАЛТ & МАРКИРОВКА',
     nameEn: '04 / WEARING COURSE & MARKINGS',
-    layerBg: 'Сплитмастик SMA 11 (PmB)',
-    layerEn: 'Stone Mastic Asphalt SMA 11 (PmB)',
+    layerBg: 'Асфалт SMA 11',
+    layerEn: 'Asphalt SMA 11',
     depth: '4 cm плътен пласт',
     temp: '162°C (Оптимална)',
     density: '99.9% Proctor',
     tolerance: '± 1.0 mm',
     machinery: 'Hamm Тандем Валяк & Маркировъчна машина',
-    descriptionBg: 'Полагане на плътен сплитмастик с полимер-модифициран битум за максимално сцепление, нисък шум и термопластична маркировка с перли.',
-    descriptionEn: 'High-friction polymer-modified stone mastic asphalt SMA 11 with micro-grooving, acoustic damping, and retroreflective thermoplastic stripes.',
+    descriptionBg: 'Полагане на плътен сплитмастик SMA 11 за максимално сцепление и дълготрайност над изградената подземна и пътна инфраструктура.',
+    descriptionEn: 'High-friction polymer-modified stone mastic asphalt SMA 11 with retroreflective thermoplastic road markings.',
     color: '#D4AF37',
   },
 ];
@@ -371,48 +371,298 @@ export function RoadConstructionHeroVisual({ onPhaseSelect }: RoadConstructionHe
       };
 
       // ========================================================================
-      // LAYER 01: SUBGRADE & GEOTEXTILE DRAINAGE (Active in 0, Complete in 1,2,3)
+      // LAYER 01: ВиК UNDERGROUND INFRASTRUCTURE & SUBGRADE (Active in 0, Complete in 1,2,3)
       // ========================================================================
-      const tLayer1 = activePhaseIndex === 0 ? Math.min(1, 0.12 + rawPhaseP * 0.88) : 1;
+      const tLayer1 = activePhaseIndex === 0 ? Math.min(1, 0.14 + rawPhaseP * 0.86) : 1;
       const subgradeGrad = ctx.createLinearGradient(0, horizonY, 0, slabTopY);
       subgradeGrad.addColorStop(0, '#4E3829');
       subgradeGrad.addColorStop(1, '#38271C');
       fillRoadSegment(0, tLayer1, subgradeGrad, 8);
 
-      // Geotextile stabilization mesh & side drainage pipes on Layer 01
+      // ------------------------------------------------------------------------
+      // SIDE UNDERGROUND ВиК TRENCH CORRIDORS (Left: Water Main, Right: Sewer Collector)
+      // Always visible alongside the road + prominent during Step 01
+      // ------------------------------------------------------------------------
+      const sidePipeAlpha = activePhaseIndex === 0 ? 0.95 : 0.65;
+
+      // Left Side Excavated Utility Trench (Водопровод ПЕВП Ø315)
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(getLeftX(0.02) - 8, getY(0.02));
+      ctx.lineTo(getLeftX(0.02) - 2, getY(0.02));
+      ctx.lineTo(getLeftX(tLayer1) - 5, getY(tLayer1));
+      ctx.lineTo(getLeftX(tLayer1) - 22, getY(tLayer1));
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(8, 22, 34, 0.82)';
+      ctx.fill();
+
+      // Right Side Excavated Utility Trench (Канализация SN8 Ø400)
+      ctx.beginPath();
+      ctx.moveTo(getRightX(0.02) + 2, getY(0.02));
+      ctx.lineTo(getRightX(0.02) + 8, getY(0.02));
+      ctx.lineTo(getRightX(tLayer1) + 22, getY(tLayer1));
+      ctx.lineTo(getRightX(tLayer1) + 5, getY(tLayer1));
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(28, 18, 10, 0.82)';
+      ctx.fill();
+
+      // Left Main Pressurized Water Pipeline (ПЕВП / HDPE Ø315 - Glowing Cyan)
+      const leftPipeStartX = getLeftX(0.02) - 5;
+      const leftPipeStartY = getY(0.02);
+      const leftPipeEndX = getLeftX(tLayer1) - 13 * tLayer1;
+      const leftPipeEndY = getY(tLayer1);
+
+      ctx.beginPath();
+      ctx.moveTo(leftPipeStartX, leftPipeStartY);
+      ctx.lineTo(leftPipeEndX, leftPipeEndY);
+      ctx.strokeStyle = `rgba(14, 165, 233, ${sidePipeAlpha})`;
+      ctx.lineWidth = 4;
+      ctx.shadowColor = '#00F0FF';
+      ctx.shadowBlur = activePhaseIndex === 0 ? 12 : 6;
+      ctx.stroke();
+
+      // Right Gravity Sewage Collector (PP/PVC SN8 Ø400 - Glowing Amber)
+      const rightPipeStartX = getRightX(0.02) + 5;
+      const rightPipeStartY = getY(0.02);
+      const rightPipeEndX = getRightX(tLayer1) + 13 * tLayer1;
+      const rightPipeEndY = getY(tLayer1);
+
+      ctx.beginPath();
+      ctx.moveTo(rightPipeStartX, rightPipeStartY);
+      ctx.lineTo(rightPipeEndX, rightPipeEndY);
+      ctx.strokeStyle = `rgba(245, 158, 11, ${sidePipeAlpha})`;
+      ctx.lineWidth = 4.5;
+      ctx.shadowColor = '#F59E0B';
+      ctx.shadowBlur = activePhaseIndex === 0 ? 10 : 5;
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      // Animated Water & Sewage Flow Pulses + Lateral Branches along Side Trenches
+      const numNodes = 6;
+      for (let n = 1; n <= numNodes; n++) {
+        const nt = (n / (numNodes + 0.5)) * tLayer1;
+        if (nt < 0.08) continue;
+        const ny = getY(nt);
+        const lPipeX = getLeftX(nt) - 13 * nt;
+        const rPipeX = getRightX(nt) + 13 * nt;
+
+        // Lateral service branch connections (Сградни ВиК отклонения) going outward
+        const branchLen = 8 + nt * 18;
+        ctx.strokeStyle = `rgba(56, 189, 248, ${sidePipeAlpha * 0.75})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(lPipeX, ny);
+        ctx.lineTo(lPipeX - branchLen, ny);
+        ctx.stroke();
+
+        // Electrofusion weld ring / valve node on Left Water Pipe
+        ctx.fillStyle = '#E0F2FE';
+        ctx.beginPath();
+        ctx.arc(lPipeX, ny, 2 + nt * 2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Inspection Manhole (Ревизионна шахта) on Right Sewer Collector
+        ctx.fillStyle = '#1E232B';
+        ctx.strokeStyle = `rgba(245, 158, 11, ${sidePipeAlpha})`;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(rPipeX, ny, 3 + nt * 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // Animated Flowing Water Droplets / Pressure Pulses along Left & Right Side Pipes
+      const flowCount = 7;
+      for (let f = 0; f < flowCount; f++) {
+        const flowT = ((tick * 0.48 + f / flowCount) % 1) * tLayer1;
+        if (flowT < 0.04) continue;
+        const fy = getY(flowT);
+        const lx = getLeftX(flowT) - 13 * flowT;
+        const rx = getRightX(flowT) + 13 * flowT;
+
+        // Cyan pressurized water pulse (Left)
+        ctx.fillStyle = '#00F0FF';
+        ctx.shadowColor = '#00F0FF';
+        ctx.shadowBlur = 8;
+        ctx.beginPath();
+        ctx.arc(lx, fy, 2 + flowT * 1.8, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Amber collector flow pulse (Right)
+        ctx.fillStyle = '#FBBF24';
+        ctx.shadowColor = '#F59E0B';
+        ctx.shadowBlur = 6;
+        ctx.beginPath();
+        ctx.arc(rx, fy, 2 + flowT * 1.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // ------------------------------------------------------------------------
+      // UNDER-ROAD ВиК NETWORK (Directly inside Layer 01 before Layer 02 covers it)
+      // ------------------------------------------------------------------------
       if (activePhaseIndex === 0 || activePhaseIndex === 1) {
-        const meshRows = 12;
-        ctx.strokeStyle = 'rgba(212, 175, 55, 0.14)';
+        const underAlpha = activePhaseIndex === 0 ? 0.92 : 0.35;
+        ctx.save();
+
+        // Geotextile stabilization mesh on Layer 01
+        const meshRows = 10;
+        ctx.strokeStyle = `rgba(212, 175, 55, ${underAlpha * 0.18})`;
         ctx.lineWidth = 1;
         for (let r = 1; r <= meshRows; r++) {
           const rt = (r / meshRows) * tLayer1;
           const ry = getY(rt);
           ctx.beginPath();
-          ctx.moveTo(getLeftX(rt) - 4, ry);
-          ctx.lineTo(getRightX(rt) + 4, ry);
+          ctx.moveTo(getLeftX(rt), ry);
+          ctx.lineTo(getRightX(rt), ry);
           ctx.stroke();
         }
 
-        // Side HDPE Drainage Pipes (Cyan dashed lines on trench shoulders)
-        ctx.save();
-        ctx.setLineDash([6, 5]);
-        ctx.strokeStyle = 'rgba(0, 240, 255, 0.45)';
-        ctx.lineWidth = 2;
+        // Sub-road Municipal Water Trunk Line (Left-Center of Roadbed)
+        const getSubWaterX = (t: number) =>
+          getLeftX(t) + (getRightX(t) - getLeftX(t)) * 0.32;
+        // Sub-road Main Sewage Collector (Right-Center of Roadbed)
+        const getSubSewerX = (t: number) =>
+          getLeftX(t) + (getRightX(t) - getLeftX(t)) * 0.68;
+
+        // Trench bedding strips under roadbed pipes
+        ctx.strokeStyle = `rgba(14, 165, 233, ${underAlpha * 0.25})`;
+        ctx.lineWidth = 12;
         ctx.beginPath();
-        ctx.moveTo(getLeftX(0) - 5, getY(0));
-        ctx.lineTo(getLeftX(tLayer1) - 8, getY(tLayer1));
-        ctx.moveTo(getRightX(0) + 5, getY(0));
-        ctx.lineTo(getRightX(tLayer1) + 8, getY(tLayer1));
+        ctx.moveTo(getSubWaterX(0.02), getY(0.02));
+        ctx.lineTo(getSubWaterX(tLayer1), getY(tLayer1));
         ctx.stroke();
+
+        ctx.strokeStyle = `rgba(245, 158, 11, ${underAlpha * 0.22})`;
+        ctx.lineWidth = 14;
+        ctx.beginPath();
+        ctx.moveTo(getSubSewerX(0.02), getY(0.02));
+        ctx.lineTo(getSubSewerX(tLayer1), getY(tLayer1));
+        ctx.stroke();
+
+        // Main Under-Road HDPE Water Pipe (Cyan)
+        ctx.strokeStyle = `rgba(56, 189, 248, ${underAlpha})`;
+        ctx.lineWidth = 3.5;
+        ctx.shadowColor = '#00F0FF';
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        ctx.moveTo(getSubWaterX(0.02), getY(0.02));
+        ctx.lineTo(getSubWaterX(tLayer1), getY(tLayer1));
+        ctx.stroke();
+
+        // Main Under-Road Sewer Collector Pipe (Amber)
+        ctx.strokeStyle = `rgba(245, 158, 11, ${underAlpha})`;
+        ctx.lineWidth = 4;
+        ctx.shadowColor = '#F59E0B';
+        ctx.shadowBlur = 8;
+        ctx.beginPath();
+        ctx.moveTo(getSubSewerX(0.02), getY(0.02));
+        ctx.lineTo(getSubSewerX(tLayer1), getY(tLayer1));
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        // Cross-road lateral branches & underground inspection chambers on Layer 01
+        for (let c = 1; c <= 4; c++) {
+          const ct = (c / 4.5) * tLayer1;
+          if (ct < 0.1) continue;
+          const cy = getY(ct);
+          const wx = getSubWaterX(ct);
+          const sx = getSubSewerX(ct);
+
+          // Cross-connection to side trenches
+          ctx.strokeStyle = `rgba(56, 189, 248, ${underAlpha * 0.7})`;
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(getLeftX(ct) - 13 * ct, cy);
+          ctx.lineTo(wx, cy);
+          ctx.stroke();
+
+          ctx.strokeStyle = `rgba(245, 158, 11, ${underAlpha * 0.7})`;
+          ctx.beginPath();
+          ctx.moveTo(sx, cy);
+          ctx.lineTo(getRightX(ct) + 13 * ct, cy);
+          ctx.stroke();
+
+          // Valve / Manhole rings
+          ctx.fillStyle = '#0EA5E9';
+          ctx.beginPath();
+          ctx.arc(wx, cy, 2.5 + ct * 2.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#1E232B';
+          ctx.strokeStyle = '#F59E0B';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(sx, cy, 3 + ct * 3, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+
+        // Animated flow pulses inside the under-road Layer 01 pipes
+        if (activePhaseIndex === 0) {
+          for (let p = 0; p < 6; p++) {
+            const pt = ((tick * 0.55 + p / 6) % 1) * tLayer1;
+            if (pt < 0.05) continue;
+            const py = getY(pt);
+            ctx.fillStyle = '#E0F2FE';
+            ctx.beginPath();
+            ctx.arc(getSubWaterX(pt), py, 2.2 + pt * 1.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#FDE68A';
+            ctx.beginPath();
+            ctx.arc(getSubSewerX(pt), py, 2.2 + pt * 1.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        ctx.restore();
+      }
+
+      // Floating Technical Callout Badges for Side Underground ВиК Pipes
+      if (width > 340) {
+        const badgeY = getY(0.58);
+        const leftBadgeX = Math.max(8, getLeftX(0.58) - 14);
+        const rightBadgeX = Math.min(width - 8, getRightX(0.58) + 14);
+
+        ctx.save();
+        ctx.font = 'bold 8.5px monospace';
+
+        // Left Badge: ВОДОПРОВОД ПЕВП
+        const lText = language === 'bg' ? 'ВиК ПЕВП Ø315' : 'HDPE WATER Ø315';
+        const lTw = ctx.measureText(lText).width + 10;
+        ctx.fillStyle = 'rgba(8, 22, 34, 0.9)';
+        ctx.strokeStyle = 'rgba(14, 165, 233, 0.7)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(leftBadgeX, badgeY - 18, lTw, 15, 4);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#38BDF8';
+        ctx.fillText(lText, leftBadgeX + 5, badgeY - 7.5);
+
+        // Right Badge: КАНАЛИЗАЦИЯ
+        const rText = language === 'bg' ? 'КАНАЛИЗАЦИЯ Ø400' : 'SEWER SN8 Ø400';
+        const rTw = ctx.measureText(rText).width + 10;
+        ctx.fillStyle = 'rgba(28, 18, 10, 0.9)';
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.7)';
+        ctx.beginPath();
+        ctx.roundRect(rightBadgeX - rTw, badgeY - 18, rTw, 15, 4);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#FBBF24';
+        ctx.fillText(rText, rightBadgeX - rTw + 5, badgeY - 7.5);
         ctx.restore();
       }
 
       if (activePhaseIndex === 0) {
         drawWorkFrontBar(
           tLayer1,
-          '#D4AF37',
-          '#D4AF37',
-          language === 'bg' ? '01 ИЗКОП, УПЛЪТНЯВАНЕ & ДРЕНАЖ' : '01 SUBGRADE & DRAINAGE',
+          '#0EA5E9',
+          '#00F0FF',
+          language === 'bg'
+            ? '01 ВиК ВОДОПРОВОД, КАНАЛИЗАЦИЯ & ЛЕГЛО'
+            : '01 W&S PIPELINES & SUBGRADE',
           false,
           true
         );
@@ -605,8 +855,8 @@ export function RoadConstructionHeroVisual({ onPhaseSelect }: RoadConstructionHe
           // FINISHED PRODUCT SHOWCASE BANNER ON CANVAS
           const bannerText =
             language === 'bg'
-              ? '✓ ЗАВЪРШЕН ПЪТЕН ОБЕКТ — 100% ГОТОВ ЗА ЕКСПЛОАТАЦИЯ'
-              : '✓ COMPLETED ROADWAY — 100% READY FOR TRAFFIC';
+              ? '✓ ЗАВЪРШЕН ОБЕКТ (ВиК + ПЪТНО ПЛАТНО) — 100% ГОТОВ'
+              : '✓ COMPLETED W&S + ROADWAY — 100% READY';
           ctx.font = 'bold 10px monospace';
           const tw = ctx.measureText(bannerText).width;
           const bw = tw + 24;
@@ -635,13 +885,13 @@ export function RoadConstructionHeroVisual({ onPhaseSelect }: RoadConstructionHe
       }
 
       // ========================================================================
-      // 9. Front Stratigraphy Section Cut (Progressive 4-Layer Cross-Section)
+      // 9. Front Stratigraphy Section Cut (Progressive 4-Layer Cross-Section + ВиК Pipes)
       // ========================================================================
       const strataLayers = [
         { phaseIdx: 3, color: '#1B1E24', hRatio: 0.20, label: '04 SMA 11 (4 CM)' },
-        { phaseIdx: 2, color: '#323946', hRatio: 0.25, label: '03 AC 22 БИНДЕР (6 CM)' },
-        { phaseIdx: 1, color: '#4E5766', hRatio: 0.30, label: '02 ТРОШЕН КАМЪК 0-63 (25 CM)' },
-        { phaseIdx: 0, color: '#3A2A1E', hRatio: 0.25, label: '01 ЗЕМНО ЛЕГЛО (50-120 CM)' },
+        { phaseIdx: 2, color: '#323946', hRatio: 0.23, label: '03 AC 22 БИНДЕР (6 CM)' },
+        { phaseIdx: 1, color: '#4E5766', hRatio: 0.27, label: '02 ТРОШЕН КАМЪК 0-63 (25 CM)' },
+        { phaseIdx: 0, color: '#3A2A1E', hRatio: 0.30, label: '01 ВиК МРЕЖА & ЗЕМНО ЛЕГЛО (80-180 CM)' },
       ];
 
       let currentStratY = slabTopY;
@@ -658,7 +908,7 @@ export function RoadConstructionHeroVisual({ onPhaseSelect }: RoadConstructionHe
         ctx.rect(slabX, currentStratY, slabW, layerH);
 
         if (isCurrent && !isAllFinished) {
-          ctx.fillStyle = '#D4AF37';
+          ctx.fillStyle = layer.phaseIdx === 0 ? '#164E63' : '#D4AF37';
           ctx.fill();
         } else if (isBuilt) {
           ctx.fillStyle = layer.color;
@@ -677,12 +927,57 @@ export function RoadConstructionHeroVisual({ onPhaseSelect }: RoadConstructionHe
 
         ctx.font = 'bold 8.5px monospace';
         ctx.fillStyle =
-          isCurrent && !isAllFinished
+          isCurrent && !isAllFinished && layer.phaseIdx !== 0
             ? '#0B0D11'
             : isBuilt
-            ? 'rgba(255, 255, 255, 0.88)'
+            ? 'rgba(255, 255, 255, 0.92)'
             : 'rgba(255, 255, 255, 0.25)';
         ctx.fillText(layer.label, slabX + 12, currentStratY + layerH * 0.76);
+
+        // Draw Circular Cross-Sections of Underground ВиК Pipes inside Layer 01
+        if (layer.phaseIdx === 0) {
+          const pipeCy = currentStratY + layerH * 0.5;
+          const pipeR = Math.max(3.5, layerH * 0.36);
+          const waterPipeX = slabX + slabW * 0.68;
+          const sewerPipeX = slabX + slabW * 0.86;
+
+          // Water Pipe Cross-Section (Ø315 ПЕВП - Cyan)
+          ctx.save();
+          ctx.fillStyle = '#082F49';
+          ctx.strokeStyle = '#38BDF8';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.arc(waterPipeX, pipeCy, pipeR, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#00F0FF';
+          ctx.beginPath();
+          ctx.arc(waterPipeX, pipeCy, pipeR * 0.55, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.font = 'bold 7.5px monospace';
+          ctx.fillStyle = '#7DD3FC';
+          ctx.fillText('Ø315 ВиК', waterPipeX + pipeR + 4, pipeCy + 2.5);
+
+          // Sewer Collector Cross-Section (Ø400 SN8 - Amber)
+          ctx.fillStyle = '#291809';
+          ctx.strokeStyle = '#F59E0B';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.arc(sewerPipeX, pipeCy, pipeR * 1.1, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#FBBF24';
+          ctx.beginPath();
+          ctx.arc(sewerPipeX, pipeCy + 0.8, pipeR * 0.55, 0, Math.PI);
+          ctx.fill();
+
+          ctx.fillStyle = '#FCD34D';
+          ctx.fillText('Ø400 КАНАЛ', sewerPipeX + pipeR + 4, pipeCy + 2.5);
+          ctx.restore();
+        }
 
         currentStratY += layerH;
       });
@@ -713,7 +1008,7 @@ export function RoadConstructionHeroVisual({ onPhaseSelect }: RoadConstructionHe
         <div className="flex items-center gap-2.5">
           <span className="w-2 h-2 rounded-full bg-gold animate-pulse" />
           <span className="font-mono text-xs tracking-wider text-offwhite uppercase font-bold">
-            {language === 'bg' ? 'СИМУЛАЦИЯ НА ПЪТНО ПЛАТНО' : 'ROADWAY SIMULATION'}
+            {language === 'bg' ? 'СИМУЛАЦИЯ: ВиК & ПЪТНО ПЛАТНО' : 'W&S & ROADWAY SIMULATION'}
           </span>
           <span className="hidden sm:inline font-mono text-[10px] text-concrete tracking-widest uppercase">
             / {language === 'bg' ? '3D СТРАТИГРАФИЯ' : '3D STRATIGRAPHY'}
@@ -835,8 +1130,8 @@ export function RoadConstructionHeroVisual({ onPhaseSelect }: RoadConstructionHe
                 <span className="font-mono text-gold text-xs font-bold uppercase">
                   {isFinishedShowcase
                     ? language === 'bg'
-                      ? '✓ КРАЕН ПРОДУКТ / ЗАВЪРШЕНО 4-СЛОЙНО ПЪТНО ПЛАТНО'
-                      : '✓ FINISHED PRODUCT / COMPLETED 4-LAYER ROADWAY'
+                      ? '✓ КРАЕН ПРОДУКТ / ПОДЗЕМНА ВиК МРЕЖА & 4-СЛОЙНО ПЪТНО ПЛАТНО'
+                      : '✓ FINISHED PRODUCT / UNDERGROUND W&S & 4-LAYER ROADWAY'
                     : language === 'bg'
                     ? currentPhase.nameBg
                     : currentPhase.nameEn}
@@ -845,16 +1140,16 @@ export function RoadConstructionHeroVisual({ onPhaseSelect }: RoadConstructionHe
                 <span className="font-mono text-concrete text-[11px]">
                   {isFinishedShowcase
                     ? language === 'bg'
-                      ? '100% Уплътнено & Маркирано'
-                      : '100% Compacted & Striped'
+                      ? 'Изпитана ВиК мрежа & 100% Асфалтиране'
+                      : 'Tested W&S Network & 100% Paved'
                     : currentPhase.machinery}
                 </span>
               </div>
               <p className="text-concrete/90 leading-relaxed font-sans text-xs max-w-2xl">
                 {isFinishedShowcase
                   ? language === 'bg'
-                    ? 'Пълна конструктивна готовност: уплътнено земно легло с дренаж, 3D нивелирана основа 0-63 мм, битумизиран биндер AC 22 и износоустойчив сплитмастик SMA 11 със светлоотразителна маркировка.'
-                    : 'Complete structural readiness: compacted subgrade with drainage, 3D-graded 0-63mm base, AC 22 binder, and high-friction SMA 11 wearing course with reflective markings.'
+                    ? 'Пълна конструктивна готовност: изградени и изпитани подземни водопроводи (ПЕВП) и канализация в Земното легло (01), 3D нивелирана основа 0-63 мм (02), битумизиран биндер AC 22 (03) и плътен асфалт SMA 11 (04).'
+                    : 'Complete structural readiness: tested underground HDPE water mains and sewage collectors in Subgrade (01), 3D-graded 0-63mm base (02), AC 22 binder (03), and SMA 11 wearing course (04).'
                   : language === 'bg'
                   ? currentPhase.descriptionBg
                   : currentPhase.descriptionEn}
@@ -863,7 +1158,7 @@ export function RoadConstructionHeroVisual({ onPhaseSelect }: RoadConstructionHe
 
             <div className="flex items-center gap-1.5 flex-shrink-0 text-concrete font-mono text-[11px]">
               <CheckCircle2 className="w-3.5 h-3.5 text-gold" />
-              <span>БДС EN 13108</span>
+              <span>БДС EN 12201 / 13108</span>
             </div>
           </motion.div>
         </AnimatePresence>

@@ -18,18 +18,18 @@ export function TechnologySection({ highlights }: TechnologySectionProps) {
     {
       id: '1',
       icon: <Radio className="w-5 h-5 text-cyan-400" />,
-      tag: language === 'bg' ? '3D GPS & ТЕЛЕМАТИКА' : '3D GPS MACHINE CONTROL',
-      metric: '± 2.0 MM',
-      metricLabel: language === 'bg' ? 'Лазерен толеранс' : 'Grade Tolerance',
-      title: language === 'bg' ? 'АВТОМАТИЗИРАНО ГРЕЙДИРАНЕ & НИВЕЛАЦИЯ' : 'AUTOMATED 3D GRADE CONTROL',
+      tag: language === 'bg' ? 'ПОДЗЕМНА ВиК ИНФРАСТРУКТУРА' : 'UNDERGROUND W&S NETWORKS',
+      metric: '100% ХЕРМЕТИЧНОСТ',
+      metricLabel: language === 'bg' ? 'Хидравлична проба' : 'Pressure Tested',
+      title: language === 'bg' ? 'ОБЩИНСКИ И ЧАСТНИ ВОДОПРОВОДНИ МРЕЖИ' : 'MUNICIPAL & PRIVATE WATER MAINS',
       description:
         language === 'bg'
-          ? 'Автоматично лазерно управление на греблото на грейдера с Trimble 3D GPS за идеални надлъжни и напречни наклони на земното легло и трошенокаменната основа.'
-          : 'Trimble 3D satellite and total-station blade control ensuring sub-centimeter roadway slopes, perfect cross-fall, and rapid drainage.',
+          ? 'Професионално полагане на ПЕВП (HDPE) и чугунени водопроводи, челно и електромуфено заваряване, изграждане на канализация, шахти и сградни ВиК отклонения.'
+          : 'Precision installation of HDPE and ductile iron water mains, electrofusion welding, sewage collectors, manholes, and private service connections.',
       features: [
-        language === 'bg' ? 'Trimble Earthworks 3D GPS' : 'Trimble Earthworks 3D GPS',
-        language === 'bg' ? 'Дигитални CAD теренни модели' : 'Direct Digital CAD Surface Sync',
-        language === 'bg' ? 'Нулева загуба на инертни материали' : 'Zero Material Over-Excavation',
+        language === 'bg' ? 'Сертифицирано челно и електромуфено заваряване' : 'Certified Butt & Electrofusion Welding',
+        language === 'bg' ? 'Монтаж на спирателни кранове и хидранти' : 'Valves, Chambers & Fire Hydrant Systems',
+        language === 'bg' ? 'Пълни хидравлични изпитвания на налягане' : 'Full Hydrostatic Pressure Verification',
       ],
       accentColor: 'from-cyan-500/20 to-transparent',
       borderColor: 'group-hover:border-cyan-500/40',
@@ -37,18 +37,18 @@ export function TechnologySection({ highlights }: TechnologySectionProps) {
     {
       id: '2',
       icon: <Flame className="w-5 h-5 text-amber-400" />,
-      tag: language === 'bg' ? 'ТЕРМИЧНО СКАНИРАНЕ' : 'THERMAL PROFILING',
-      metric: '160°C CONST',
-      metricLabel: language === 'bg' ? 'Температура на сместа' : 'Mat Temperature',
-      title: language === 'bg' ? 'НЕПРЕКЪСНАТ ТЕМПЕРАТУРЕН МОНИТОРИНГ' : 'NON-STOP THERMAL HOMOGENEITY',
+      tag: language === 'bg' ? 'АСФАЛТИРАНЕ & НАСТИЛКИ' : 'ASPHALT PAVING & SURFACING',
+      metric: '160°C СМЕС',
+      metricLabel: language === 'bg' ? 'Горещ асфалтобетон' : 'Hot-Mix Asphalt',
+      title: language === 'bg' ? 'МАШИННО АСФАЛТИРАНЕ И ВЪЗСТАНОВЯВАНЕ' : 'MACHINE PAVING & TRENCH RESTORATION',
       description:
         language === 'bg'
-          ? 'Инфрачервени термовизионни скенери следят температурата на асфалтовата смес зад дъската на асфалтополагача в реално време, елиминирайки студени зони.'
-          : 'Continuous infrared sensor arrays map surface temperatures behind the paver screed in real time, preventing thermal segregation.',
+          ? 'Полагане на плътен асфалтобетон и битумизиран биндер за общински улици, пътища, паркинги и частни обекти, както и цялостно асфалтиране след ВиК ремонти.'
+          : 'High-density binder and wearing course paving for streets, roads, parking lots, and full roadway restoration following underground W&S installations.',
       features: [
-        language === 'bg' ? 'IR термични линейни скенери' : 'Real-time IR Thermal Line Scanners',
-        language === 'bg' ? 'Предотвратява температурна сегрегация' : 'Eliminates Cold Pavement Joints',
-        language === 'bg' ? 'Оптимален температурен прозорец за валиране' : 'Optimized Roller Compaction Window',
+        language === 'bg' ? 'Асфалтиране на улици, пътища и паркинги' : 'Streets, Roads & Commercial Parking Lots',
+        language === 'bg' ? 'Възстановяване на настилки след ВиК траншеи' : 'Seamless Post-Trenching Asphalt Restoration',
+        language === 'bg' ? 'Топла битумна заливка на работни фуги' : 'Hot Bitumen Joint Sealing & Compaction',
       ],
       accentColor: 'from-amber-500/20 to-transparent',
       borderColor: 'group-hover:border-amber-500/40',
@@ -56,18 +56,18 @@ export function TechnologySection({ highlights }: TechnologySectionProps) {
     {
       id: '3',
       icon: <Gauge className="w-5 h-5 text-emerald-400" />,
-      tag: language === 'bg' ? 'ПЛЪТНОСТ & УСТОЙЧИВОСТ' : 'COMPACTION & QA/QC',
+      tag: language === 'bg' ? 'ЗЕМНО ЛЕГЛО & УПЛЪТНЯВАНЕ' : 'COMPACTION & GRADE CONTROL',
       metric: '99.8% PROCTOR',
-      metricLabel: language === 'bg' ? 'Плътност по Проктор' : 'Proctor Compaction',
-      title: language === 'bg' ? 'ЛАБОРАТОРЕН И ДИНАМИЧЕН КОНТРОЛ' : 'NUCLEAR & DYNAMIC DENSITY VERIFICATION',
+      metricLabel: language === 'bg' ? 'Плътност на основата' : 'Proctor Compaction',
+      title: language === 'bg' ? 'ПОСЛОЙНО ТРАМБОВАНЕ И 3D НИВЕЛАЦИЯ' : 'LAYERED COMPACTION & 3D GRADING',
       description:
         language === 'bg'
-          ? 'Послоен динамичен контрол на модула на деформация Ev2 и ядрена плътност за максимална устойчивост на натоварване от тежкотоварен трафик.'
-          : 'In-situ nuclear density verification and Ev2 dynamic plate load testing guaranteeing maximum load-bearing resistance against heavy wheel rutting.',
+          ? 'Прецизно уплътняване на обратните насипи над водопроводните и канализационни тръби и трошенокаменната основа 0-63 мм за нулев риск от пропадане на асфалта.'
+          : 'Multi-stage compaction of pipe trench backfill and 0-63mm crushed stone base layers ensuring zero future settlement under heavy traffic.',
       features: [
-        language === 'bg' ? 'Изотопен влагомер и плътност Troxler' : 'Troxler Nuclear Density Gauging',
-        language === 'bg' ? 'Штампова проба с динамична плоча Ev2' : 'Dynamic Plate Load Testing Ev2',
-        language === 'bg' ? 'Съответствие с БДС EN 13108 & Еврокод' : 'Full EN 13108 European Compliance',
+        language === 'bg' ? 'Пясъчна подложка и защита на тръбопроводите' : 'Sand Bedding & Pipe Crown Protection',
+        language === 'bg' ? 'Трошенокаменна основа с виброуплътняване' : '0-63mm Crushed Stone Vibratory Compaction',
+        language === 'bg' ? 'Съответствие с БДС EN 13108 и ВиК нормите' : 'Full Compliance with EN 13108 & W&S Codes',
       ],
       accentColor: 'from-emerald-500/20 to-transparent',
       borderColor: 'group-hover:border-emerald-500/40',

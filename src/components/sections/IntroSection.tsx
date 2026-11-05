@@ -14,32 +14,32 @@ export function IntroSection({ content }: IntroSectionProps) {
   const { t, language } = useLanguage();
 
   const headline = language === 'bg'
-    ? 'Пътят не е просто настилка — той е основата на всеки успешен проект.'
-    : 'A road is not just pavement — it is the foundation of every great project.';
+    ? 'От подземния водопровод до финалния асфалт — две ключови направления, един надежден изпълнител.'
+    : 'From underground water mains to final asphalt — two core disciplines, one trusted contractor.';
 
   const bodyText = t.intro.body;
 
   const pillars = [
     {
-      icon: <Truck className="w-5 h-5 text-gold" />,
-      title: language === 'bg' ? '50+ Машини в автопарка' : '50+ Heavy Machinery Fleet',
+      icon: <Compass className="w-5 h-5 text-gold" />,
+      title: language === 'bg' ? 'Водопроводни и ВиК мрежи' : 'Municipal & Private Water Mains',
       desc: language === 'bg'
-        ? 'Собствени багери CAT, грейдери, асфалтополагачи Vögele и валяци Hamm за максимална автономност.'
-        : 'Company-owned CAT excavators, Trimble graders, Vögele pavers, and Hamm rollers.',
+        ? 'Изграждане и рехабилитация на общински и частни водопроводни мрежи, канализация, сградни отклонения и хидранти.'
+        : 'Construction and rehabilitation of municipal and private water supply networks, sewage lines, and service connections.',
     },
     {
-      icon: <Compass className="w-5 h-5 text-gold" />,
-      title: language === 'bg' ? '3D GPS Лазерно нивелиране' : '3D GPS Laser Guidance',
+      icon: <Truck className="w-5 h-5 text-gold" />,
+      title: language === 'bg' ? 'Професионално асфалтиране' : 'Precision Asphalt Paving',
       desc: language === 'bg'
-        ? 'Прецизен контрол на греблото с точност до ±2.0 мм за перфектно оформяне на наклони и дренаж.'
-        : 'Millimeter-grade grade control ensuring flawless slope geometry and long-term water drainage.',
+        ? 'Машинно и ръчно асфалтиране на улици, пътища, паркинги, частни дворове и пълно възстановяване на настилки след ВиК изкопи.'
+        : 'Machine and manual asphalt paving of streets, roads, parking lots, private yards, and full trench restoration.',
     },
     {
       icon: <ShieldCheck className="w-5 h-5 text-gold" />,
-      title: language === 'bg' ? 'Лабораторен контрол' : 'Certified QA/QC Lab',
+      title: language === 'bg' ? 'Собствена механизация и контрол' : 'In-House Fleet & Quality Control',
       desc: language === 'bg'
-        ? 'Послойно измерване на плътност (99.8% Proctor) и температура на асфалта по БДС EN 13108.'
-        : 'In-situ compaction verification and thermal homogeneity testing to EN 13108 specifications.',
+        ? 'Собствени багери, асфалтополагачи и валяци за бързо изпълнение, изпитване на водопроводите и дълготрайна настилка.'
+        : 'Company-owned excavators, pavers, and rollers ensuring rapid delivery, pressure testing, and durable pavement.',
     },
   ];
 

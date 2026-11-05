@@ -66,7 +66,7 @@ export function BentoStatsSection({ stats }: BentoStatsSectionProps = {}) {
                 <StatCounter value={stat1Value} suffix={stat1Suffix} />
               </div>
               <span className="font-sans text-sm font-bold text-gold uppercase mt-2 block">
-                {language === 'bg' ? 'ГОДИНИ В ПЪТНОТО СТРОИТЕЛСТВО' : 'YEARS INFRASTRUCTURE MASTERY'}
+                {language === 'bg' ? 'ГОДИНИ ОПИТ ВЪВ ВиК И АСФАЛТИРАНЕТО' : 'YEARS IN W&S & ASPHALT INFRASTRUCTURE'}
               </span>
             </div>
             <p className="font-sans text-xs text-concrete leading-relaxed">
@@ -91,7 +91,7 @@ export function BentoStatsSection({ stats }: BentoStatsSectionProps = {}) {
                 <StatCounter value={stat2Value} suffix={stat2Suffix} />
               </div>
               <span className="font-sans text-sm font-bold text-gold uppercase mt-2 block">
-                {language === 'bg' ? 'РЕАЛИЗИРАНИ ОБЕКТА' : 'COMPLETED INFRASTRUCTURE ASSETS'}
+                {language === 'bg' ? 'ИЗГРАДЕНИ ВиК И АСФАЛТОВИ ОБЕКТА' : 'COMPLETED W&S & ASPHALT PROJECTS'}
               </span>
             </div>
             <p className="font-sans text-xs text-concrete leading-relaxed">

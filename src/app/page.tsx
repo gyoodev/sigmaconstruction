@@ -69,9 +69,6 @@ export default async function HomePage() {
       {/* 4. Disciplines & Services Interactive Vertical List */}
       <ServicesSection services={safeServices} />
 
-      {/* 5. 5-Stage Precision Process */}
-      <ProcessSection stages={safeProcess} />
-
       {/* 6. Why Sigma Bento Stats & Pillars */}
       <BentoStatsSection stats={safeStats} />
 

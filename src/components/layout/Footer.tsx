@@ -69,12 +69,6 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/#process" className="hover:text-offwhite transition-colors flex items-center gap-1">
-                  <span>{t.nav.process}</span>
-                  <ArrowUpRight className="w-3 h-3 text-white/30" />
-                </Link>
-              </li>
-              <li>
                 <Link href="/about" className="hover:text-offwhite transition-colors flex items-center gap-1">
                   <span>{t.nav.about}</span>
                   <ArrowUpRight className="w-3 h-3 text-white/30" />

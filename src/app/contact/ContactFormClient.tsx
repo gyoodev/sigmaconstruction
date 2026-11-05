@@ -27,7 +27,10 @@ const PROJECT_TYPE_LABELS: Record<string, { bg: string; en: string }> = {
   Excavation: { bg: 'Изкопни дейности и земни маси', en: 'Excavation & Earthmoving' },
   Asphalting: { bg: 'Асфалтиране и настилки', en: 'Asphalting & Paving' },
   VerticalPlanning: { bg: 'Вертикална планировка', en: 'Site Grading & Leveling' },
-  Infrastructure: { bg: 'Инфраструктура & Дренажи', en: 'Infrastructure & Drainage' },
+  UndergroundInfrastructure: {
+    bg: 'Изграждане на подземна инфраструктура',
+    en: 'Underground Infrastructure Construction',
+  },
   Commercial: { bg: 'Индустриални и търговски площи', en: 'Commercial & Industrial' },
   Other: { bg: 'Други дейности', en: 'Other' },
 };

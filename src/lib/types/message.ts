@@ -5,6 +5,7 @@ export type InquiryProjectType =
   | 'Excavation'
   | 'Asphalting'
   | 'VerticalPlanning'
+  | 'UndergroundInfrastructure'
   | 'Infrastructure'
   | 'Residential'
   | 'Commercial'

@@ -5,11 +5,8 @@ export const PROJECT_TYPES = [
   'Excavation',
   'Asphalting',
   'VerticalPlanning',
-  'Infrastructure',
+  'UndergroundInfrastructure',
   'Commercial',
-  'Residential',
-  'Industrial',
-  'Renovation',
   'Other',
 ] as const;
 

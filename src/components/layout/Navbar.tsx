@@ -20,7 +20,6 @@ export function Navbar() {
   const NAV_LINKS = [
     { label: t.nav.projects, href: '/projects' },
     { label: t.nav.services, href: '/services' },
-    { label: t.nav.process, href: '/#process' },
     { label: t.nav.about, href: '/about' },
     { label: t.nav.contact, href: '/contact' },
   ];
@@ -64,7 +63,7 @@ export function Navbar() {
                 {language === 'bg' ? 'СИГМА' : 'SIGMA'}
               </span>
               <span className="font-mono text-[9px] tracking-mega text-concrete uppercase">
-                {language === 'bg' ? 'ПЪТНО СТРОИТЕЛСТВО' : 'ROAD & PAVING'}
+                {language === 'bg' ? 'ВиК & ПЪТНА ИНФРАСТРУКТУРА' : 'W&S & ROAD INFRASTRUCTURE'}
               </span>
             </div>
           </Link>
